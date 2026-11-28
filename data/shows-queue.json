@@ -2,6 +2,20 @@
   "_readme": "Shows found by tools/collect_shows.py, waiting for review at /shows-queue.html. Nothing in here is on the site. Approving a row moves it to punkbc-shows.json; turning one down records it in \"dismissed\" so the collector never offers it again.",
   "pending": [
     {
+      "band": "Level Up Christmas! Featuring The Wave Birds, DannyBStyle Band, Gameboys Advance @ Bullys",
+      "date": "2026-12-04",
+      "time": "",
+      "venue": "Bully's Studios",
+      "city": "Vancouver",
+      "price": "",
+      "ticket": "",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg",
+      "source": "vancouver-punk-calendar",
+      "first_seen": "2026-11-28"
+    },
+    {
       "band": "Ozzy's Birthday Bash: Fundraiser for Parkinson Society BC Ft. Black Wizard, Space Queen, Burnt Lung, Ever Age, Dark Recollection, SweetBeast",
       "date": "2026-12-05",
       "time": "",
@@ -64,8 +78,8 @@
     }
   ],
   "last_good": {
-    "vancouver-punk-calendar": 1152,
+    "vancouver-punk-calendar": 1153,
     "commodore-ballroom": 25
   },
-  "updated": "2026-11-27"
+  "updated": "2026-11-28"
 }
