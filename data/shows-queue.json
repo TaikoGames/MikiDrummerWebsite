@@ -28,6 +28,48 @@
       "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg",
       "source": "vancouver-punk-calendar",
       "first_seen": "2026-11-27"
+    },
+    {
+      "band": "Greg Rekus, Grotoko, Skellytune & Mervis Blue",
+      "date": "2027-01-11",
+      "time": "",
+      "venue": "LanaLou's",
+      "city": "Vancouver",
+      "price": "",
+      "ticket": "https://facebook.com/events/s/greg-rekus-grotoko-skellytune-/1808046606972817/",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg",
+      "source": "vancouver-punk-calendar",
+      "first_seen": "2026-11-29"
+    },
+    {
+      "band": "Daisy//Cutter w/ Black Ivar, Hallucide, Splint",
+      "date": "2027-01-23",
+      "time": "",
+      "venue": "1573 E Pender St Vancouver",
+      "city": "Vancouver",
+      "price": "",
+      "ticket": "https://facebook.com/events/s/tix-for-daisycutters-first-sho/1683621826678107/",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg",
+      "source": "vancouver-punk-calendar",
+      "first_seen": "2026-11-29"
+    },
+    {
+      "band": "Punk Rock Bingo - Hosted by Lance!",
+      "date": "2027-01-29",
+      "time": "03:00",
+      "venue": "Strange Fellows Brewing",
+      "city": "Vancouver",
+      "price": "",
+      "ticket": "",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg",
+      "source": "vancouver-punk-calendar",
+      "first_seen": "2026-11-29"
     }
   ],
   "dismissed": [
@@ -78,8 +120,8 @@
     }
   ],
   "last_good": {
-    "vancouver-punk-calendar": 1153,
+    "vancouver-punk-calendar": 1156,
     "commodore-ballroom": 25
   },
-  "updated": "2026-11-28"
+  "updated": "2026-11-29"
 }
