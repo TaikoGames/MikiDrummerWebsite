@@ -84,6 +84,18 @@
       "image_source": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Meteors_live_in_Pordenone%2C_Italy%2C_2006.jpg?width=600"
     },
     {
+      "band": "In Pieces, Baron, Little Venom",
+      "date": "2026-12-03",
+      "time": "20:00",
+      "venue": "Red Gate Arts Society",
+      "city": "Vancouver",
+      "price": "$15",
+      "ticket": "https://gigpit.ca/shows/event:um7BPdk1lFk",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
+    },
+    {
       "band": "Protest the Hero",
       "date": "2026-12-03",
       "time": "20:00",
@@ -96,18 +108,6 @@
       "image": "https://www.mikidrummer.ca/images/shows/protest-the-hero-2026-12-03.jpg",
       "curated": "",
       "image_source": "https://en.wikipedia.org/wiki/Special:FilePath/ProtestAtSOMF.jpg?width=600"
-    },
-    {
-      "band": "In Pieces, Baron, Little Venom",
-      "date": "2026-12-03",
-      "time": "20:00",
-      "venue": "Red Gate Arts Society",
-      "city": "Vancouver",
-      "price": "$15",
-      "ticket": "https://gigpit.ca/shows/event:um7BPdk1lFk",
-      "genre": "",
-      "notes": "",
-      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
     },
     {
       "band": "1876",
@@ -136,6 +136,18 @@
       "image": "https://www.mikidrummer.ca/images/shows/level-up-christmas-featuring-the-wave-birds-dannybstyle-band-2026-12-04.jpg",
       "source": "vancouver-punk-calendar",
       "image_source": "Made for Punk BC: no picture of this show or band could be found."
+    },
+    {
+      "band": "End of Thread, Stolen Goods, Dirtnap, Frantic Mistake, Crucified Uterus",
+      "date": "2026-12-04",
+      "time": "18:00",
+      "venue": "The Globe Live Studio",
+      "city": "Nanaimo",
+      "price": "$15",
+      "ticket": "https://www.theglobelivestudio.com/events/merry-punk-mass-all-ages-w-end-of-thread-stolen-goods-and-more",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
     },
     {
       "band": "Guilt Trip",
@@ -171,18 +183,6 @@
       "city": "Vancouver",
       "price": "$30",
       "ticket": "https://orangetickets.ca/detalles_evento.php?id_evento=2247",
-      "genre": "",
-      "notes": "",
-      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
-    },
-    {
-      "band": "End of Thread, Stolen Goods, Dirtnap, Frantic Mistake, Crucified Uterus",
-      "date": "2026-12-04",
-      "time": "18:00",
-      "venue": "The Globe Live Studio",
-      "city": "Nanaimo",
-      "price": "$15",
-      "ticket": "https://www.theglobelivestudio.com/events/merry-punk-mass-all-ages-w-end-of-thread-stolen-goods-and-more",
       "genre": "",
       "notes": "",
       "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
@@ -254,6 +254,18 @@
       "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
     },
     {
+      "band": "Trivium, In Flames",
+      "date": "2026-12-08",
+      "time": "18:35",
+      "venue": "Doug Mitchell Sports Centre",
+      "city": "Vancouver",
+      "price": "",
+      "ticket": "https://www.livenation.com/event/1778v0G626kRQJ1/trivium-crown-in-the-grave-world-tour",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
+    },
+    {
       "band": "Matt Rogers: THIS TIME IT'S *REALLY* CHRISTMAS Tour",
       "date": "2026-12-08",
       "time": "19:00",
@@ -268,18 +280,6 @@
       "image_source": "https://s1.ticketm.net/dam/a/eb9/3907ef01-ee19-4e3b-9b80-bc287e2ddeb9_TABLET_LANDSCAPE_LARGE_16_9.jpg"
     },
     {
-      "band": "Trivium, In Flames",
-      "date": "2026-12-08",
-      "time": "18:35",
-      "venue": "Doug Mitchell Sports Centre",
-      "city": "Vancouver",
-      "price": "",
-      "ticket": "https://www.livenation.com/event/1778v0G626kRQJ1/trivium-crown-in-the-grave-world-tour",
-      "genre": "",
-      "notes": "",
-      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
-    },
-    {
       "band": "The Dread Crew of Oddwood",
       "date": "2026-12-09",
       "time": "19:00",
@@ -287,18 +287,6 @@
       "city": "Vancouver",
       "price": "$25",
       "ticket": "https://orangetickets.ca/detalles_evento.php?id_evento=2284",
-      "genre": "",
-      "notes": "",
-      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
-    },
-    {
-      "band": "Tablespoons, Lucinafer, BRACE, 27namesfortears",
-      "date": "2026-12-11",
-      "time": "20:00",
-      "venue": "Bully's Studios",
-      "city": "New Westminster",
-      "price": "",
-      "ticket": "https://www.bullysstudios.ca/event-details/67-studios-presents-tablespoons-lucinafer-brace-27namesfortears",
       "genre": "",
       "notes": "",
       "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
@@ -316,18 +304,16 @@
       "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
     },
     {
-      "band": "X-Mas in Skaville",
-      "date": "2026-12-12",
-      "time": "19:00",
-      "venue": "The WISE Hall",
-      "city": "Vancouver",
+      "band": "Tablespoons, Lucinafer, BRACE, 27namesfortears",
+      "date": "2026-12-11",
+      "time": "20:00",
+      "venue": "Bully's Studios",
+      "city": "New Westminster",
       "price": "",
-      "ticket": "",
-      "genre": "Ska",
-      "notes": "Xmas in Skaville #23, the yearly Christmas ska night.",
-      "image": "https://www.mikidrummer.ca/images/shows/x-mas-in-skaville-2026-12-12.jpg",
-      "curated": "",
-      "image_source": "Made for Punk BC: the night has no artwork of its own."
+      "ticket": "https://www.bullysstudios.ca/event-details/67-studios-presents-tablespoons-lucinafer-brace-27namesfortears",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
     },
     {
       "band": "Terrifier, Yegg, Scalding, Butcher, Mutual Trauma",
@@ -340,6 +326,20 @@
       "genre": "",
       "notes": "",
       "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
+    },
+    {
+      "band": "X-Mas in Skaville",
+      "date": "2026-12-12",
+      "time": "19:00",
+      "venue": "The WISE Hall",
+      "city": "Vancouver",
+      "price": "",
+      "ticket": "",
+      "genre": "Ska",
+      "notes": "Xmas in Skaville #23, the yearly Christmas ska night.",
+      "image": "https://www.mikidrummer.ca/images/shows/x-mas-in-skaville-2026-12-12.jpg",
+      "curated": "",
+      "image_source": "Made for Punk BC: the night has no artwork of its own."
     },
     {
       "band": "Calutron Girls, Battle Peng, Bring Me Flowers, Half Way Atla Ntic, Abandoned Yesterday",
@@ -380,6 +380,18 @@
       "image_source": "https://s1.ticketm.net/dam/a/b74/9442dd51-42b9-428e-998c-4695d321fb74_TABLET_LANDSCAPE_LARGE_16_9.jpg"
     },
     {
+      "band": "Wayfarer, John Haughm, Tribunal",
+      "date": "2026-12-13",
+      "time": "19:00",
+      "venue": "Astoria Pub",
+      "city": "Vancouver",
+      "price": "$25",
+      "ticket": "https://orangetickets.ca/detalles_evento.php?id_evento=2336",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
+    },
+    {
       "band": "Punk Market @ Vines Den",
       "date": "2026-12-13",
       "time": "22:00",
@@ -392,18 +404,6 @@
       "image": "https://www.mikidrummer.ca/images/shows/punk-market-vines-den-2026-12-13.jpg",
       "source": "vancouver-punk-calendar",
       "image_source": "Made for Punk BC: no picture of this show or band could be found."
-    },
-    {
-      "band": "Wayfarer, John Haughm, Tribunal",
-      "date": "2026-12-13",
-      "time": "19:00",
-      "venue": "Astoria Pub",
-      "city": "Vancouver",
-      "price": "$25",
-      "ticket": "https://orangetickets.ca/detalles_evento.php?id_evento=2336",
-      "genre": "",
-      "notes": "",
-      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
     },
     {
       "band": "ZULAN",
@@ -420,6 +420,18 @@
       "image_source": "https://s1.ticketm.net/dam/a/e60/99ffb6f0-cc7c-49bd-95e0-d71862719e60_TABLET_LANDSCAPE_LARGE_16_9.jpg"
     },
     {
+      "band": "Early Moods, Spell, Dagger",
+      "date": "2026-12-18",
+      "time": "19:00",
+      "venue": "Astoria Pub",
+      "city": "Vancouver",
+      "price": "$25",
+      "ticket": "https://orangetickets.ca/detalles_evento.php?id_evento=2337",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
+    },
+    {
       "band": "Angry Snowmans",
       "date": "2026-12-18",
       "time": "20:00",
@@ -432,6 +444,18 @@
       "image": "https://www.mikidrummer.ca/images/shows/angry-snowmans-2026-12-18.jpg",
       "curated": "",
       "image_source": "https://f4.bcbits.com/img/a3031830760_5.jpg"
+    },
+    {
+      "band": "Smashed Glass, Nelly Olsen, Disruptions, The Hands of Burning Joe Ray",
+      "date": "2026-12-18",
+      "time": "20:00",
+      "venue": "Green Auto",
+      "city": "Vancouver",
+      "price": "$15",
+      "ticket": "https://gigpit.ca/shows/event:NMuzjWL27j0",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
     },
     {
       "band": "The Funk Hunters - Funk The Halls",
@@ -448,25 +472,13 @@
       "image_source": "https://s1.ticketm.net/dam/a/7ff/ad5ea6f3-30d3-4bbd-a8ab-4fc29edf87ff_TABLET_LANDSCAPE_LARGE_16_9.jpg"
     },
     {
-      "band": "Early Moods, Spell, Dagger",
-      "date": "2026-12-18",
-      "time": "19:00",
-      "venue": "Astoria Pub",
-      "city": "Vancouver",
-      "price": "$25",
-      "ticket": "https://orangetickets.ca/detalles_evento.php?id_evento=2337",
-      "genre": "",
-      "notes": "",
-      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
-    },
-    {
-      "band": "Smashed Glass, Nelly Olsen, Disruptions, The Hands of Burning Joe Ray",
-      "date": "2026-12-18",
-      "time": "20:00",
-      "venue": "Green Auto",
-      "city": "Vancouver",
-      "price": "$15",
-      "ticket": "https://gigpit.ca/shows/event:NMuzjWL27j0",
+      "band": "Angry Snowmans, Pooched",
+      "date": "2026-12-19",
+      "time": "19:30",
+      "venue": "Lucky Bar",
+      "city": "Victoria",
+      "price": "$26.89",
+      "ticket": "https://www.eventbrite.ca/e/angry-snowmans-with-guests-pooched-tickets-2004342576602",
       "genre": "",
       "notes": "",
       "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
@@ -484,18 +496,6 @@
       "image": "https://www.mikidrummer.ca/images/shows/the-funk-hunters-funk-the-halls-2026-12-19.jpg",
       "source": "commodore-ballroom",
       "image_source": "Made for Punk BC: no picture of this show or band could be found."
-    },
-    {
-      "band": "Angry Snowmans, Pooched",
-      "date": "2026-12-19",
-      "time": "19:30",
-      "venue": "Lucky Bar",
-      "city": "Victoria",
-      "price": "$26.89",
-      "ticket": "https://www.eventbrite.ca/e/angry-snowmans-with-guests-pooched-tickets-2004342576602",
-      "genre": "",
-      "notes": "",
-      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
     },
     {
       "band": "Felix Cartal",
@@ -582,6 +582,18 @@
       "image_source": "Made for Punk BC: no picture of this show or band could be found."
     },
     {
+      "band": "BRUTAX, In Pieces, Hot Spell, Revel in the Chaos",
+      "date": "2027-01-08",
+      "time": "19:00",
+      "venue": "Astoria Pub",
+      "city": "Vancouver",
+      "price": "$14.99",
+      "ticket": "https://gigpit.ca/shows/event:dZ6_id-XSnQ",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
+    },
+    {
       "band": "SuperSonic - North America's Tribute To OASIS",
       "date": "2027-01-08",
       "time": "19:00",
@@ -594,18 +606,6 @@
       "image": "https://www.mikidrummer.ca/images/shows/supersonic-north-america-s-tribute-to-oasis-2027-01-08.jpg",
       "source": "commodore-ballroom",
       "image_source": "https://s1.ticketm.net/dam/a/fa1/ab7742d7-c91c-4e3c-9faa-cf9123ddffa1_TABLET_LANDSCAPE_LARGE_16_9.jpg"
-    },
-    {
-      "band": "BRUTAX, In Pieces, Hot Spell, Revel in the Chaos",
-      "date": "2027-01-08",
-      "time": "19:00",
-      "venue": "Astoria Pub",
-      "city": "Vancouver",
-      "price": "$14.99",
-      "ticket": "https://gigpit.ca/shows/event:dZ6_id-XSnQ",
-      "genre": "",
-      "notes": "",
-      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
     },
     {
       "band": "Retro Winter Fest 4 - Night 2 w/ Shame Banger, Frank Love, Dead Streets, Speed Leopard",
@@ -770,20 +770,6 @@
       "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
     },
     {
-      "band": "YDG",
-      "date": "2027-01-22",
-      "time": "22:00",
-      "venue": "Commodore Ballroom",
-      "city": "Vancouver",
-      "price": "",
-      "ticket": "https://www.ticketmaster.ca/ydg-vancouver-british-columbia-01-22-2027/event/11006566BBFA8775",
-      "genre": "",
-      "notes": "",
-      "image": "https://www.mikidrummer.ca/images/shows/ydg-2027-01-22.jpg",
-      "source": "commodore-ballroom",
-      "image_source": "https://s1.ticketm.net/dam/a/22f/b93f3e1b-a05a-4f2b-a6c9-c74d036a922f_TABLET_LANDSCAPE_LARGE_16_9.jpg"
-    },
-    {
       "band": "Torrefy, Drowning in Blood, Corrode",
       "date": "2027-01-22",
       "time": "18:30",
@@ -806,6 +792,20 @@
       "genre": "",
       "notes": "",
       "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
+    },
+    {
+      "band": "YDG",
+      "date": "2027-01-22",
+      "time": "22:00",
+      "venue": "Commodore Ballroom",
+      "city": "Vancouver",
+      "price": "",
+      "ticket": "https://www.ticketmaster.ca/ydg-vancouver-british-columbia-01-22-2027/event/11006566BBFA8775",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/images/shows/ydg-2027-01-22.jpg",
+      "source": "commodore-ballroom",
+      "image_source": "https://s1.ticketm.net/dam/a/22f/b93f3e1b-a05a-4f2b-a6c9-c74d036a922f_TABLET_LANDSCAPE_LARGE_16_9.jpg"
     },
     {
       "band": "Daisy//Cutter w/ Black Ivar, Hallucide, Splint",
