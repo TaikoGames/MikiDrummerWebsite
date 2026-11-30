@@ -168,6 +168,10 @@ ART_SOURCES = {
     # the night carries the tour poster. Wikipedia's band photo as a fallback.
     "metallica@2027-05-08": ["https://www.bcplace.com/?event=metallica2027",
                              "https://en.wikipedia.org/wiki/Metallica"],
+    # Arena shows sell through Ticketmaster/Live Nation, which refuse the art
+    # job: the band's Wikipedia photo instead.
+    "simple plan@2027-01-27": "https://en.wikipedia.org/wiki/Simple_Plan",
+    "a perfect circle@2027-04-13": "https://en.wikipedia.org/wiki/A_Perfect_Circle",
     # X-Mas in Skaville has no art of its own anywhere, and one band's photo
     # on a many-band night would be wrong. It keeps the placeholder.
 }
