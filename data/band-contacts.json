@@ -226,6 +226,22 @@
       "by": "auto"
     },
     {
+      "band": "Angry Snowmans, Pooched",
+      "checked": "2026-12-02",
+      "email": "",
+      "email_source": "",
+      "instagram": "",
+      "profiles": [
+        {
+          "name": "Bandcamp",
+          "url": "https://angrysnowmanspooched.bandcamp.com/",
+          "found": "form"
+        }
+      ],
+      "note": "Found automatically; no address published.",
+      "by": "auto"
+    },
+    {
       "band": "Antifa Dance Party",
       "checked": "2026-09-18",
       "email": "",
@@ -804,6 +820,22 @@
       "by": "auto"
     },
     {
+      "band": "BRUTAX, In Pieces, Hot Spell, Revel in the Chaos",
+      "checked": "2026-12-02",
+      "email": "",
+      "email_source": "",
+      "instagram": "",
+      "profiles": [
+        {
+          "name": "Bandcamp",
+          "url": "https://brutaxinpieceshotspellrevelinthechaos.bandcamp.com/",
+          "found": "form"
+        }
+      ],
+      "note": "Found automatically; no address published.",
+      "by": "auto"
+    },
+    {
       "band": "Burn Pattern",
       "checked": "2026-09-13",
       "email": "",
@@ -1176,6 +1208,22 @@
       "note": "",
       "by": "auto",
       "instagram": ""
+    },
+    {
+      "band": "Daisy//Cutter w/ Black Ivar, Hallucide, Splint",
+      "checked": "2026-12-02",
+      "email": "",
+      "email_source": "",
+      "instagram": "",
+      "profiles": [
+        {
+          "name": "Bandcamp",
+          "url": "https://daisycutterwblackivarhallucidesplint.bandcamp.com/",
+          "found": "form"
+        }
+      ],
+      "note": "Found automatically; no address published.",
+      "by": "auto"
     },
     {
       "band": "Danger Box",
@@ -2179,6 +2227,38 @@
         {
           "name": "Bandcamp",
           "url": "https://graveinfestation.bandcamp.com/",
+          "found": "form"
+        }
+      ],
+      "note": "Found automatically; no address published.",
+      "by": "auto"
+    },
+    {
+      "band": "Greg Rekus, Grotoko, Skellytune & Mervis Blue",
+      "checked": "2026-12-02",
+      "email": "",
+      "email_source": "",
+      "instagram": "",
+      "profiles": [
+        {
+          "name": "Bandcamp",
+          "url": "https://gregrekusgrotokoskellytuneandmervisblue.bandcamp.com/",
+          "found": "form"
+        }
+      ],
+      "note": "Found automatically; no address published.",
+      "by": "auto"
+    },
+    {
+      "band": "Gregorious, PlagueDoctor, ENDR",
+      "checked": "2026-12-02",
+      "email": "",
+      "email_source": "",
+      "instagram": "",
+      "profiles": [
+        {
+          "name": "Bandcamp",
+          "url": "https://gregoriousplaguedoctorendr.bandcamp.com/",
           "found": "form"
         }
       ],
@@ -3809,6 +3889,38 @@
       "by": "auto"
     },
     {
+      "band": "PISS, Still Depths, Radium Girls Ultra",
+      "checked": "2026-12-02",
+      "email": "",
+      "email_source": "",
+      "instagram": "",
+      "profiles": [
+        {
+          "name": "Bandcamp",
+          "url": "https://pissstilldepthsradiumgirlsultra.bandcamp.com/",
+          "found": "form"
+        }
+      ],
+      "note": "Found automatically; no address published.",
+      "by": "auto"
+    },
+    {
+      "band": "PISS, Truck Violence, Jisei",
+      "checked": "2026-12-02",
+      "email": "",
+      "email_source": "",
+      "instagram": "",
+      "profiles": [
+        {
+          "name": "Bandcamp",
+          "url": "https://pisstruckviolencejisei.bandcamp.com/",
+          "found": "form"
+        }
+      ],
+      "note": "Found automatically; no address published.",
+      "by": "auto"
+    },
+    {
       "band": "Piss. Halloween",
       "checked": "2026-09-27",
       "email": "",
@@ -3818,6 +3930,22 @@
         {
           "name": "Bandcamp",
           "url": "https://pisshalloween.bandcamp.com/",
+          "found": "form"
+        }
+      ],
+      "note": "Found automatically; no address published.",
+      "by": "auto"
+    },
+    {
+      "band": "PlagueDoctor, Gregorious, High Pain Threshold",
+      "checked": "2026-12-02",
+      "email": "",
+      "email_source": "",
+      "instagram": "",
+      "profiles": [
+        {
+          "name": "Bandcamp",
+          "url": "https://plaguedoctorgregorioushighpainthreshold.bandcamp.com/",
           "found": "form"
         }
       ],
@@ -3966,6 +4094,22 @@
         {
           "name": "Bandcamp",
           "url": "https://punkmarketvinesden.bandcamp.com/",
+          "found": "form"
+        }
+      ],
+      "note": "Found automatically; no address published.",
+      "by": "auto"
+    },
+    {
+      "band": "Punk Rock Bingo - Hosted by Lance!",
+      "checked": "2026-12-02",
+      "email": "",
+      "email_source": "",
+      "instagram": "",
+      "profiles": [
+        {
+          "name": "Bandcamp",
+          "url": "https://punkrockbingohostedbylance.bandcamp.com/",
           "found": "form"
         }
       ],
@@ -4334,6 +4478,22 @@
         {
           "name": "Site",
           "url": "https://bsky.app",
+          "found": "form"
+        }
+      ],
+      "note": "Found automatically; no address published.",
+      "by": "auto"
+    },
+    {
+      "band": "Simple Plan",
+      "checked": "2026-12-02",
+      "email": "",
+      "email_source": "",
+      "instagram": "",
+      "profiles": [
+        {
+          "name": "Bandcamp",
+          "url": "https://simpleplan.bandcamp.com/",
           "found": "form"
         }
       ],
@@ -5194,6 +5354,22 @@
       "by": "auto"
     },
     {
+      "band": "Thief and Snakes of Russia, The Nausea, Damnnation",
+      "checked": "2026-12-02",
+      "email": "",
+      "email_source": "",
+      "instagram": "",
+      "profiles": [
+        {
+          "name": "Bandcamp",
+          "url": "https://thiefandsnakesofrussiathenauseadamnnation.bandcamp.com/",
+          "found": "form"
+        }
+      ],
+      "note": "Found automatically; no address published.",
+      "by": "auto"
+    },
+    {
       "band": "Thievery Corporation",
       "checked": "2026-11-15",
       "email": "",
@@ -5203,6 +5379,22 @@
         {
           "name": "Bandcamp",
           "url": "https://thieverycorporation.bandcamp.com/",
+          "found": "form"
+        }
+      ],
+      "note": "Found automatically; no address published.",
+      "by": "auto"
+    },
+    {
+      "band": "Torrefy, Drowning in Blood, Corrode",
+      "checked": "2026-12-02",
+      "email": "",
+      "email_source": "",
+      "instagram": "",
+      "profiles": [
+        {
+          "name": "Bandcamp",
+          "url": "https://torrefydrowninginbloodcorrode.bandcamp.com/",
           "found": "form"
         }
       ],
