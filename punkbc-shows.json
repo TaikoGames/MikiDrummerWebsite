@@ -2,34 +2,6 @@
   "_comment": "Source of truth for the Punk BC shows board. Edited by hand or by the weekly refresh. Run tools/build_punkbc.py after changing this to regenerate the static cards, MusicEvent JSON-LD, and sitemap lastmod in punkbc.html. The live page also merges newer rows from the Google Sheet at runtime.",
   "shows": [
     {
-      "band": "Insomnium & Amorphis",
-      "date": "2026-11-30",
-      "time": "19:00",
-      "venue": "Rickshaw Theatre",
-      "city": "Vancouver",
-      "price": "$30 adv",
-      "ticket": "https://rickshawtheatre.com/show_listings/insomnium-amorphis/",
-      "genre": "Melodic Death Metal",
-      "notes": "With Hinayana. MRG presents. 19+",
-      "image": "https://www.mikidrummer.ca/images/shows/insomnium-amorphis-2026-11-30.jpg",
-      "curated": "",
-      "image_source": "https://commons.wikimedia.org/wiki/Special:FilePath/Insomnium_Party.San_Metal_Open_Air_2017_46.jpg?width=600"
-    },
-    {
-      "band": "Matt Hansen - The Orchid Tour",
-      "date": "2026-12-01",
-      "time": "19:00",
-      "venue": "Commodore Ballroom",
-      "city": "Vancouver",
-      "price": "",
-      "ticket": "https://www.ticketmaster.ca/matt-hansen-the-orchid-tour-vancouver-british-columbia-12-01-2026/event/110064B58595416C",
-      "genre": "",
-      "notes": "",
-      "image": "https://www.mikidrummer.ca/images/shows/matt-hansen-the-orchid-tour-2026-12-01.jpg",
-      "source": "commodore-ballroom",
-      "image_source": "https://s1.ticketm.net/dam/a/591/f30af519-7e2a-4687-909d-f2103fceb591_TABLET_LANDSCAPE_LARGE_16_9.jpg"
-    },
-    {
       "band": "Protest the Hero, Royal Tusk, Kaonashi",
       "date": "2026-12-02",
       "time": "18:00",
