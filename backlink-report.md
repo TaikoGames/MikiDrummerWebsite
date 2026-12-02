@@ -1,6 +1,6 @@
 # Backlinks
 
-45 sites checked (102 pages): **0 link back** (0 of them followed), 0 name the site without linking, 38 say nothing, 7 unreachable.
+39 sites checked (93 pages): **0 link back** (0 of them followed), 0 name the site without linking, 33 say nothing, 6 unreachable.
 
 
 _Each site is read homepage-first, then up to 5 inner pages whose URL or link text suggests a roster, links, friends, partners or credits page -- which is where a credit lives, and almost never the homepage. It is still a sample: a link buried somewhere unguessable will read here as no link._
@@ -29,10 +29,11 @@ _In weight order. A venue whose listings the board republishes is a far better u
 - **Rickshaw Theatre** (venue, weight 9) — https://rickshawtheatre.com/  ·  _no address on file_
 - **The Astoria** (venue, weight 9) — https://astoria.pub/  ·  _no address on file_
 - **The Cobalt** (venue, weight 9) — https://thecobalt.ca/  ·  _no address on file_
+- **The Cobalt** (venue, weight 9) — https://www.thecobalt.ca  ·  _no address on file_
+- **Biltmore Cabaret** (venue, weight 9) — https://biltmorecabaret.com  ·  _no address on file_
 - **The Pearl Vancouver** (venue, weight 8) — https://thepearlvancouver.com/  ·  _no address on file_
 - **Red Gate Arts Society** (venue, weight 8) — https://redgate.tv/  ·  _no address on file_
 - **GigPit** (listings, weight 8) — https://gigpit.ca/  ·  _no address on file_
-- **Commodore Ballroom** (venue, weight 7) — https://www.commodoreballroom.com/  ·  _no address on file_
 - **Kinda Cool Records** (label, weight 7) — https://www.kindacoolrecords.com/  ·  _no address on file_
 - **Alien Boys** (band, weight 7) — https://alienboys.ca/  ·  `alienboysvancouver@gmail.com`
 - **Bloodlines** (band, weight 7) — https://facedownrecords.com/family/bloodlines/  ·  `bloodlinestexas@gmail.com`
@@ -42,25 +43,19 @@ _In weight order. A venue whose listings the board republishes is a far better u
 - **Evergrey** (band, weight 7) — https://evergrey.net/contact  ·  `management@evergrey.net`
 - **Guiltless** (band, weight 7) — https://music.neurotrecordings.com  ·  `info@evilgreed.net`
 - **King Buffalo** (band, weight 7) — http://www.kingbuffalo.com  ·  `info@consequence.net`
+- **L7** (band, weight 7) — https://bsky.app  ·  `contact@dreamgames.com`
 - **Longshot** (band, weight 7) — http://morsecoderecordings.limitedrun.com  ·  `info@morsecoderecordings.com`
 - **Mean Bikini** (band, weight 7) — https://outhouseproductionsandrecords.com/bands/mean-bikini/  ·  `Outhousepr@gmail.com`
 - **The OBGMs** (band, weight 7) — http://theobgms.com/contact  ·  `mgmt@theobgms.com`
-- **Anger Within** (band, weight 5) — http://www.reverbnation.com  ·  _no address on file_
 - **Author & Punisher** (band, weight 5) — http://www.authorandpunisher.com  ·  _no address on file_
 - **BRASS** (band, weight 5) — http://vk.com  ·  _no address on file_
 - **Dead Pioneers** (band, weight 5) — https://deadpioneers.band/  ·  _no address on file_
 - **Death from Above 1979** (band, weight 5) — http://DeathFromAbove1979.com  ·  _no address on file_
-- **Exhumed** (band, weight 5) — http://www.gorefuckingmetal.blogspot.com  ·  _no address on file_
 - **Fotocrime** (band, weight 5) — http://fotocrime.com  ·  _no address on file_
-- **Guilt Trip** (band, weight 5) — http://www.mediafire.com/contact  ·  _no address on file_
 - **Larry and His Flask** (band, weight 5) — http://www.larryandhisflask.com  ·  _no address on file_
 - **Plini** (band, weight 5) — http://plini.co  ·  _no address on file_
-- **Protest the Hero** (band, weight 5) — http://www.protestthehero.ca  ·  _no address on file_
-- **Royal Tusk** (band, weight 5) — http://www.royaltuskband.com  ·  _no address on file_
-- **SiM** (band, weight 5) — https://bsky.app  ·  _no address on file_
 - **The Menzingers** (band, weight 5) — http://themenzingers.com  ·  _no address on file_
 - **The Meteors** (band, weight 5) — http://www.myspace.com  ·  _no address on file_
-- **WAAX** (band, weight 5) — http://www.waaxband.com  ·  _no address on file_
 - **Wolves in the Throne Room** (band, weight 5) — http://www.wittr.com  ·  _no address on file_
 
 ## Unreachable
@@ -68,9 +63,8 @@ _In weight order. A venue whose listings the board republishes is a far better u
 _Dead or blocking. A dead band site is also a dead link on our own board, so these are worth fixing in both directions._
 
 - The Astoria — https://theastoria.ca (URLError)
+- Commodore Ballroom — https://www.commodoreballroom.com/ (http 429)
 - Aemia — http://www.aemia.se (URLError)
 - Blackwater Holylight — https://www.normanrecords.com (http 403)
 - Dusty Pines — http://dustypinesmusic.com (URLError)
-- Nervosa — https://nervosaband.co.uk (http 303)
 - sundress — http://www.sundressnation.com (URLError)
-- The Aggrolites — https://music.aggroreggae.com (http 303)

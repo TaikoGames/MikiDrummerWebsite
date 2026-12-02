@@ -23,7 +23,7 @@
     "links": [],
     "follow": [],
     "mention_only": false,
-    "pages": 4,
+    "pages": 3,
     "status": "ok",
     "final": "https://woodiesdrumsticks.com/"
   },
@@ -51,7 +51,7 @@
     "links": [],
     "follow": [],
     "mention_only": false,
-    "pages": 4,
+    "pages": 5,
     "status": "ok",
     "final": "https://astoria.pub/"
   },
@@ -65,9 +65,23 @@
     "links": [],
     "follow": [],
     "mention_only": false,
-    "pages": 4,
+    "pages": 3,
     "status": "ok",
     "final": "https://www.thecobalt.ca/"
+  },
+  {
+    "name": "The Cobalt",
+    "url": "https://www.thecobalt.ca",
+    "kind": "venue",
+    "weight": 9,
+    "email": "",
+    "why": "The board republishes their listings",
+    "links": [],
+    "follow": [],
+    "mention_only": false,
+    "pages": 3,
+    "status": "ok",
+    "final": "https://www.thecobalt.ca"
   },
   {
     "name": "The Astoria",
@@ -83,6 +97,20 @@
     "status": "URLError"
   },
   {
+    "name": "Biltmore Cabaret",
+    "url": "https://biltmorecabaret.com",
+    "kind": "venue",
+    "weight": 9,
+    "email": "",
+    "why": "The board republishes their listings",
+    "links": [],
+    "follow": [],
+    "mention_only": false,
+    "pages": 3,
+    "status": "ok",
+    "final": "https://www.biltmorecabaret.com/"
+  },
+  {
     "name": "The Pearl Vancouver",
     "url": "https://thepearlvancouver.com/",
     "kind": "venue",
@@ -92,7 +120,7 @@
     "links": [],
     "follow": [],
     "mention_only": false,
-    "pages": 3,
+    "pages": 4,
     "status": "ok",
     "final": "https://thepearlvancouver.com/"
   },
@@ -134,9 +162,8 @@
     "links": [],
     "follow": [],
     "mention_only": false,
-    "pages": 1,
-    "status": "ok",
-    "final": "https://www.commodoreballroom.com/"
+    "pages": 0,
+    "status": "http 429"
   },
   {
     "name": "Kinda Cool Records",
@@ -265,6 +292,20 @@
     "final": "https://kingbuffalo.com/"
   },
   {
+    "name": "L7",
+    "url": "https://bsky.app",
+    "kind": "band",
+    "weight": 7,
+    "email": "contact@dreamgames.com",
+    "why": "Listed on the Punk BC board",
+    "links": [],
+    "follow": [],
+    "mention_only": false,
+    "pages": 1,
+    "status": "ok",
+    "final": "https://bsky.app"
+  },
+  {
     "name": "Longshot",
     "url": "http://morsecoderecordings.limitedrun.com",
     "kind": "band",
@@ -318,20 +359,6 @@
     "mention_only": false,
     "pages": 0,
     "status": "URLError"
-  },
-  {
-    "name": "Anger Within",
-    "url": "http://www.reverbnation.com",
-    "kind": "band",
-    "weight": 5,
-    "email": "",
-    "why": "Listed on the Punk BC board",
-    "links": [],
-    "follow": [],
-    "mention_only": false,
-    "pages": 1,
-    "status": "ok",
-    "final": "https://www.reverbnation.com/"
   },
   {
     "name": "Author & Punisher",
@@ -416,20 +443,6 @@
     "status": "URLError"
   },
   {
-    "name": "Exhumed",
-    "url": "http://www.gorefuckingmetal.blogspot.com",
-    "kind": "band",
-    "weight": 5,
-    "email": "",
-    "why": "Listed on the Punk BC board",
-    "links": [],
-    "follow": [],
-    "mention_only": false,
-    "pages": 2,
-    "status": "ok",
-    "final": "http://gorefuckingmetal.blogspot.com/"
-  },
-  {
     "name": "Fotocrime",
     "url": "http://fotocrime.com",
     "kind": "band",
@@ -442,20 +455,6 @@
     "pages": 3,
     "status": "ok",
     "final": "https://www.fotocrime.com/"
-  },
-  {
-    "name": "Guilt Trip",
-    "url": "http://www.mediafire.com/contact",
-    "kind": "band",
-    "weight": 5,
-    "email": "",
-    "why": "Listed on the Punk BC board",
-    "links": [],
-    "follow": [],
-    "mention_only": false,
-    "pages": 6,
-    "status": "ok",
-    "final": "https://www.mediafire.com/contact"
   },
   {
     "name": "Larry and His Flask",
@@ -472,19 +471,6 @@
     "final": "https://www.larryandhisflask.com/"
   },
   {
-    "name": "Nervosa",
-    "url": "https://nervosaband.co.uk",
-    "kind": "band",
-    "weight": 5,
-    "email": "",
-    "why": "Listed on the Punk BC board",
-    "links": [],
-    "follow": [],
-    "mention_only": false,
-    "pages": 0,
-    "status": "http 303"
-  },
-  {
     "name": "Plini",
     "url": "http://plini.co",
     "kind": "band",
@@ -499,48 +485,6 @@
     "final": "https://www.plini.co/"
   },
   {
-    "name": "Protest the Hero",
-    "url": "http://www.protestthehero.ca",
-    "kind": "band",
-    "weight": 5,
-    "email": "",
-    "why": "Listed on the Punk BC board",
-    "links": [],
-    "follow": [],
-    "mention_only": false,
-    "pages": 2,
-    "status": "ok",
-    "final": "http://protestthehero.ca/"
-  },
-  {
-    "name": "Royal Tusk",
-    "url": "http://www.royaltuskband.com",
-    "kind": "band",
-    "weight": 5,
-    "email": "",
-    "why": "Listed on the Punk BC board",
-    "links": [],
-    "follow": [],
-    "mention_only": false,
-    "pages": 1,
-    "status": "ok",
-    "final": "http://www.royaltuskband.com"
-  },
-  {
-    "name": "SiM",
-    "url": "https://bsky.app",
-    "kind": "band",
-    "weight": 5,
-    "email": "",
-    "why": "Listed on the Punk BC board",
-    "links": [],
-    "follow": [],
-    "mention_only": false,
-    "pages": 1,
-    "status": "ok",
-    "final": "https://bsky.app"
-  },
-  {
     "name": "sundress",
     "url": "http://www.sundressnation.com",
     "kind": "band",
@@ -552,19 +496,6 @@
     "mention_only": false,
     "pages": 0,
     "status": "URLError"
-  },
-  {
-    "name": "The Aggrolites",
-    "url": "https://music.aggroreggae.com",
-    "kind": "band",
-    "weight": 5,
-    "email": "",
-    "why": "Listed on the Punk BC board",
-    "links": [],
-    "follow": [],
-    "mention_only": false,
-    "pages": 0,
-    "status": "http 303"
   },
   {
     "name": "The Menzingers",
@@ -593,20 +524,6 @@
     "pages": 6,
     "status": "ok",
     "final": "https://myspace.com/"
-  },
-  {
-    "name": "WAAX",
-    "url": "http://www.waaxband.com",
-    "kind": "band",
-    "weight": 5,
-    "email": "",
-    "why": "Listed on the Punk BC board",
-    "links": [],
-    "follow": [],
-    "mention_only": false,
-    "pages": 2,
-    "status": "ok",
-    "final": "https://www.waaxband.com/"
   },
   {
     "name": "Wolves in the Throne Room",
