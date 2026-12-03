@@ -43,6 +43,22 @@
       "by": "auto"
     },
     {
+      "band": "A Perfect Circle",
+      "checked": "2026-12-03",
+      "email": "",
+      "email_source": "",
+      "instagram": "",
+      "profiles": [
+        {
+          "name": "Bandcamp",
+          "url": "https://aperfectcircle.bandcamp.com/",
+          "found": "form"
+        }
+      ],
+      "note": "Found automatically; no address published.",
+      "by": "auto"
+    },
+    {
       "band": "A Very Culty Christmas w/ The Getmines & Mervis Blue",
       "checked": "2026-11-20",
       "email": "",
@@ -2069,6 +2085,22 @@
         {
           "name": "Bandcamp",
           "url": "https://frankturnerandthesleepingsouls.bandcamp.com/",
+          "found": "form"
+        }
+      ],
+      "note": "Found automatically; no address published.",
+      "by": "auto"
+    },
+    {
+      "band": "From Ashes to New",
+      "checked": "2026-12-03",
+      "email": "",
+      "email_source": "",
+      "instagram": "",
+      "profiles": [
+        {
+          "name": "Bandcamp",
+          "url": "https://fromashestonew.bandcamp.com/",
           "found": "form"
         }
       ],
@@ -5395,6 +5427,22 @@
         {
           "name": "Bandcamp",
           "url": "https://torrefydrowninginbloodcorrode.bandcamp.com/",
+          "found": "form"
+        }
+      ],
+      "note": "Found automatically; no address published.",
+      "by": "auto"
+    },
+    {
+      "band": "TRHÄ, Saidan, Barbelith, Manicouagan",
+      "checked": "2026-12-03",
+      "email": "",
+      "email_source": "",
+      "instagram": "",
+      "profiles": [
+        {
+          "name": "Bandcamp",
+          "url": "https://trhsaidanbarbelithmanicouagan.bandcamp.com/",
           "found": "form"
         }
       ],
