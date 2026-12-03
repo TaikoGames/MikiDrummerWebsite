@@ -303,6 +303,12 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
+    <loc>https://www.mikidrummer.ca/shows/strange-fellows-brewing.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.7</priority>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
     <loc>https://www.mikidrummer.ca/shows/the-astoria.html</loc>
     <lastmod>2026-12-02</lastmod>
     <priority>0.7</priority>
@@ -394,6 +400,7 @@
     <priority>0.8</priority>
     <changefreq>weekly</changefreq>
   </url>
+
 
 
 

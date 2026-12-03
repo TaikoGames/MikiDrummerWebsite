@@ -273,6 +273,19 @@
       "image_source": "Made for Punk BC: no picture of this show or band could be found."
     },
     {
+      "band": "Pop Punk Social Volume 3: SLOFX, The Grouches, Blink CLXXXII",
+      "date": "2026-12-11",
+      "time": "",
+      "venue": "The Cobalt",
+      "city": "Vancouver",
+      "price": "",
+      "ticket": "https://www.eventbrite.ca/e/pop-punk-social-vol-3-tickets-2004982058309",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg",
+      "source": "vancouver-punk-calendar"
+    },
+    {
       "band": "Terrifier, Scalding, Yegg, Butcher, Mutual Trauma",
       "date": "2026-12-11",
       "time": "19:00",
@@ -297,19 +310,6 @@
       "notes": "",
       "image": "https://www.mikidrummer.ca/images/shows/tablespoons-lucinafer-brace-27namesfortears-2026-12-11.jpg",
       "image_source": "https://static.wixstatic.com/media/3470bd_3dc6532080ce418fb78232ab8b0df694~mv2.png/v1/fill/w_1080,h_1350,al_c/3470bd_3dc6532080ce418fb78232ab8b0df694~mv2.png"
-    },
-    {
-      "band": "Pop Punk Social Volume 3: SLOFX, The Grouches, Blink CLXXXII",
-      "date": "2026-12-11",
-      "time": "",
-      "venue": "The Cobalt",
-      "city": "Vancouver",
-      "price": "",
-      "ticket": "https://www.eventbrite.ca/e/pop-punk-social-vol-3-tickets-2004982058309",
-      "genre": "",
-      "notes": "",
-      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg",
-      "source": "vancouver-punk-calendar"
     },
     {
       "band": "Terrifier, Yegg, Scalding, Butcher, Mutual Trauma",
@@ -764,19 +764,6 @@
       "image_source": "Made for Punk BC: no picture of this show or band could be found."
     },
     {
-      "band": "PISS, Still Depths, Radium Girls Ultra",
-      "date": "2027-01-21",
-      "time": "19:00",
-      "venue": "Rickshaw Theatre",
-      "city": "Vancouver",
-      "price": "",
-      "ticket": "https://rickshawtheatre.com/show_listings/piss-4/",
-      "genre": "",
-      "notes": "",
-      "image": "https://www.mikidrummer.ca/images/shows/piss-still-depths-radium-girls-ultra-2027-01-21.jpg",
-      "image_source": "Made for Punk BC: no picture of this show or band could be found."
-    },
-    {
       "band": "Punk Rock Bingo - Hosted by Lance!",
       "date": "2027-01-21",
       "time": "03:00",
@@ -788,6 +775,19 @@
       "notes": "",
       "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg",
       "source": "vancouver-punk-calendar"
+    },
+    {
+      "band": "PISS, Still Depths, Radium Girls Ultra",
+      "date": "2027-01-21",
+      "time": "19:00",
+      "venue": "Rickshaw Theatre",
+      "city": "Vancouver",
+      "price": "",
+      "ticket": "https://rickshawtheatre.com/show_listings/piss-4/",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/images/shows/piss-still-depths-radium-girls-ultra-2027-01-21.jpg",
+      "image_source": "Made for Punk BC: no picture of this show or band could be found."
     },
     {
       "band": "Torrefy, Drowning in Blood, Corrode",
