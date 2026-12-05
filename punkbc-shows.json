@@ -447,6 +447,32 @@
       "image_source": "Made for Punk BC: no picture of this show or band could be found."
     },
     {
+      "band": "Punks Not Dead NYE Bash with Skung, The Fomites, and Balcony 182",
+      "date": "2026-12-31",
+      "time": "",
+      "venue": "Strange Fellows Brewing",
+      "city": "Vancouver",
+      "price": "",
+      "ticket": "https://shop.strangefellowsbrewing.com/products/new-years-eve-bash",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg",
+      "source": "vancouver-punk-calendar"
+    },
+    {
+      "band": "NYE at the Cobalt! w/ Krash, Skraeling, Trenchraid, Brutalize",
+      "date": "2026-12-31",
+      "time": "",
+      "venue": "The Cobalt",
+      "city": "Vancouver",
+      "price": "",
+      "ticket": "https://facebook.com/events/s/new-years-eve-at-the-cobalt-w-/2112665872947659/",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg",
+      "source": "vancouver-punk-calendar"
+    },
+    {
       "band": "Thievery Corporation",
       "date": "2027-01-01",
       "time": "19:00",
@@ -746,6 +772,19 @@
       "image": "https://www.mikidrummer.ca/images/shows/ydg-2027-01-22.jpg",
       "source": "commodore-ballroom",
       "image_source": "https://s1.ticketm.net/dam/a/22f/b93f3e1b-a05a-4f2b-a6c9-c74d036a922f_TABLET_LANDSCAPE_LARGE_16_9.jpg"
+    },
+    {
+      "band": "Emma Goldman, JISEI, Taking Tiger Mountain, Disruptions (all proceeds to DULF!)",
+      "date": "2027-01-22",
+      "time": "",
+      "venue": "Red Gate Arts Society",
+      "city": "Vancouver",
+      "price": "",
+      "ticket": "",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg",
+      "source": "vancouver-punk-calendar"
     },
     {
       "band": "Daisy//Cutter w/ Black Ivar, Hallucide, Splint",
