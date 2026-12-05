@@ -1,49 +1,6 @@
 {
   "_readme": "Shows found by tools/collect_shows.py, waiting for review at /shows-queue.html. Nothing in here is on the site. Approving a row moves it to punkbc-shows.json; turning one down records it in \"dismissed\" so the collector never offers it again.",
-  "pending": [
-    {
-      "band": "Punks Not Dead NYE Bash with Skung, The Fomites, and Balcony 182",
-      "date": "2026-12-31",
-      "time": "",
-      "venue": "Strange Fellows Brewing",
-      "city": "Vancouver",
-      "price": "",
-      "ticket": "https://shop.strangefellowsbrewing.com/products/new-years-eve-bash",
-      "genre": "",
-      "notes": "",
-      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg",
-      "source": "vancouver-punk-calendar",
-      "first_seen": "2026-12-03"
-    },
-    {
-      "band": "NYE at the Cobalt! w/ Krash, Skraeling, Trenchraid, Brutalize",
-      "date": "2026-12-31",
-      "time": "",
-      "venue": "The Cobalt",
-      "city": "Vancouver",
-      "price": "",
-      "ticket": "https://facebook.com/events/s/new-years-eve-at-the-cobalt-w-/2112665872947659/",
-      "genre": "",
-      "notes": "",
-      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg",
-      "source": "vancouver-punk-calendar",
-      "first_seen": "2026-12-03"
-    },
-    {
-      "band": "Emma Goldman, JISEI, Taking Tiger Mountain, Disruptions (all proceeds to DULF!)",
-      "date": "2027-01-22",
-      "time": "",
-      "venue": "Red Gate Arts Society",
-      "city": "Vancouver",
-      "price": "",
-      "ticket": "",
-      "genre": "",
-      "notes": "",
-      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg",
-      "source": "vancouver-punk-calendar",
-      "first_seen": "2026-12-03"
-    }
-  ],
+  "pending": [],
   "dismissed": [
     {
       "band": "Morgan and Clay play acoustic guitar and sing songs for people playing pool downstairs at Wise Hall and Lounge",
