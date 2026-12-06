@@ -2,47 +2,6 @@
   "_comment": "Source of truth for the Punk BC shows board. Edited by hand or by the weekly refresh. Run tools/build_punkbc.py after changing this to regenerate the static cards, MusicEvent JSON-LD, and sitemap lastmod in punkbc.html. The live page also merges newer rows from the Google Sheet at runtime.",
   "shows": [
     {
-      "band": "Ozzy's Birthday Bash: Fundraiser for Parkinson Society BC Ft. Black Wizard, Space Queen, Burnt Lung, Ever Age, Dark Recollection, SweetBeast",
-      "date": "2026-12-05",
-      "time": "",
-      "venue": "Rickshaw Theatre",
-      "city": "Vancouver",
-      "price": "",
-      "ticket": "https://facebook.com/events/s/ozzys-birthday-bash-fundraiser/2273647270155046/",
-      "genre": "",
-      "notes": "",
-      "image": "https://www.mikidrummer.ca/images/shows/ozzy-s-birthday-bash-fundraiser-for-parkinson-society-bc-ft--2026-12-05.jpg",
-      "source": "vancouver-punk-calendar",
-      "image_source": "Made for Punk BC: no picture of this show or band could be found."
-    },
-    {
-      "band": "Emo Orchestra",
-      "date": "2026-12-05",
-      "time": "18:00",
-      "venue": "Harbour Event & Convention Centre",
-      "city": "Vancouver",
-      "price": "",
-      "ticket": "https://facebook.com/events/s/emo-orchestra-w-the-spill-canv/1416258253798343/",
-      "genre": "Emo",
-      "notes": "With The Spill Canvas and Greywind. 19+",
-      "image": "https://www.mikidrummer.ca/images/shows/emo-orchestra-2026-12-05.jpg",
-      "curated": "",
-      "image_source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/The_Spill_Canvas%2C_2005-09-16%2C_The_Masquerade_%28Hell%29%2C_Atlanta.jpg/1280px-The_Spill_Canvas%2C_2005-09-16%2C_The_Masquerade_%28Hell%29%2C_Atlanta.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
-    },
-    {
-      "band": "Hope Slide, worrywart, The Hausplants, tomato trader",
-      "date": "2026-12-05",
-      "time": "20:00",
-      "venue": "Green Auto",
-      "city": "Vancouver",
-      "price": "$15",
-      "ticket": "https://gigpit.ca/shows/event:dH51pnz643w",
-      "genre": "",
-      "notes": "",
-      "image": "https://www.mikidrummer.ca/images/shows/hope-slide-worrywart-the-hausplants-tomato-trader-2026-12-05.jpg",
-      "image_source": "https://api.gigpit.ca/services/images/ZS-VtsF4rnA?height=1200"
-    },
-    {
       "band": "A Very Culty Christmas w/ The Getmines & Mervis Blue",
       "date": "2026-12-06",
       "time": "",
