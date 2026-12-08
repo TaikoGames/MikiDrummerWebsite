@@ -2,33 +2,6 @@
   "_comment": "Source of truth for the Punk BC shows board. Edited by hand or by the weekly refresh. Run tools/build_punkbc.py after changing this to regenerate the static cards, MusicEvent JSON-LD, and sitemap lastmod in punkbc.html. The live page also merges newer rows from the Google Sheet at runtime.",
   "shows": [
     {
-      "band": "A Very Culty Christmas w/ The Getmines & Mervis Blue",
-      "date": "2026-12-06",
-      "time": "",
-      "venue": "The Cobalt",
-      "city": "Vancouver",
-      "price": "",
-      "ticket": "https://facebook.com/events/s/a-very-culty-christmas-w-the-g/1464225678998814/",
-      "genre": "",
-      "notes": "",
-      "image": "https://www.mikidrummer.ca/images/shows/a-very-culty-christmas-w-the-getmines-mervis-blue-2026-12-06.jpg",
-      "source": "vancouver-punk-calendar",
-      "image_source": "Made for Punk BC: no picture of this show or band could be found."
-    },
-    {
-      "band": "T4T Fest: ?NUMB?DAME?, Doom Loops, 2girls1daw, Rougaroux, Girl Death, Disaster in a Dress, DJ xoxo_starling",
-      "date": "2026-12-06",
-      "time": "18:30",
-      "venue": "Green Auto",
-      "city": "Vancouver",
-      "price": "$15",
-      "ticket": "https://gigpit.ca/shows/event:3WZniYdT7Ec",
-      "genre": "",
-      "notes": "",
-      "image": "https://www.mikidrummer.ca/images/shows/t4t-fest-numb-dame-doom-loops-2girls1daw-rougaroux-girl-deat-2026-12-06.jpg",
-      "image_source": "https://api.gigpit.ca/services/images/GI5gaNJ0WlM?height=1200"
-    },
-    {
       "band": "Trivium, In Flames",
       "date": "2026-12-08",
       "time": "18:35",
