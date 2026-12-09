@@ -1,6 +1,21 @@
 {
   "_readme": "Shows found by tools/collect_shows.py, waiting for review at /shows-queue.html. Nothing in here is on the site. Approving a row moves it to punkbc-shows.json; turning one down records it in \"dismissed\" so the collector never offers it again.",
-  "pending": [],
+  "pending": [
+    {
+      "band": "Madball",
+      "date": "2027-03-02",
+      "time": "",
+      "venue": "The Pearl",
+      "city": "Vancouver",
+      "price": "",
+      "ticket": "https://facebook.com/events/s/madball/1972182417397327/",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg",
+      "source": "vancouver-punk-calendar",
+      "first_seen": "2026-12-09"
+    }
+  ],
   "dismissed": [
     {
       "band": "Morgan and Clay play acoustic guitar and sing songs for people playing pool downstairs at Wise Hall and Lounge",
@@ -49,8 +64,8 @@
     }
   ],
   "last_good": {
-    "vancouver-punk-calendar": 1160,
+    "vancouver-punk-calendar": 1161,
     "commodore-ballroom": 25
   },
-  "updated": "2026-12-08"
+  "updated": "2026-12-09"
 }
