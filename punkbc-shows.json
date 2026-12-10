@@ -2,33 +2,6 @@
   "_comment": "Source of truth for the Punk BC shows board. Edited by hand or by the weekly refresh. Run tools/build_punkbc.py after changing this to regenerate the static cards, MusicEvent JSON-LD, and sitemap lastmod in punkbc.html. The live page also merges newer rows from the Google Sheet at runtime.",
   "shows": [
     {
-      "band": "Trivium, In Flames",
-      "date": "2026-12-08",
-      "time": "18:35",
-      "venue": "Doug Mitchell Sports Centre",
-      "city": "Vancouver",
-      "price": "",
-      "ticket": "https://www.livenation.com/event/1778v0G626kRQJ1/trivium-crown-in-the-grave-world-tour",
-      "genre": "",
-      "notes": "",
-      "image": "https://www.mikidrummer.ca/images/shows/trivium-in-flames-2026-12-08.jpg",
-      "image_source": "Made for Punk BC: no picture of this show or band could be found."
-    },
-    {
-      "band": "Matt Rogers: THIS TIME IT'S *REALLY* CHRISTMAS Tour",
-      "date": "2026-12-08",
-      "time": "19:00",
-      "venue": "Commodore Ballroom",
-      "city": "Vancouver",
-      "price": "",
-      "ticket": "https://www.ticketmaster.ca/matt-rogers-this-time-its-really-vancouver-british-columbia-12-08-2026/event/11006519E8F1EB29",
-      "genre": "",
-      "notes": "",
-      "image": "https://www.mikidrummer.ca/images/shows/matt-rogers-this-time-it-s-really-christmas-tour-2026-12-08.jpg",
-      "source": "commodore-ballroom",
-      "image_source": "https://s1.ticketm.net/dam/a/eb9/3907ef01-ee19-4e3b-9b80-bc287e2ddeb9_TABLET_LANDSCAPE_LARGE_16_9.jpg"
-    },
-    {
       "band": "The Dread Crew of Oddwood",
       "date": "2026-12-09",
       "time": "19:00",
