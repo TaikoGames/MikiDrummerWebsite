@@ -28,7 +28,7 @@
     },
     {
       "band": "3 Inches of Blood",
-      "checked": "2026-10-25",
+      "checked": "2026-12-10",
       "email": "",
       "email_source": "",
       "instagram": "",
@@ -222,7 +222,7 @@
     },
     {
       "band": "Angry Snowmans",
-      "checked": "2026-10-25",
+      "checked": "2026-12-10",
       "email": "",
       "email_source": "",
       "instagram": "",
@@ -507,7 +507,7 @@
     },
     {
       "band": "Beherit",
-      "checked": "2026-10-26",
+      "checked": "2026-12-10",
       "email": "",
       "email_source": "",
       "instagram": "",
@@ -1058,7 +1058,7 @@
     },
     {
       "band": "Covenant Festival and Nuclear War Now present",
-      "checked": "2026-10-26",
+      "checked": "2026-12-10",
       "email": "",
       "email_source": "",
       "instagram": "",
@@ -1378,7 +1378,7 @@
     },
     {
       "band": "Death from Above 1979",
-      "checked": "2026-10-26",
+      "checked": "2026-12-10",
       "email": "",
       "email_source": "",
       "instagram": "",
@@ -1386,11 +1386,6 @@
         {
           "name": "Bandcamp",
           "url": "https://deathfromabove1979.bandcamp.com/",
-          "found": "form"
-        },
-        {
-          "name": "Site",
-          "url": "http://DeathFromAbove1979.com",
           "found": "form"
         }
       ],
@@ -2251,7 +2246,7 @@
     },
     {
       "band": "Grave Infestation",
-      "checked": "2026-10-26",
+      "checked": "2026-12-10",
       "email": "",
       "email_source": "",
       "instagram": "",
@@ -3023,10 +3018,10 @@
     },
     {
       "band": "Larry and His Flask",
-      "checked": "2026-10-26",
+      "checked": "2026-12-10",
       "email": "",
       "email_source": "",
-      "instagram": "",
+      "instagram": "larryandhisflask",
       "profiles": [
         {
           "name": "Bandcamp",
@@ -3034,24 +3029,14 @@
           "found": "form"
         },
         {
-          "name": "twitter.com",
-          "url": "http://www.twitter.com/larrysflask",
+          "name": "Instagram",
+          "url": "http://www.instagram.com/larryandhisflask",
           "found": "profile"
         },
         {
-          "name": "youtube.com",
-          "url": "http://www.youtube.com/larryandhisflask",
+          "name": "songkick.com",
+          "url": "https://www.songkick.com/concerts/43466211-larry-and-his-flask-at-churchill-school?utm_source=1471&utm_medium=partner&quot;,&quot;venue&quot;:&quot;Churchill",
           "found": "profile"
-        },
-        {
-          "name": "Site",
-          "url": "http://www.larryandhisflask.com",
-          "found": "form"
-        },
-        {
-          "name": "Site",
-          "url": "http://www.myspace.com",
-          "found": "form"
         }
       ],
       "note": "Found automatically; no address published.",
@@ -3701,7 +3686,7 @@
     },
     {
       "band": "Northlane",
-      "checked": "2026-10-25",
+      "checked": "2026-12-10",
       "email": "",
       "email_source": "",
       "instagram": "northlane",
@@ -3718,7 +3703,7 @@
         },
         {
           "name": "songkick.com",
-          "url": "https://www.songkick.com/concerts/43351332-northlane-at-metro-city?utm_source=1471&utm_medium=partner&quot;,&quot;venue&quot;:&quot;Metro",
+          "url": "https://www.songkick.com/concerts/43091555-northlane-at-turbinenhalle-1?utm_source=1471&utm_medium=partner&quot;,&quot;venue&quot;:&quot;Turbinenhalle",
           "found": "profile"
         }
       ],
@@ -4645,7 +4630,7 @@
     },
     {
       "band": "Sorguinazia. The Invisible Orange",
-      "checked": "2026-10-26",
+      "checked": "2026-12-10",
       "email": "",
       "email_source": "",
       "instagram": "",
@@ -5052,7 +5037,7 @@
     },
     {
       "band": "The Damned",
-      "checked": "2026-10-26",
+      "checked": "2026-12-10",
       "email": "",
       "email_source": "",
       "instagram": "",
@@ -5648,7 +5633,7 @@
     },
     {
       "band": "Winona Fighter",
-      "checked": "2026-10-25",
+      "checked": "2026-12-10",
       "email": "",
       "email_source": "",
       "instagram": "",
@@ -5738,29 +5723,14 @@
     },
     {
       "band": "Wolves in the Throne Room",
-      "checked": "2026-10-25",
+      "checked": "2026-12-10",
       "email": "",
       "email_source": "",
-      "instagram": "wittrofficial",
+      "instagram": "",
       "profiles": [
         {
           "name": "Bandcamp",
           "url": "https://wolvesinthethroneroom.bandcamp.com/",
-          "found": "form"
-        },
-        {
-          "name": "Instagram",
-          "url": "https://www.instagram.com/wittrofficial",
-          "found": "profile"
-        },
-        {
-          "name": "youtube.com",
-          "url": "https://www.youtube.com/@wolvesinthethroneroomofficial",
-          "found": "profile"
-        },
-        {
-          "name": "Site",
-          "url": "http://www.wittr.com",
           "found": "form"
         }
       ],
