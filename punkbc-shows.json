@@ -2,19 +2,6 @@
   "_comment": "Source of truth for the Punk BC shows board. Edited by hand or by the weekly refresh. Run tools/build_punkbc.py after changing this to regenerate the static cards, MusicEvent JSON-LD, and sitemap lastmod in punkbc.html. The live page also merges newer rows from the Google Sheet at runtime.",
   "shows": [
     {
-      "band": "The Dread Crew of Oddwood",
-      "date": "2026-12-09",
-      "time": "19:00",
-      "venue": "Astoria Pub",
-      "city": "Vancouver",
-      "price": "$25",
-      "ticket": "https://orangetickets.ca/detalles_evento.php?id_evento=2284",
-      "genre": "",
-      "notes": "",
-      "image": "https://www.mikidrummer.ca/images/shows/the-dread-crew-of-oddwood-2026-12-09.jpg",
-      "image_source": "Made for Punk BC: no picture of this show or band could be found."
-    },
-    {
       "band": "Pop Punk Social Volume 3: SLOFX, The Grouches, Blink CLXXXII",
       "date": "2026-12-11",
       "time": "",
