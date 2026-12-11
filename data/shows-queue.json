@@ -2,6 +2,20 @@
   "_readme": "Shows found by tools/collect_shows.py, waiting for review at /shows-queue.html. Nothing in here is on the site. Approving a row moves it to punkbc-shows.json; turning one down records it in \"dismissed\" so the collector never offers it again.",
   "pending": [
     {
+      "band": "Needles//Pins, Electric Brains, Night Court",
+      "date": "2027-01-30",
+      "time": "",
+      "venue": "Green Auto",
+      "city": "Vancouver",
+      "price": "",
+      "ticket": "",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg",
+      "source": "vancouver-punk-calendar",
+      "first_seen": "2026-12-11"
+    },
+    {
       "band": "Madball",
       "date": "2027-03-02",
       "time": "",
@@ -64,8 +78,8 @@
     }
   ],
   "last_good": {
-    "vancouver-punk-calendar": 1161,
+    "vancouver-punk-calendar": 1162,
     "commodore-ballroom": 25
   },
-  "updated": "2026-12-10"
+  "updated": "2026-12-11"
 }
