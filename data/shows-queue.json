@@ -16,6 +16,20 @@
       "first_seen": "2026-12-11"
     },
     {
+      "band": "The Drowns w/ The Highsides & TBD",
+      "date": "2027-02-05",
+      "time": "",
+      "venue": "The Cobalt",
+      "city": "Vancouver",
+      "price": "",
+      "ticket": "https://facebook.com/events/s/the-drowns-with-the-highsides-/1536655104973055/",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg",
+      "source": "vancouver-punk-calendar",
+      "first_seen": "2026-12-12"
+    },
+    {
       "band": "Madball",
       "date": "2027-03-02",
       "time": "",
@@ -78,8 +92,8 @@
     }
   ],
   "last_good": {
-    "vancouver-punk-calendar": 1162,
+    "vancouver-punk-calendar": 1163,
     "commodore-ballroom": 25
   },
-  "updated": "2026-12-11"
+  "updated": "2026-12-12"
 }
