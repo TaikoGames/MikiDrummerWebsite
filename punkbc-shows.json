@@ -634,6 +634,19 @@
       "image_source": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/4a/29/1c/4a291c81-3221-8fc9-4003-11e7eae8aaf9/ami-identity-854dc5690f8fa39f6b84488dacc0f93a-2025-12-01T02-24-58.809Z_cropped.png/1200x630cw.png"
     },
     {
+      "band": "Needles//Pins, Electric Brains, Night Court",
+      "date": "2027-01-30",
+      "time": "",
+      "venue": "Green Auto",
+      "city": "Vancouver",
+      "price": "",
+      "ticket": "",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg",
+      "source": "vancouver-punk-calendar"
+    },
+    {
       "band": "The Sheepdogs",
       "date": "2027-01-30",
       "time": "19:00",
@@ -661,13 +674,13 @@
       "image_source": "Made for Punk BC: no picture of this show or band could be found."
     },
     {
-      "band": "Needles//Pins, Electric Brains, Night Court",
-      "date": "2027-01-30",
+      "band": "The Drowns w/ The Highsides & TBD",
+      "date": "2027-02-05",
       "time": "",
-      "venue": "Green Auto",
+      "venue": "The Cobalt",
       "city": "Vancouver",
       "price": "",
-      "ticket": "",
+      "ticket": "https://facebook.com/events/s/the-drowns-with-the-highsides-/1536655104973055/",
       "genre": "",
       "notes": "",
       "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg",
@@ -686,19 +699,6 @@
       "image": "https://www.mikidrummer.ca/images/shows/winona-fighter-2027-02-05.jpg",
       "curated": "",
       "image_source": "https://www.melodicmag.com/wp-content/uploads/2026/06/winona-LEAD-PIC-scaled.jpg"
-    },
-    {
-      "band": "The Drowns w/ The Highsides & TBD",
-      "date": "2027-02-05",
-      "time": "",
-      "venue": "The Cobalt",
-      "city": "Vancouver",
-      "price": "",
-      "ticket": "https://facebook.com/events/s/the-drowns-with-the-highsides-/1536655104973055/",
-      "genre": "",
-      "notes": "",
-      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg",
-      "source": "vancouver-punk-calendar"
     },
     {
       "band": "Jesse Roper",
