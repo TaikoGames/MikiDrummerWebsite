@@ -1,49 +1,6 @@
 {
   "_readme": "Shows found by tools/collect_shows.py, waiting for review at /shows-queue.html. Nothing in here is on the site. Approving a row moves it to punkbc-shows.json; turning one down records it in \"dismissed\" so the collector never offers it again.",
-  "pending": [
-    {
-      "band": "Needles//Pins, Electric Brains, Night Court",
-      "date": "2027-01-30",
-      "time": "",
-      "venue": "Green Auto",
-      "city": "Vancouver",
-      "price": "",
-      "ticket": "",
-      "genre": "",
-      "notes": "",
-      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg",
-      "source": "vancouver-punk-calendar",
-      "first_seen": "2026-12-11"
-    },
-    {
-      "band": "The Drowns w/ The Highsides & TBD",
-      "date": "2027-02-05",
-      "time": "",
-      "venue": "The Cobalt",
-      "city": "Vancouver",
-      "price": "",
-      "ticket": "https://facebook.com/events/s/the-drowns-with-the-highsides-/1536655104973055/",
-      "genre": "",
-      "notes": "",
-      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg",
-      "source": "vancouver-punk-calendar",
-      "first_seen": "2026-12-12"
-    },
-    {
-      "band": "Madball",
-      "date": "2027-03-02",
-      "time": "",
-      "venue": "The Pearl",
-      "city": "Vancouver",
-      "price": "",
-      "ticket": "https://facebook.com/events/s/madball/1972182417397327/",
-      "genre": "",
-      "notes": "",
-      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg",
-      "source": "vancouver-punk-calendar",
-      "first_seen": "2026-12-09"
-    }
-  ],
+  "pending": [],
   "dismissed": [
     {
       "band": "Morgan and Clay play acoustic guitar and sing songs for people playing pool downstairs at Wise Hall and Lounge",
