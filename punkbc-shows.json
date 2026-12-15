@@ -2,47 +2,6 @@
   "_comment": "Source of truth for the Punk BC shows board. Edited by hand or by the weekly refresh. Run tools/build_punkbc.py after changing this to regenerate the static cards, MusicEvent JSON-LD, and sitemap lastmod in punkbc.html. The live page also merges newer rows from the Google Sheet at runtime.",
   "shows": [
     {
-      "band": "Kingfisher Bluez Christmas Party - ALL AGES MATINEE",
-      "date": "2026-12-13",
-      "time": "13:00",
-      "venue": "Commodore Ballroom",
-      "city": "Vancouver",
-      "price": "",
-      "ticket": "https://www.ticketmaster.ca/kingfisher-bluez-christmas-party-all-ages-vancouver-british-columbia-12-13-2026/event/110065710F3FC107",
-      "genre": "",
-      "notes": "",
-      "image": "https://www.mikidrummer.ca/images/shows/kingfisher-bluez-christmas-party-all-ages-matinee-2026-12-13.jpg",
-      "source": "commodore-ballroom",
-      "image_source": "https://s1.ticketm.net/dam/a/b74/9442dd51-42b9-428e-998c-4695d321fb74_TABLET_LANDSCAPE_LARGE_16_9.jpg"
-    },
-    {
-      "band": "Wayfarer, John Haughm, Tribunal",
-      "date": "2026-12-13",
-      "time": "19:00",
-      "venue": "Astoria Pub",
-      "city": "Vancouver",
-      "price": "$25",
-      "ticket": "https://orangetickets.ca/detalles_evento.php?id_evento=2336",
-      "genre": "",
-      "notes": "",
-      "image": "https://www.mikidrummer.ca/images/shows/wayfarer-john-haughm-tribunal-2026-12-13.jpg",
-      "image_source": "Made for Punk BC: no picture of this show or band could be found."
-    },
-    {
-      "band": "Punk Market @ Vines Den",
-      "date": "2026-12-13",
-      "time": "22:00",
-      "venue": "825 E Hastings St",
-      "city": "Vancouver",
-      "price": "",
-      "ticket": "https://www.instagram.com/p/DfXpKigvGEQ/",
-      "genre": "",
-      "notes": "",
-      "image": "https://www.mikidrummer.ca/images/shows/punk-market-vines-den-2026-12-13.jpg",
-      "source": "vancouver-punk-calendar",
-      "image_source": "Made for Punk BC: no picture of this show or band could be found."
-    },
-    {
       "band": "ZULAN",
       "date": "2026-12-17",
       "time": "20:00",
