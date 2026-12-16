@@ -14,6 +14,20 @@
       "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg",
       "source": "vancouver-punk-calendar",
       "first_seen": "2026-12-15"
+    },
+    {
+      "band": "Fuck February Fest: Bison, Erosion, Waingro, Franklin, Chunk",
+      "date": "2027-02-27",
+      "time": "",
+      "venue": "Rickshaw Theatre",
+      "city": "Vancouver",
+      "price": "",
+      "ticket": "",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg",
+      "source": "vancouver-punk-calendar",
+      "first_seen": "2026-12-16"
     }
   ],
   "dismissed": [
@@ -64,8 +78,8 @@
     }
   ],
   "last_good": {
-    "vancouver-punk-calendar": 1164,
+    "vancouver-punk-calendar": 1165,
     "commodore-ballroom": 25
   },
-  "updated": "2026-12-15"
+  "updated": "2026-12-16"
 }
