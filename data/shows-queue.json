@@ -2,6 +2,20 @@
   "_readme": "Shows found by tools/collect_shows.py, waiting for review at /shows-queue.html. Nothing in here is on the site. Approving a row moves it to punkbc-shows.json; turning one down records it in \"dismissed\" so the collector never offers it again.",
   "pending": [
     {
+      "band": "East Van Xmas",
+      "date": "2026-12-18",
+      "time": "",
+      "venue": "The Princeton Pub & Grill",
+      "city": "Vancouver",
+      "price": "",
+      "ticket": "https://facebook.com/events/s/eastvan-xmas/4602419300046125/",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg",
+      "source": "vancouver-punk-calendar",
+      "first_seen": "2026-12-16"
+    },
+    {
       "band": "Gottleib with Zero Index, and Speak With The Devil",
       "date": "2027-02-16",
       "time": "",
@@ -78,7 +92,7 @@
     }
   ],
   "last_good": {
-    "vancouver-punk-calendar": 1165,
+    "vancouver-punk-calendar": 1166,
     "commodore-ballroom": 25
   },
   "updated": "2026-12-16"
