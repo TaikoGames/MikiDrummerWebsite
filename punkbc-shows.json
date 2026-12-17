@@ -16,6 +16,19 @@
       "image_source": "https://s1.ticketm.net/dam/a/e60/99ffb6f0-cc7c-49bd-95e0-d71862719e60_TABLET_LANDSCAPE_LARGE_16_9.jpg"
     },
     {
+      "band": "East Van Xmas",
+      "date": "2026-12-18",
+      "time": "",
+      "venue": "The Princeton Pub & Grill",
+      "city": "Vancouver",
+      "price": "",
+      "ticket": "https://facebook.com/events/s/eastvan-xmas/4602419300046125/",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg",
+      "source": "vancouver-punk-calendar"
+    },
+    {
       "band": "Early Moods, Spell, Dagger",
       "date": "2026-12-18",
       "time": "19:00",
@@ -68,19 +81,6 @@
       "image": "https://www.mikidrummer.ca/images/shows/the-funk-hunters-funk-the-halls-2026-12-18.jpg",
       "source": "commodore-ballroom",
       "image_source": "https://s1.ticketm.net/dam/a/7ff/ad5ea6f3-30d3-4bbd-a8ab-4fc29edf87ff_TABLET_LANDSCAPE_LARGE_16_9.jpg"
-    },
-    {
-      "band": "East Van Xmas",
-      "date": "2026-12-18",
-      "time": "",
-      "venue": "The Princeton Pub & Grill",
-      "city": "Vancouver",
-      "price": "",
-      "ticket": "https://facebook.com/events/s/eastvan-xmas/4602419300046125/",
-      "genre": "",
-      "notes": "",
-      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg",
-      "source": "vancouver-punk-calendar"
     },
     {
       "band": "Angry Snowmans, Pooched",
