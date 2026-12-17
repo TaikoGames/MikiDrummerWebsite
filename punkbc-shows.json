@@ -70,6 +70,19 @@
       "image_source": "https://s1.ticketm.net/dam/a/7ff/ad5ea6f3-30d3-4bbd-a8ab-4fc29edf87ff_TABLET_LANDSCAPE_LARGE_16_9.jpg"
     },
     {
+      "band": "East Van Xmas",
+      "date": "2026-12-18",
+      "time": "",
+      "venue": "The Princeton Pub & Grill",
+      "city": "Vancouver",
+      "price": "",
+      "ticket": "https://facebook.com/events/s/eastvan-xmas/4602419300046125/",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg",
+      "source": "vancouver-punk-calendar"
+    },
+    {
       "band": "Angry Snowmans, Pooched",
       "date": "2026-12-19",
       "time": "19:30",
@@ -718,6 +731,19 @@
       "image_source": "https://s1.ticketm.net/dam/a/2f7/04aa3372-9be3-48dc-9c8a-e301b64a22f7_TABLET_LANDSCAPE_LARGE_16_9.jpg"
     },
     {
+      "band": "Gottleib with Zero Index, and Speak With The Devil",
+      "date": "2027-02-16",
+      "time": "",
+      "venue": "Red Gate Arts Society",
+      "city": "Vancouver",
+      "price": "",
+      "ticket": "https://facebook.com/events/s/gottlieb-with-zero-index-and-s/2958623804524453/",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg",
+      "source": "vancouver-punk-calendar"
+    },
+    {
       "band": "Strangelove: The Depeche Mode Experience",
       "date": "2027-02-19",
       "time": "19:00",
@@ -771,6 +797,19 @@
       "image": "https://www.mikidrummer.ca/images/shows/eluveitie-2027-02-26.jpg",
       "curated": "",
       "image_source": "https://commons.wikimedia.org/wiki/Special:FilePath/Eluveitie_-_Manchester_2025.jpg?width=600"
+    },
+    {
+      "band": "Fuck February Fest: Bison, Erosion, Waingro, Franklin, Chunk",
+      "date": "2027-02-27",
+      "time": "",
+      "venue": "Rickshaw Theatre",
+      "city": "Vancouver",
+      "price": "",
+      "ticket": "",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg",
+      "source": "vancouver-punk-calendar"
     },
     {
       "band": "Jack Kays",
