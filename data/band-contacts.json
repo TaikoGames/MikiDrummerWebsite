@@ -1317,7 +1317,7 @@
     },
     {
       "band": "Dead Bars",
-      "checked": "2026-11-03",
+      "checked": "2026-12-18",
       "email": "",
       "email_source": "",
       "instagram": "",
@@ -1329,7 +1329,7 @@
         },
         {
           "name": "songkick.com",
-          "url": "https://www.songkick.com/concerts/43449573-dead-bars-at-sunset-tavern?utm_source=1471&utm_medium=partner&quot;,&quot;venue&quot;:&quot;Sunset",
+          "url": "https://www.songkick.com/concerts/43332994-bouncing-souls-at-van-buren?utm_source=1471&utm_medium=partner&quot;,&quot;venue&quot;:&quot;The",
           "found": "profile"
         }
       ],
@@ -1748,6 +1748,22 @@
       "note": "Found automatically; no address published.",
       "by": "auto",
       "instagram": "earthcrisisofficial"
+    },
+    {
+      "band": "East Van Xmas",
+      "checked": "2026-12-18",
+      "email": "",
+      "email_source": "",
+      "instagram": "",
+      "profiles": [
+        {
+          "name": "Bandcamp",
+          "url": "https://eastvanxmas.bandcamp.com/",
+          "found": "form"
+        }
+      ],
+      "note": "Found automatically; no address published.",
+      "by": "auto"
     },
     {
       "band": "Elder",
@@ -2206,6 +2222,22 @@
       "note": "Found automatically; no address published.",
       "by": "auto",
       "instagram": ""
+    },
+    {
+      "band": "Gottleib with Zero Index, and Speak With The Devil",
+      "checked": "2026-12-18",
+      "email": "",
+      "email_source": "",
+      "instagram": "",
+      "profiles": [
+        {
+          "name": "Bandcamp",
+          "url": "https://gottleibwithzeroindexandspeakwiththedevil.bandcamp.com/",
+          "found": "form"
+        }
+      ],
+      "note": "Found automatically; no address published.",
+      "by": "auto"
     },
     {
       "band": "Goya",
@@ -3608,7 +3640,7 @@
     },
     {
       "band": "Nervosa",
-      "checked": "2026-11-03",
+      "checked": "2026-12-18",
       "email": "",
       "email_source": "",
       "instagram": "",
@@ -4785,7 +4817,7 @@
     },
     {
       "band": "Suicide Machines",
-      "checked": "2026-11-03",
+      "checked": "2026-12-18",
       "email": "",
       "email_source": "",
       "instagram": "",
@@ -5006,7 +5038,7 @@
     },
     {
       "band": "The Aggrolites",
-      "checked": "2026-11-03",
+      "checked": "2026-12-18",
       "email": "",
       "email_source": "",
       "instagram": "",
@@ -5022,7 +5054,7 @@
     },
     {
       "band": "The Bouncing Souls",
-      "checked": "2026-11-03",
+      "checked": "2026-12-18",
       "email": "",
       "email_source": "",
       "instagram": "",
