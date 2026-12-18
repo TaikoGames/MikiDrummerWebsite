@@ -2,20 +2,6 @@
   "_comment": "Source of truth for the Punk BC shows board. Edited by hand or by the weekly refresh. Run tools/build_punkbc.py after changing this to regenerate the static cards, MusicEvent JSON-LD, and sitemap lastmod in punkbc.html. The live page also merges newer rows from the Google Sheet at runtime.",
   "shows": [
     {
-      "band": "ZULAN",
-      "date": "2026-12-17",
-      "time": "20:00",
-      "venue": "Commodore Ballroom",
-      "city": "Vancouver",
-      "price": "",
-      "ticket": "https://www.ticketmaster.ca/zulan-vancouver-british-columbia-12-17-2026/event/11006539829C4BE9",
-      "genre": "",
-      "notes": "",
-      "image": "https://www.mikidrummer.ca/images/shows/zulan-2026-12-17.jpg",
-      "source": "commodore-ballroom",
-      "image_source": "https://s1.ticketm.net/dam/a/e60/99ffb6f0-cc7c-49bd-95e0-d71862719e60_TABLET_LANDSCAPE_LARGE_16_9.jpg"
-    },
-    {
       "band": "East Van Xmas",
       "date": "2026-12-18",
       "time": "",
