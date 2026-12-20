@@ -1,35 +1,6 @@
 {
   "_readme": "Shows found by tools/collect_shows.py, waiting for review at /shows-queue.html. Nothing in here is on the site. Approving a row moves it to punkbc-shows.json; turning one down records it in \"dismissed\" so the collector never offers it again.",
-  "pending": [
-    {
-      "band": "The Vicious Cycles, Pet Blessings, Cryptids, Strychnine",
-      "date": "2027-01-14",
-      "time": "",
-      "venue": "Fox Cabaret",
-      "city": "Vancouver",
-      "price": "",
-      "ticket": "",
-      "genre": "",
-      "notes": "",
-      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg",
-      "source": "vancouver-punk-calendar",
-      "first_seen": "2026-12-19"
-    },
-    {
-      "band": "Jonny Bones birthday bash presented by Jonny Bones Forever",
-      "date": "2027-02-13",
-      "time": "",
-      "venue": "Rickshaw Theatre",
-      "city": "Vancouver",
-      "price": "",
-      "ticket": "https://facebook.com/events/s/jonny-bones-birthday-bash-rick/2334005850712373/",
-      "genre": "",
-      "notes": "",
-      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg",
-      "source": "vancouver-punk-calendar",
-      "first_seen": "2026-12-19"
-    }
-  ],
+  "pending": [],
   "dismissed": [
     {
       "band": "Morgan and Clay play acoustic guitar and sing songs for people playing pool downstairs at Wise Hall and Lounge",
