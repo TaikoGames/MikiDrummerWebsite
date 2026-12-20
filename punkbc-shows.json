@@ -2,33 +2,6 @@
   "_comment": "Source of truth for the Punk BC shows board. Edited by hand or by the weekly refresh. Run tools/build_punkbc.py after changing this to regenerate the static cards, MusicEvent JSON-LD, and sitemap lastmod in punkbc.html. The live page also merges newer rows from the Google Sheet at runtime.",
   "shows": [
     {
-      "band": "Angry Snowmans, Pooched",
-      "date": "2026-12-19",
-      "time": "19:30",
-      "venue": "Lucky Bar",
-      "city": "Victoria",
-      "price": "$26.89",
-      "ticket": "https://www.eventbrite.ca/e/angry-snowmans-with-guests-pooched-tickets-2004342576602",
-      "genre": "",
-      "notes": "",
-      "image": "https://www.mikidrummer.ca/images/shows/angry-snowmans-pooched-2026-12-19.jpg",
-      "image_source": "https://www.eventbrite.ca/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1197238548%252F2417797714453%252F1%252Foriginal.20261104-074352%3Fcrop%3Dfocalpoint%26fit%3Dcrop%26w%3D940%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26fp-x%3D0.569%26fp-y%3D0.156%26s%3Db299b702774500e43071acc4b909f2ae&w=940&q=75"
-    },
-    {
-      "band": "The Funk Hunters - Funk The Halls",
-      "date": "2026-12-19",
-      "time": "20:00",
-      "venue": "Commodore Ballroom",
-      "city": "Vancouver",
-      "price": "",
-      "ticket": "https://www.ticketmaster.ca/the-funk-hunters-funk-the-halls-vancouver-british-columbia-12-19-2026/event/1100650D80B569BD",
-      "genre": "",
-      "notes": "",
-      "image": "https://www.mikidrummer.ca/images/shows/the-funk-hunters-funk-the-halls-2026-12-19.jpg",
-      "source": "commodore-ballroom",
-      "image_source": "Made for Punk BC: no picture of this show or band could be found."
-    },
-    {
       "band": "Drain, The Igneous",
       "date": "2026-12-20",
       "time": "17:30",
@@ -194,6 +167,18 @@
       "image_source": "Made for Punk BC: no picture of this show or band could be found."
     },
     {
+      "band": "Dayglo Abortions, The Gnar Gnars, Dead Goon",
+      "date": "2027-01-09",
+      "time": "18:00",
+      "venue": "Skylight",
+      "city": "Vancouver",
+      "price": "$25",
+      "ticket": "https://orangetickets.ca/detalles_evento.php?id_evento=2363",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
+    },
+    {
       "band": "Nghtmre",
       "date": "2027-01-09",
       "time": "22:00",
@@ -206,18 +191,6 @@
       "image": "https://www.mikidrummer.ca/images/shows/nghtmre-2027-01-09.jpg",
       "source": "commodore-ballroom",
       "image_source": "https://s1.ticketm.net/dam/a/501/e2203f20-2e27-41fb-8fc9-c9b230fd3501_1771001_TABLET_LANDSCAPE_LARGE_16_9.jpg"
-    },
-    {
-      "band": "Dayglo Abortions, The Gnar Gnars, Dead Goon",
-      "date": "2027-01-09",
-      "time": "18:00",
-      "venue": "Skylight",
-      "city": "Vancouver",
-      "price": "$25",
-      "ticket": "https://orangetickets.ca/detalles_evento.php?id_evento=2363",
-      "genre": "",
-      "notes": "",
-      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
     },
     {
       "band": "Greg Rekus, Grotoko, Skellytune & Mervis Blue",
@@ -276,6 +249,18 @@
       "image_source": "Made for Punk BC: no picture of this show or band could be found."
     },
     {
+      "band": "The Vicious Cycles, Pet Blessings, Cryptyds, Strychnine",
+      "date": "2027-01-14",
+      "time": "19:00",
+      "venue": "Fox Cabaret",
+      "city": "Vancouver",
+      "price": "$16",
+      "ticket": "https://www.foxcabaret.com/monthly-calendar-list/2027/4x4/viciouscycles",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
+    },
+    {
       "band": "Thief and Snakes of Russia, The Nausea, Damnnation",
       "date": "2027-01-14",
       "time": "19:00",
@@ -287,18 +272,6 @@
       "notes": "",
       "image": "https://www.mikidrummer.ca/images/shows/thief-and-snakes-of-russia-the-nausea-damnnation-2027-01-14.jpg",
       "image_source": "Made for Punk BC: no picture of this show or band could be found."
-    },
-    {
-      "band": "The Vicious Cycles, Pet Blessings, Cryptyds, Strychnine",
-      "date": "2027-01-14",
-      "time": "19:00",
-      "venue": "Fox Cabaret",
-      "city": "Vancouver",
-      "price": "$16",
-      "ticket": "https://www.foxcabaret.com/monthly-calendar-list/2027/4x4/viciouscycles",
-      "genre": "",
-      "notes": "",
-      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
     },
     {
       "band": "3 Inches of Blood",
@@ -382,19 +355,6 @@
       "image_source": "Made for Punk BC: no picture of this show or band could be found."
     },
     {
-      "band": "PISS, Still Depths, Radium Girls Ultra",
-      "date": "2027-01-21",
-      "time": "19:00",
-      "venue": "Rickshaw Theatre",
-      "city": "Vancouver",
-      "price": "",
-      "ticket": "https://rickshawtheatre.com/show_listings/piss-4/",
-      "genre": "",
-      "notes": "",
-      "image": "https://www.mikidrummer.ca/images/shows/piss-still-depths-radium-girls-ultra-2027-01-21.jpg",
-      "image_source": "Made for Punk BC: no picture of this show or band could be found."
-    },
-    {
       "band": "Drowning in Blood, Butcher, Pharm",
       "date": "2027-01-21",
       "time": "17:30",
@@ -419,6 +379,19 @@
       "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
     },
     {
+      "band": "PISS, Still Depths, Radium Girls Ultra",
+      "date": "2027-01-21",
+      "time": "19:00",
+      "venue": "Rickshaw Theatre",
+      "city": "Vancouver",
+      "price": "",
+      "ticket": "https://rickshawtheatre.com/show_listings/piss-4/",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/images/shows/piss-still-depths-radium-girls-ultra-2027-01-21.jpg",
+      "image_source": "Made for Punk BC: no picture of this show or band could be found."
+    },
+    {
       "band": "Emma Goldman, JISEI, Taking Tiger Mountain, Disruptions (all proceeds to DULF!)",
       "date": "2027-01-22",
       "time": "",
@@ -431,6 +404,18 @@
       "image": "https://www.mikidrummer.ca/images/shows/emma-goldman-jisei-taking-tiger-mountain-disruptions-all-pro-2027-01-22.jpg",
       "source": "vancouver-punk-calendar",
       "image_source": "Made for Punk BC: no picture of this show or band could be found."
+    },
+    {
+      "band": "Glacial Mutilation Metal Festival III Night 2: Art of Attrition, The Devils of Loudun, Vaegon, Don't Deserve a Grave, Nameless King, Eternios",
+      "date": "2027-01-22",
+      "time": "18:00",
+      "venue": "The Cobalt",
+      "city": "Vancouver",
+      "price": "$35",
+      "ticket": "https://orangetickets.ca/detalles_evento.php?id_evento=2328",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
     },
     {
       "band": "Torrefy, Drowning in Blood, Corrode",
@@ -473,18 +458,6 @@
       "image_source": "https://s1.ticketm.net/dam/a/22f/b93f3e1b-a05a-4f2b-a6c9-c74d036a922f_TABLET_LANDSCAPE_LARGE_16_9.jpg"
     },
     {
-      "band": "Glacial Mutilation Metal Festival III Night 2: Art of Attrition, The Devils of Loudun, Vaegon, Don't Deserve a Grave, Nameless King, Eternios",
-      "date": "2027-01-22",
-      "time": "18:00",
-      "venue": "The Cobalt",
-      "city": "Vancouver",
-      "price": "$35",
-      "ticket": "https://orangetickets.ca/detalles_evento.php?id_evento=2328",
-      "genre": "",
-      "notes": "",
-      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
-    },
-    {
       "band": "Daisy//Cutter w/ Black Ivar, Hallucide, Splint",
       "date": "2027-01-23",
       "time": "",
@@ -499,6 +472,18 @@
       "image_source": "Made for Punk BC: no picture of this show or band could be found."
     },
     {
+      "band": "Glacial Mutilation Metal Festival III Night 3: Greyhawk, Drowning in Blood, Balrogath, Hyperstrike, Naitaka",
+      "date": "2027-01-23",
+      "time": "18:00",
+      "venue": "The WISE Hall",
+      "city": "Vancouver",
+      "price": "$35",
+      "ticket": "https://orangetickets.ca/detalles_evento.php?id_evento=2328",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
+    },
+    {
       "band": "Gregorious, PlagueDoctor, ENDR",
       "date": "2027-01-23",
       "time": "19:00",
@@ -510,18 +495,6 @@
       "notes": "",
       "image": "https://www.mikidrummer.ca/images/shows/gregorious-plaguedoctor-endr-2027-01-23.jpg",
       "image_source": "Made for Punk BC: no picture of this show or band could be found."
-    },
-    {
-      "band": "Glacial Mutilation Metal Festival III Night 3: Greyhawk, Drowning in Blood, Balrogath, Hyperstrike, Naitaka",
-      "date": "2027-01-23",
-      "time": "18:00",
-      "venue": "The WISE Hall",
-      "city": "Vancouver",
-      "price": "$35",
-      "ticket": "https://orangetickets.ca/detalles_evento.php?id_evento=2328",
-      "genre": "",
-      "notes": "",
-      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
     },
     {
       "band": "Sev Lezu, Dungeon Serpent, U.A.C.H.",
@@ -756,6 +729,18 @@
       "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
     },
     {
+      "band": "Daisy//Cutter, The Staggers & Jaggs, Skung, Skellytune, The Bobby's, Gord, Like Whatever",
+      "date": "2027-02-13",
+      "time": "19:00",
+      "venue": "Rickshaw Theatre",
+      "city": "Vancouver",
+      "price": "$20",
+      "ticket": "https://rickshawtheatre.com/show_listings/jonny-bones-birthday-bash/",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
+    },
+    {
       "band": "JR Country's Boots & Babes Ball",
       "date": "2027-02-13",
       "time": "20:00",
@@ -768,18 +753,6 @@
       "image": "https://www.mikidrummer.ca/images/shows/jr-country-s-boots-babes-ball-2027-02-13.jpg",
       "source": "commodore-ballroom",
       "image_source": "https://s1.ticketm.net/dam/a/2f7/04aa3372-9be3-48dc-9c8a-e301b64a22f7_TABLET_LANDSCAPE_LARGE_16_9.jpg"
-    },
-    {
-      "band": "Daisy//Cutter, The Staggers & Jaggs, Skung, Skellytune, The Bobby's, Gord, Like Whatever",
-      "date": "2027-02-13",
-      "time": "19:00",
-      "venue": "Rickshaw Theatre",
-      "city": "Vancouver",
-      "price": "$20",
-      "ticket": "https://rickshawtheatre.com/show_listings/jonny-bones-birthday-bash/",
-      "genre": "",
-      "notes": "",
-      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
     },
     {
       "band": "Beyond Creation, Decrepit Birth, Vulvodynia, Omniesia",
