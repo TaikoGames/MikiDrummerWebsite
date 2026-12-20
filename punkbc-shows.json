@@ -274,6 +274,19 @@
       "image_source": "Made for Punk BC: no picture of this show or band could be found."
     },
     {
+      "band": "The Vicious Cycles, Pet Blessings, Cryptids, Strychnine",
+      "date": "2027-01-14",
+      "time": "",
+      "venue": "Fox Cabaret",
+      "city": "Vancouver",
+      "price": "",
+      "ticket": "",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg",
+      "source": "vancouver-punk-calendar"
+    },
+    {
       "band": "3 Inches of Blood",
       "date": "2027-01-15",
       "time": "18:00",
@@ -753,6 +766,19 @@
       "image": "https://www.mikidrummer.ca/images/shows/jr-country-s-boots-babes-ball-2027-02-13.jpg",
       "source": "commodore-ballroom",
       "image_source": "https://s1.ticketm.net/dam/a/2f7/04aa3372-9be3-48dc-9c8a-e301b64a22f7_TABLET_LANDSCAPE_LARGE_16_9.jpg"
+    },
+    {
+      "band": "Jonny Bones birthday bash presented by Jonny Bones Forever",
+      "date": "2027-02-13",
+      "time": "",
+      "venue": "Rickshaw Theatre",
+      "city": "Vancouver",
+      "price": "",
+      "ticket": "https://facebook.com/events/s/jonny-bones-birthday-bash-rick/2334005850712373/",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg",
+      "source": "vancouver-punk-calendar"
     },
     {
       "band": "Beyond Creation, Decrepit Birth, Vulvodynia, Omniesia",
