@@ -2,19 +2,6 @@
   "_comment": "Source of truth for the Punk BC shows board. Edited by hand or by the weekly refresh. Run tools/build_punkbc.py after changing this to regenerate the static cards, MusicEvent JSON-LD, and sitemap lastmod in punkbc.html. The live page also merges newer rows from the Google Sheet at runtime.",
   "shows": [
     {
-      "band": "Drain, The Igneous",
-      "date": "2026-12-20",
-      "time": "17:30",
-      "venue": "Bully's Studios",
-      "city": "New Westminster",
-      "price": "$15",
-      "ticket": "https://www.bullysstudios.ca/event-details/67-presents-drain-and-the-igneous",
-      "genre": "",
-      "notes": "",
-      "image": "https://www.mikidrummer.ca/images/shows/drain-the-igneous-2026-12-20.jpg",
-      "image_source": "https://static.wixstatic.com/media/3470bd_47c1620bf02948709e688e14a37a4d96~mv2.jpeg/v1/fill/w_1205,h_1813,al_c,q_90/3470bd_47c1620bf02948709e688e14a37a4d96~mv2.jpeg"
-    },
-    {
       "band": "Felix Cartal",
       "date": "2026-12-26",
       "time": "20:00",
