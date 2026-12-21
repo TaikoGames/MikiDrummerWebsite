@@ -1,6 +1,49 @@
 {
   "_readme": "Shows found by tools/collect_shows.py, waiting for review at /shows-queue.html. Nothing in here is on the site. Approving a row moves it to punkbc-shows.json; turning one down records it in \"dismissed\" so the collector never offers it again.",
-  "pending": [],
+  "pending": [
+    {
+      "band": "Big Ethel, Ratstar, Handyman, Midnight News",
+      "date": "2027-01-15",
+      "time": "",
+      "venue": "Red Gate Arts Society",
+      "city": "Vancouver",
+      "price": "",
+      "ticket": "https://www.instagram.com/p/DhKIYweBz_0/",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg",
+      "source": "vancouver-punk-calendar",
+      "first_seen": "2026-12-21"
+    },
+    {
+      "band": "Daisy//Cutter w/ Black Ivar, Hallucide, Splint",
+      "date": "2027-01-23",
+      "time": "",
+      "venue": "1573 E Pender St",
+      "city": "Vancouver",
+      "price": "",
+      "ticket": "https://facebook.com/events/s/tix-for-daisycutters-first-sho/1683621826678107/",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg",
+      "source": "vancouver-punk-calendar",
+      "first_seen": "2026-12-21"
+    },
+    {
+      "band": "Carpenter with Aanthems and Vinyl Richie in Whistler",
+      "date": "2027-01-23",
+      "time": "",
+      "venue": "Dusty's Bar & BBQ",
+      "city": "Vancouver",
+      "price": "",
+      "ticket": "",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg",
+      "source": "vancouver-punk-calendar",
+      "first_seen": "2026-12-21"
+    }
+  ],
   "dismissed": [
     {
       "band": "Morgan and Clay play acoustic guitar and sing songs for people playing pool downstairs at Wise Hall and Lounge",
@@ -49,8 +92,8 @@
     }
   ],
   "last_good": {
-    "vancouver-punk-calendar": 1169,
+    "vancouver-punk-calendar": 1171,
     "commodore-ballroom": 25
   },
-  "updated": "2026-12-20"
+  "updated": "2026-12-21"
 }
