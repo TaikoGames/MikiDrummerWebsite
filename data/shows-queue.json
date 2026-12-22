@@ -2,6 +2,20 @@
   "_readme": "Shows found by tools/collect_shows.py, waiting for review at /shows-queue.html. Nothing in here is on the site. Approving a row moves it to punkbc-shows.json; turning one down records it in \"dismissed\" so the collector never offers it again.",
   "pending": [
     {
+      "band": "Stolen Goods vinyl release with Ten Days Late, Nobody and End of Thread",
+      "date": "2027-01-15",
+      "time": "",
+      "venue": "Green Auto",
+      "city": "Vancouver",
+      "price": "",
+      "ticket": "https://facebook.com/events/s/stolen-goods-album-release/1847169673245417/",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg",
+      "source": "vancouver-punk-calendar",
+      "first_seen": "2026-12-22"
+    },
+    {
       "band": "Big Ethel, Ratstar, Handyman, Midnight News",
       "date": "2027-01-15",
       "time": "",
@@ -42,6 +56,20 @@
       "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg",
       "source": "vancouver-punk-calendar",
       "first_seen": "2026-12-21"
+    },
+    {
+      "band": "ROCKUINOX with The Corps, The Noidz, The Bobby's, and Stolen Goods in Chilliwack",
+      "date": "2027-04-03",
+      "time": "",
+      "venue": "Chilliwack Cultural Centre",
+      "city": "Vancouver",
+      "price": "",
+      "ticket": "https://facebook.com/events/s/rockuinox/1006781865461921/",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg",
+      "source": "vancouver-punk-calendar",
+      "first_seen": "2026-12-22"
     }
   ],
   "dismissed": [
@@ -92,8 +120,8 @@
     }
   ],
   "last_good": {
-    "vancouver-punk-calendar": 1171,
+    "vancouver-punk-calendar": 1173,
     "commodore-ballroom": 25
   },
-  "updated": "2026-12-21"
+  "updated": "2026-12-22"
 }
