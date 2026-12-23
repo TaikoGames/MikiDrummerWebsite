@@ -3995,14 +3995,15 @@
       gap: 14px;
     }
     .logo-icon {
-      font-size: 36px;
-      line-height: 1;
+      flex: none;
+      line-height: 0;
       /* Tapped five times it opens the slideshow. Deliberately unadvertised —
          no pointer cursor, no tooltip — but it answers each tap so anyone who
          starts does not think the page is dead. */
       user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
       transition: transform .12s ease, filter .12s ease;
     }
+    .logo-icon img { display: block; -webkit-user-drag: none; }
     .logo-icon.tapped { transform: scale(1.22) rotate(-7deg); filter: drop-shadow(0 0 12px rgba(232,55,42,.75)); }
     .logo-icon.armed  { filter: drop-shadow(0 0 16px rgba(232,55,42,.95)); }
     .logo-text h1 {
@@ -4478,7 +4479,7 @@
 
 <!-- API Key Setup Screen -->
 <div id="api-setup">
-  <div style="font-size:48px;margin-bottom:16px">🤘</div>
+  <div style="margin-bottom:16px"><img src="/images/punkbc-skull.svg" alt="" width="72" height="72"></div>
   <h2>Punk BC</h2>
   <p>Needs a free Ticketmaster API key to pull live show data. No credit card required.</p>
   <a href="https://developer.ticketmaster.com/products-and-docs/apis/getting-started/" target="_blank" rel="noopener">→ Get your free key at developer.ticketmaster.com</a>
@@ -4496,7 +4497,7 @@
   <header>
     <div class="header-inner">
       <div class="logo">
-        <div class="logo-icon">🤘</div>
+        <div class="logo-icon"><img src="/images/punkbc-skull.svg" alt="" width="52" height="52"></div>
         <div class="logo-text">
           <h1>Punk BC</h1>
           <p>British Columbia Punk &amp; Hardcore Shows</p>
@@ -6087,7 +6088,7 @@
 </script>
 
 <script>
-// Five taps on the horns opens the full-screen board. It is for the moment
+// Five taps on the skull opens the full-screen board. It is for the moment
 // when the screen at the merch table needs turning on and nobody wants to type
 // a URL on a phone with cold hands.
 (function () {

@@ -254,7 +254,7 @@ def render_page(ym: str, shows: list[dict]) -> str:
 </head>
 <body>
   <div class="wrap">
-    <p class="kicker">🤘 Punk BC · monthly</p>
+    <p class="kicker"><img src="/images/punkbc-skull.svg" alt="" width="26" height="26" style="display:inline-block;width:26px;height:26px;vertical-align:-6px;margin-right:4px"> Punk BC · monthly</p>
     <h1>{label}</h1>
     <p class="sub">{html.escape(blurb)}</p>
 {picks_block}
@@ -312,7 +312,7 @@ def render_index(issues: list[str]) -> str:
 </head>
 <body>
   <div class="wrap">
-    <p class="kicker">🤘 Punk BC</p>
+    <p class="kicker"><img src="/images/punkbc-skull.svg" alt="" width="26" height="26" style="display:inline-block;width:26px;height:26px;vertical-align:-6px;margin-right:4px"> Punk BC</p>
     <h1>Monthly digest — archive</h1>
     <p>What was on, month by month. The <a href="{BOARD}" style="color:var(--red)">board</a> always has the live list.</p>
     <ul>
