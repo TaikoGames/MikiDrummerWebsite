@@ -222,7 +222,8 @@ def og_image(html: bytes, base: str) -> str | None:
         url = m.group(1).decode("utf-8", "replace").strip()
         url = whole_url(url.replace("&amp;", "&"), base)
         if url:
-            return url
+            # Bandcamp offers a 300 pixel band photo; _10 is the same one at 1200.
+            return re.sub(r"(bcbits\.com/img/[a-z]?\d+)_\d+\.", r"\1_10.", url)
     return None
 
 
@@ -275,7 +276,10 @@ def bill(band: str) -> list[str]:
         x = re.sub(r"\s*\(.*?\)|\s+[-–]\s+.*$", "", x).strip(" .!-–:'\"")
         if x and len(norm(x)) >= 3 and not NOT_A_BAND.search(x) and norm(x) not in map(norm, names):
             names.append(x)
-    for part in re.split(r"\s+w/\s*|\s+with\s+|:\s+|,\s*(?:and\s+)?|\s+/\s+|\s+\+\s+", band or "", flags=re.I):
+    # Only the first "with" joins the bill; a later one is likely in a band's
+    # name (Speak With The Devil).
+    band = re.sub(r"\s+with\s+", " / ", band or "", count=1, flags=re.I)
+    for part in re.split(r"\s+w/\s*|:\s+|,\s*(?:and\s+)?|\s+/\s+|\s+\+\s+", band or "", flags=re.I):
         add(part)
         if re.search(r"\s(?:and|&)\s", part):
             for x in re.split(r"\s+(?:and|&)\s+", part):
@@ -283,19 +287,28 @@ def bill(band: str) -> list[str]:
     return names[:5]
 
 
+_REFUSED: set[str] = set()
+
+
 def ask_json(url: str, body: dict | None = None) -> dict:
     try:
         d = json.loads(get(url, body=body).decode("utf-8", "replace"))
-        time.sleep(PAUSE)
+        time.sleep(0.2)
         return d if isinstance(d, dict) else {}
-    except Exception:
+    except Exception as e:
+        # Said once per site, or being refused looks the same as a band
+        # nobody has heard of.
+        host = url.split("/")[2]
+        if host not in _REFUSED:
+            _REFUSED.add(host)
+            print(f"  ! {host} would not answer: {e}")
         return {}
 
 
 def pick_wikipedia(name: str, d: dict) -> str:
     for p in ((d.get("query") or {}).get("pages") or {}).values():
         title = re.sub(r"\s*\(.*?\)$", "", p.get("title") or "")
-        img = (p.get("original") or {}).get("source") or ""
+        img = (p.get("thumbnail") or {}).get("source") or ""
         if norm(title) == norm(name) and ROCK.search(p.get("description") or "") and re.search(r"\.(jpe?g|png|webp)", img, re.I):
             return img
     return ""
@@ -329,30 +342,31 @@ def pick_deezer(name: str, d: dict, albums) -> list[str]:
     return [p for p in pics if p.startswith("http") and "/artist//" not in p and "/cover//" not in p]
 
 
-def search(show: dict) -> list[tuple[str, str]]:
-    """Real candidates for this show's bands, best first."""
+_LOOKED_UP: dict[str, list[tuple[str, str]]] = {}
+
+
+def search(name: str) -> list[tuple[str, str]]:
+    """Real candidates for one band, best first."""
     from urllib.parse import quote
-    out: list[tuple[str, str]] = []
-    for name in bill(show.get("band", "")):
-        q = quote(name)
-        img = pick_wikipedia(name, ask_json(
-            "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&prop=pageimages%7Cdescription"
-            f"&piprop=original&titles={q}%7C{q}%20(band)"))
-        page, local = pick_bandcamp(name, ask_json(
-            "https://bandcamp.com/api/bcsearch_public_api/1/autocomplete_elastic",
-            {"search_text": name, "search_filter": "b", "full_page": False, "fan_id": None}))
-        found = [(f"photo of {name} (Wikipedia)", img)] if img else []
-        if page and local:
-            found.insert(0, (f"{name} on Bandcamp", page))
-        found += [(f"photo of {name} (Deezer)", u) for u in pick_deezer(
-            name, ask_json(f"https://api.deezer.com/search/artist?limit=15&q={q}"),
-            lambda i: ask_json(f"https://api.deezer.com/artist/{i}/albums?limit=25"))]
-        if page and not local:
-            found.append((f"{name} on Bandcamp", page))
-        out += found
-        if len(out) >= 6:
-            break
-    return out
+    if norm(name) in _LOOKED_UP:
+        return list(_LOOKED_UP[norm(name)])
+    q = quote(name)
+    img = pick_wikipedia(name, ask_json(
+        "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&prop=pageimages%7Cdescription"
+        f"&piprop=thumbnail&pithumbsize=1280&titles={q}%7C{q}%20(band)"))
+    page, local = pick_bandcamp(name, ask_json(
+        "https://bandcamp.com/api/bcsearch_public_api/1/autocomplete_elastic",
+        {"search_text": name, "search_filter": "b", "full_page": False, "fan_id": None}))
+    out = [(f"photo of {name} (Wikipedia)", img)] if img else []
+    if page and local:
+        out.insert(0, (f"{name} on Bandcamp", page))
+    out += [(f"photo of {name} (Deezer)", u) for u in pick_deezer(
+        name, ask_json(f"https://api.deezer.com/search/artist?limit=15&q={q}"),
+        lambda i: ask_json(f"https://api.deezer.com/artist/{i}/albums?limit=25"))]
+    if page and not local:
+        out.append((f"{name} on Bandcamp", page))
+    _LOOKED_UP[norm(name)] = out
+    return list(out)
 
 
 def usable(raw: bytes) -> tuple[bool, str]:
@@ -548,6 +562,12 @@ def ahash(raw: bytes) -> int:
     return sum(1 << i for i, v in enumerate(px) if v >= avg)
 
 
+def strip(raw: bytes) -> bool:
+    from PIL import Image
+    w, h = Image.open(io.BytesIO(raw)).size
+    return max(w, h) > 2.2 * min(w, h)
+
+
 def same_picture(a: int, b: int) -> bool:
     return bin(a ^ b).count("1") <= 6
 
@@ -556,13 +576,14 @@ def art_for(show: dict, report: list, taken: list | None = None) -> tuple[bytes,
     taken = taken if taken is not None else []
     todo = list(candidates(show))
     followed = set()
-    searched = False
-    while todo or not searched:
+    names = bill(show.get("band", ""))
+    while todo or names:
         if not todo:
-            searched = True
-            todo = search(show)
-            report.append(f"      searched for {', '.join(bill(show.get('band', ''))) or 'nothing (no band named)'}: "
-                          f"{len(todo)} possible")
+            # One band at a time, headliner first, stopping at the first
+            # good picture.
+            name = names.pop(0)
+            todo = search(name)
+            report.append(f"      searched for {name}: {len(todo)} possible")
             continue
         where, page = todo.pop(0)
         if where in ("current picture", "venue listing", "picture on the ticket page") or where.startswith("photo of "):
@@ -574,6 +595,8 @@ def art_for(show: dict, report: list, taken: list | None = None) -> tuple[bytes,
                 report.append(f"      {where}: would not download — {e}")
                 continue
             ok, why = usable(raw)
+            if ok and where == "picture on the ticket page" and strip(raw):
+                ok, why = False, "a banner across the page, not a poster"
             # A repeat is refused because it usually means one stock photo on
             # unrelated shows. The venue listing is different: it names this
             # date, so two nights of one run rightly share the tour poster.
@@ -815,10 +838,12 @@ def _search_checks(checks: list) -> None:
     add(("bill: tour title dropped", bill('KT Tunstall: 20th Anniversary "Eye To the Telesope" Tour') == ["KT Tunstall"]))
     add(("bill: festival night", bill("Glacial Mutilation Metal Festival III Night 1: Hedonist, Kelev") == ["Hedonist", "Kelev"]))
     add(("bill: ampersand tried both ways", bill("Greg Rekus, Grotoko, Skellytune & Mervis Blue")[2:] == ["Skellytune & Mervis Blue", "Skellytune", "Mervis Blue"]))
+    add(("bill: a with inside a name", bill("Gottleib with Zero Index, and Speak With The Devil") == ["Gottleib", "Zero Index", "Speak With The Devil"]))
+    add(("bandcamp: the big version", og_image(b'<meta property="og:image" content="https://f4.bcbits.com/img/0038353019_23.jpg">', "https://x.bandcamp.com/") == "https://f4.bcbits.com/img/0038353019_10.jpg"))
     add(("bill: nothing to look up", bill("Punk Rock Bingo - Hosted by Lance!") == []))
     add(("url: host missing", whole_url("https:///img/a b.jpg", "https://orangetickets.ca/d.php?id=2") == "https://orangetickets.ca/img/a%20b.jpg"))
     add(("url: a good one untouched", whole_url("https://x.test/a.jpg?w=1&h=2", "https://y.test/") == "https://x.test/a.jpg?w=1&h=2"))
-    wiki = lambda d: {"query": {"pages": {"1": {"title": "Madball", "description": d, "original": {"source": "https://u.test/m.jpg"}}}}}
+    wiki = lambda d: {"query": {"pages": {"1": {"title": "Madball", "description": d, "thumbnail": {"source": "https://u.test/m.jpg"}}}}}
     add(("wikipedia: a band", pick_wikipedia("Madball", wiki("American hardcore punk band")) != ""))
     add(("wikipedia: same name, not a band", pick_wikipedia("Madball", wiki("Line of toy balls")) == ""))
     bc = lambda *r: {"auto": {"results": [{"type": "b", "name": "Bison", "item_url_root": u, "location": l, "genre_name": g} for u, l, g in r]}}

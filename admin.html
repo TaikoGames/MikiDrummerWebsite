@@ -999,6 +999,19 @@
   }
   const sleep = ms => new Promise(r => setTimeout(r, ms));
 
+  // What the picture search came back with, by name, so "done" means something.
+  async function artResult(run){
+    try {
+      const r = await fetch(API + '/contents/data/art-report.json?ref=' + GH.branch + '&_=' + Date.now(), { headers:Object.assign(headers(), { Accept:'application/vnd.github.raw+json' }), cache:'no-store' });
+      if (!r.ok) return '';
+      const d = await r.json();
+      if (new Date(d.when) < new Date(run.created_at)) return '';   // an older search
+      const few = a => a.slice(0, 5).map(x => x.slice(0, 40)).join('; ') + (a.length > 5 ? ' and ' + (a.length - 5) + ' more' : '');
+      return (d.found.length ? 'Found ' + d.found.length + ': ' + few(d.found) + '. ' : 'Nothing new found. ') +
+             (d.missing.length ? 'Still no picture for ' + d.missing.length + ': ' + few(d.missing) + '. ' : '');
+    } catch (e) { return ''; }
+  }
+
   $$('[data-run]').forEach(b => b.addEventListener('click', async () => {
     const el = $('runMsg'); if (needToken(el)) return;
     const what = b.dataset.what, go = b.querySelector('.go');
@@ -1013,7 +1026,7 @@
       if (run) msg(el, what + '… (one was already going, following that)');
       else run = await startJob(b.dataset.run, b.dataset.inputs ? JSON.parse(b.dataset.inputs) : {});
       const done = await waitJob(run, r => msg(el, what + '… ' + (r.status === 'queued' ? '(waiting for GitHub to start it)' : '(running on GitHub)')));
-      if (done.conclusion === 'success') { msg(el, b.querySelector('b').textContent + ' — done ✓. The site updates in about a minute.', 'ok'); toast('Done', 'ok'); go.textContent = '✓'; }
+      if (done.conclusion === 'success') { msg(el, b.querySelector('b').textContent + ' — done ✓. ' + (b.dataset.run === 'punkbc-art.yml' ? await artResult(run) : '') + 'The site updates in about a minute.', 'ok'); toast('Done', 'ok'); go.textContent = '✓'; }
       else { const s = await failedStep(done); msg(el, 'It stopped' + (s ? ' at “' + s + '”' : '') + '. Details: ' + done.html_url, 'err'); go.textContent = '!'; }
     } catch (e) { msg(el, e.message, 'err'); go.textContent = '▶'; }
     b.disabled = false; setTimeout(() => { if (go.textContent !== '▶') go.textContent = '▶'; }, 8000);
