@@ -10,6 +10,7 @@
  */
 import { judge, nearestNote, hitScore, accuracy, rank, slugify,
          simplifyChart, hypeMoments, beatLength, LEVELS,
+         heardTime, reportedLatency, midiLane, keepBest, readChallenge, weeklyIndex,
          WINDOWS, MISS_AFTER } from '../js/drum-game.js';
 
 let fails = 0;
@@ -137,7 +138,7 @@ for (const [name, want] of Object.entries(SLUGS)) {
   const times = easy.map(n => n.t);
   ok(new Set(times).size === times.length, 'easy never asks for two pads at once');
   for (let i = 1; i < easy.length; i++) {
-    ok(easy[i].t - easy[i - 1].t >= 0.4 - 1e-9, `easy keeps a gap at ${easy[i].t}`);
+    ok(easy[i].t - easy[i - 1].t >= 0.38, `easy keeps a gap at ${easy[i].t}`);
   }
   ok(easy.every(n => n.lane !== 'hat'), 'easy plays the kick and snare you hear, not the hat under them');
   ok(easy.every(n => n.w <= 1), 'easy stays on the beat');
@@ -146,7 +147,10 @@ for (const [name, want] of Object.entries(SLUGS)) {
   const med = simplifyChart(notes, 'medium', beats, 120);
   ok(med.length > easy.length, 'medium has more than easy');
   ok(new Set(med.map(n => n.t)).size === med.length, 'medium is one pad at a time too');
-  eq(simplifyChart(notes, 'expert', beats, 120).length, notes.length, 'expert is the whole chart');
+  eq(simplifyChart(notes, 'miki', beats, 120).length, notes.length, 'miki is the whole chart');
+  const count = Object.keys(LEVELS).map(k => simplifyChart(notes, k, beats, 120).length);
+  ok(count.every((c, i) => !i || c >= count[i - 1]), `levels only get busier: ${count}`);
+  for (const k of Object.keys(LEVELS)) ok(simplifyChart(notes, k, beats, 120).every(n => notes.includes(n)), `${k} never moves or invents a note`);
   ok(simplifyChart(notes, 'hard', beats, 120).length >= med.length, 'hard is at least medium');
   eq(simplifyChart(notes, 'nonsense', beats, 120).length, easy.length, 'an unknown level is easy');
   ok(notes.length === 96, 'the chart it was given is left alone');
@@ -155,7 +159,7 @@ for (const [name, want] of Object.entries(SLUGS)) {
   // Faster than the floor allows: at 240 BPM easy goes half time.
   const fast = notes.map(n => ({ ...n, t: 1 + (n.t - 1) / 2 }));
   const fe = simplifyChart(fast, 'easy', fast.filter(n => n.lane !== 'hat').map(n => n.t), 240);
-  for (let i = 1; i < fe.length; i++) ok(fe[i].t - fe[i - 1].t >= 0.4 - 1e-9, 'fast easy keeps its floor');
+  for (let i = 1; i < fe.length; i++) ok(fe[i].t - fe[i - 1].t >= 0.38, 'fast easy keeps its floor');
 }
 
 // Wider windows on the easier levels, and the default is unchanged.
@@ -163,6 +167,28 @@ eq(judge(0.06, 1.45)?.name, 'Perfect', 'easy timing is more forgiving');
 eq(judge(0.06)?.name, 'Good', 'normal timing is unchanged');
 ok(nearestNote([{ t: 1, lane: 'kick', done: false }], 'kick', 1.2, 0, 1.45) !== null,
    'easy reaches a little further for a note');
+
+// --- sound delay, kits, scores ------------------------------------------
+eq(heardTime(10, 100, 50), 9.85, 'delay and calibration add up');
+ok(Math.abs(heardTime(10, 100, 0, 0.5) - 9.95) < 1e-9, 'half speed covers half the song in the same delay');
+eq(reportedLatency({ outputLatency: 0.04 }), 40, 'reads the browser');
+eq(reportedLatency({}), 0, 'a browser that will not say counts as none');
+eq(reportedLatency({ outputLatency: 9 }), 0, 'nonsense is ignored');
+eq(midiLane([0x99, 36, 90]), 'kick', 'kick'); eq(midiLane([0x99, 38, 90]), 'snare', 'snare');
+eq(midiLane([0x99, 46, 9]), 'hat', 'open hat'); eq(midiLane([0x99, 36, 0]), null, 'velocity 0 is a release');
+eq(midiLane([0x89, 36, 90]), null, 'note off'); eq(midiLane([0x99, 38, 90], { 38: 'kick' }), 'kick', 'your own set-up wins');
+{
+  const all = {};
+  ok(keepBest(all, 'a', 'easy', { score: 5 }).isNew, 'a first score is a best');
+  ok(!keepBest(all, 'a', 'easy', { score: 4 }).isNew && all.a.easy.score === 5, 'a lower one is not');
+  ok(keepBest(all, 'a', 'hard', { score: 1 }).isNew, 'levels are separate');
+  const q = s => readChallenge(new URLSearchParams(s));
+  eq(q('beat=84200&level=hard&by=<b>Miki'), { beat: 84200, level: 'hard', by: 'bMiki' }, 'a challenge, cleaned');
+  eq(q('beat=-1&level=hard'), null, 'no negative'); eq(q('beat=5&level=x'), null, 'no such level'); eq(q(''), null, 'none');
+  const mon = Date.UTC(2026, 11, 21);
+  eq(weeklyIndex(12, mon), weeklyIndex(12, mon + 6.9 * 864e5), 'same all week');
+  ok(weeklyIndex(12, mon) !== weeklyIndex(12, mon + 7 * 864e5), 'new on Monday');
+}
 
 // --- hype moments ------------------------------------------------------
 // Sixty seconds: quiet verse, a loud chorus from 20 to 32, quiet, loud again

@@ -74,36 +74,29 @@ export function nearestNote(notes, lane, now, from, scale = 1) {
 
 /* ---- difficulty -------------------------------------------------------
  *
- * The full chart is every hit the detector found, often a kick, a snare and
- * a hat on the same instant at 200 BPM. That is the honest drum part and it
- * is a wall of notes for anyone who just wants to play along. The levels
- * below are the same part with the busy bits taken out, not a different
- * chart, so whatever is left still lands on something you can hear:
+ * The full chart is every stroke Miki played, up to ten a second. A level is
+ * that same part with fewer strokes asked for, and the strokes that stay are
+ * the ones you feel: the hard kicks and snares, on the beat. Nothing is ever
+ * moved or added, so whatever you are asked to hit is something you can hear.
  *
- *   easy    beats only, one pad at a time, never faster than the pulse,
- *           and the timing windows are wider
- *   medium  eighths, one pad at a time
- *   hard    sixteenths with chords -- what the game used to default to
- *   expert  everything the detector found
+ *   easy    about two a second, one pad at a time, on a steady pulse
+ *   medium  about three
+ *   hard    the groove, two pads at once
+ *   expert  nearly everything, as fast as two thumbs go
+ *   miki    every stroke in the recording; bring an electronic kit
  *
- * maxW is the finest metrical position kept (0 downbeat, 1 beat, 2 eighth,
- * 3 sixteenth, 4 anything). gapBeats is the shortest gap allowed between two
- * notes, in beats, so it scales with the song; minGap is a floor in seconds,
- * so at 207 BPM Easy drops to half time -- still on the beat, just every
- * other one -- instead of asking a beginner for three and a half taps a
- * second. scale widens the judgement windows. */
+ * gap is the shortest time between two moments, in seconds. step makes that
+ * gap a whole number of beats (1) or half beats (0.5), so the easy levels
+ * keep a pulse instead of a stutter at any tempo. pos is how much each
+ * position counts: bar line, beat, eighth, sixteenth, in between. */
 export const LEVELS = {
-  easy:   { label: 'Easy',   maxW: 1, single: true,  gapBeats: 0.9,  minGap: 0.4,  scale: 1.45 },
-  medium: { label: 'Medium', maxW: 2, single: true,  gapBeats: 0.45, minGap: 0.2,  scale: 1.2 },
-  hard:   { label: 'Hard',   maxW: 3, single: false, gapBeats: 0,    minGap: 0,    scale: 1 },
-  expert: { label: 'Expert', maxW: 4, single: false, gapBeats: 0,    minGap: 0,    scale: 1 }
+  easy:   { label: 'Easy',   gap: 0.38,  step: 1,   chord: 1, scale: 1.45, pos: [1.5, 1.4, 0.2, -0.3, -0.5] },
+  medium: { label: 'Medium', gap: 0.19,  step: 0.5, chord: 1, scale: 1.2,  pos: [1.3, 1.2, 0.6, 0, -0.3] },
+  hard:   { label: 'Hard',   gap: 0.17,  step: 0,   chord: 2, scale: 1.05, pos: [1.1, 1, 0.6, 0.15, -0.15] },
+  expert: { label: 'Expert', gap: 0.105, step: 0,   chord: 2, scale: 1,    pos: [1.1, 1, 0.6, 0.3, 0] },
+  miki:   { label: 'Miki',   gap: 0,     step: 0,   chord: 3, scale: 1,    pos: [1, 1, 1, 1, 1] }
 };
-
-// When several pads land on the same instant and only one can stay, the one
-// that stands out: each hit is measured against how hard that drum is usually
-// hit in this song, because a mix that buries the kick still has a kick that
-// is loud for a kick. The snare and kick get a nudge over the hat underneath.
-const LANE_PULL = { snare: 0.4, kick: 0.45, hat: 0 };
+const LANE_PULL = { snare: 0.55, kick: 0.5, hat: 0 };
 const CHORD = 0.03;   // seconds; hits closer than this are the same instant
 
 /* The median gap between tracked beats, or a guess from the tempo. */
@@ -118,50 +111,93 @@ export function beatLength(beats, bpm) {
   return bpm > 0 ? 60 / bpm : 0.5;
 }
 
-/* The chart for a level. Notes in, notes out, sorted by time. */
+/* The chart for a level. Notes in, notes out, sorted by time.
+ *
+ * Picks the set of moments that is worth the most while keeping the level's
+ * spacing. Solved exactly rather than by dropping notes one at a time, which
+ * used to let one busy fill knock the next bar off its pulse. */
 export function simplifyChart(notes, level, beats, bpm) {
   const L = LEVELS[level] || LEVELS.easy;
-  const kept = notes.filter(n => (n.w == null ? 0 : n.w) <= L.maxW)
-                    .slice().sort((a, b) => a.t - b.t);
-  if (!L.single) return kept;
+  const all = notes.slice().sort((a, b) => a.t - b.t);
+  if (!(L.gap > 0)) return all;
 
-  // One note per instant: the one that stands out most.
-  const typical = {};
-  for (const lane of new Set(kept.map(n => n.lane))) {
-    const vs = kept.filter(n => n.lane === lane).map(n => n.v == null ? 0.5 : n.v)
-                   .sort((a, b) => a - b);
-    typical[lane] = Math.max(0.05, vs[vs.length >> 1]);
+  let gap = L.gap;
+  if (L.step) {
+    const unit = beatLength(beats, bpm) * L.step;
+    gap = Math.ceil(L.gap / unit - 0.05) * unit * 0.88;     // room for a human beat
   }
-  const pull = n => (n.v == null ? 0.5 : n.v) / (typical[n.lane] || 0.5)
-                    + (LANE_PULL[n.lane] || 0);
-  const single = [];
-  for (let i = 0; i < kept.length;) {
-    let j = i, best = kept[i];
-    while (j < kept.length && kept[j].t - kept[i].t < CHORD) {
-      if (pull(kept[j]) > pull(best)) best = kept[j];
-      j++;
-    }
-    single.push(best);
-    i = j;
+  const vol = n => (n.v == null ? 0.6 : n.v) + (LANE_PULL[n.lane] || 0);
+  const moments = [];
+  for (const n of all) {
+    const m = moments[moments.length - 1];
+    if (m && n.t - m.t < CHORD) m.notes.push(n);
+    else moments.push({ t: n.t, notes: [n] });
   }
-
-  // Then thin out anything faster than the level allows. Stronger metrical
-  // positions win a clash, so what survives is the pulse of the song.
-  const gap = Math.max(L.gapBeats * beatLength(beats, bpm), L.minGap || 0);
-  if (!(gap > 0)) return single;
+  for (const m of moments) {
+    m.notes.sort((a, b) => vol(b) - vol(a));
+    const w = Math.min(...m.notes.map(n => (n.w == null ? 0 : n.w)));
+    m.worth = Math.max(0.02, vol(m.notes[0]) + L.pos[w]);
+  }
+  const N = moments.length, best = new Float64Array(N + 1), take = new Uint8Array(N), from = new Int32Array(N);
+  for (let i = 0, p = 0; i < N; i++) {
+    while (p < i && moments[p].t <= moments[i].t - gap) p++;
+    from[i] = p;
+    const withIt = best[p] + moments[i].worth;
+    if (withIt > best[i]) { best[i + 1] = withIt; take[i] = 1; } else best[i + 1] = best[i];
+  }
   const out = [];
-  for (const n of single) {
-    const last = out[out.length - 1];
-    if (!last || n.t - last.t >= gap) { out.push(n); continue; }
-    const wn = n.w == null ? 0 : n.w, wl = last.w == null ? 0 : last.w;
-    if (wn < wl || (wn === wl && pull(n) > pull(last) + 0.2)) {
-      out.pop();
-      const prev = out[out.length - 1];
-      if (!prev || n.t - prev.t >= gap) out.push(n);
-      else out.push(last);              // swapping would crowd the one before
-    }
+  for (let i = N - 1; i >= 0;) {
+    if (take[i]) { out.push(...moments[i].notes.slice(0, L.chord)); i = from[i] - 1; } else i--;
   }
-  return out;
+  return out.sort((a, b) => a.t - b.t);
+}
+
+/* ---- hearing it when it happens ---------------------------------------
+ *
+ * What the speaker is playing now left the page a moment ago: 10 ms on a
+ * laptop, 40 to 100 on many phones, 150 and up over Bluetooth. Browsers can
+ * report their own share of that. Anything they cannot see is what the
+ * calibration measures, and the two add up. rate matters because a late
+ * speaker is late in real seconds, which cover less song when it is slowed. */
+export function heardTime(mediaTime, latencyMs, offsetMs, rate = 1) {
+  return mediaTime - (latencyMs + offsetMs) / 1000 * rate;
+}
+export function reportedLatency(ctx) {
+  const s = ctx && (ctx.outputLatency || ctx.baseLatency) || 0;
+  return s > 0 && s < 0.6 ? s * 1000 : 0;
+}
+
+/* ---- an electronic kit ------------------------------------------------
+ * General MIDI drum numbers, which almost every kit sends. Toms count as the
+ * snare lane and every cymbal as the hat lane. The hi-hat pedal (44) is left
+ * out: it chatters while you play. custom is what "Set up my pads" learnt. */
+const MIDI_LANES = {
+  kick: [35, 36], snare: [37, 38, 39, 40, 41, 43, 45, 47, 48, 50, 58],
+  hat: [22, 26, 42, 46, 49, 51, 52, 53, 55, 57, 59]
+};
+export function midiLane(data, custom) {
+  if (!data || (data[0] & 0xf0) !== 0x90 || !(data[2] > 0)) return null;
+  if (custom && custom[data[1]]) return custom[data[1]];
+  for (const lane in MIDI_LANES) if (MIDI_LANES[lane].includes(data[1])) return lane;
+  return null;
+}
+
+/* ---- best scores and challenges --------------------------------------- */
+export function keepBest(all, slug, level, run) {
+  const was = all[slug] && all[slug][level];
+  if (was && was.score >= run.score) return { best: was, isNew: false };
+  (all[slug] = all[slug] || {})[level] = run;
+  return { best: run, isNew: true };
+}
+export function readChallenge(params) {
+  const beat = Number(params.get('beat')), level = params.get('level');
+  if (!Number.isInteger(beat) || beat < 1 || beat > 9999999 || !LEVELS[level]) return null;
+  const by = (params.get('by') || '').replace(/[^\p{L}\p{N} .'-]/gu, '').trim().slice(0, 16);
+  return { beat, level, by };
+}
+/* The song to push this week: everybody gets the same one, Monday to Sunday. */
+export function weeklyIndex(count, when = Date.now()) {
+  return count ? Math.floor((when / 86400000 + 3) / 7) % count : -1;
 }
 
 /* ---- the loud parts ---------------------------------------------------

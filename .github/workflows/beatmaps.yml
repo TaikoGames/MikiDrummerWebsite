@@ -41,9 +41,8 @@ jobs:
           if [ -z "$FILES" ]; then
             FILES=$(python3 - <<'PY'
           import json
-          songs = json.load(open('playlist.json'))['songs']
+          songs = json.load(open('playlist.json'))['songs'] + json.load(open('data/drum-game-extra.json'))['songs']
           out = [s['src'] for s in songs if s.get('src', '').lower().endswith('.mp3')]
-          out.append('audio/granite/pony-up.mp3')
           print(' '.join('"%s"' % p for p in out))
           PY
           )

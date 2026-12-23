@@ -1453,7 +1453,11 @@ def main():
             local = os.path.join(ROOT, "audio", "drums", slug + ".mp3")
             stem = local if os.path.exists(local) else stem
         if stem and os.path.exists(stem):
-            data = chart_drums(stem, source_duration=None)
+            # chart_drums still finds the pulse; drum_chart places the notes,
+            # on the strokes themselves rather than on the grid.
+            import drum_chart
+            first = chart_drums(stem, source_duration=None)
+            data = drum_chart.chart(stem, first["beats"], first["bpm"])
             fitted = []
             print("    (from isolated drum stem)")
         else:

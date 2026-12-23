@@ -69,11 +69,11 @@ jobs:
               return s
           out = []
           pl = json.load(open("playlist.json"))
-          for s in pl.get("songs", []):
+          extra = json.load(open("data/drum-game-extra.json"))
+          for s in pl.get("songs", []) + extra.get("songs", []):
               src = s.get("src","")
               if src.lower().endswith(".mp3"):
                   out.append((slug(os.path.splitext(os.path.basename(src))[0]), src))
-          out.append(("pony-up", "audio/granite/pony-up.mp3"))
           for sl, src in out:
               print(sl + "\t" + src)
           PY

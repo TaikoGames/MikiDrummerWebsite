@@ -1,0 +1,37 @@
+{
+ "_readme": "Songs in the drum game that are not in playlist.json. Each needs a drum stem in audio/drums (drum-stems.yml makes them) and a chart in data/beatmaps.",
+ "songs": [
+  {
+   "src": "audio/granite/pony-up.mp3",
+   "title": "Pony Up - Granite"
+  },
+  {
+   "src": "audio/live/portside-2026-08-29/hello-rpm.mp3",
+   "title": "Hello RPM (live) - Lift the Anchor"
+  },
+  {
+   "src": "audio/live/portside-2026-08-29/aurora.mp3",
+   "title": "Aurora (live) - Lift the Anchor"
+  },
+  {
+   "src": "audio/live/portside-2026-08-29/cornered.mp3",
+   "title": "Cornered (live) - Lift the Anchor"
+  },
+  {
+   "src": "audio/live/portside-2026-08-29/shadows.mp3",
+   "title": "Shadows (live) - Lift the Anchor"
+  },
+  {
+   "src": "audio/live/portside-2026-08-29/terrified.mp3",
+   "title": "Terrified (live) - Lift the Anchor"
+  },
+  {
+   "src": "audio/live/portside-2026-08-29/liminal-divide.mp3",
+   "title": "Liminal Divide (live) - Lift the Anchor"
+  },
+  {
+   "src": "audio/live/portside-2026-08-29/the-crow.mp3",
+   "title": "The Crow (live) - Lift the Anchor"
+  }
+ ]
+}
