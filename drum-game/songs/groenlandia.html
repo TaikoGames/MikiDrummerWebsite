@@ -6,13 +6,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Groenlandia — Diera | Play the drums free</title>
-<meta name="description" content="Play the drums to Groenlandia by Diera in your browser — free, no download. 148 BPM, 763 notes, charted from the recording.">
+<meta name="description" content="Play the drums to Groenlandia by Diera in your browser — free, no download. 222 BPM, 609 notes, charted from the recording.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://www.mikidrummer.ca/drum-game/songs/groenlandia.html">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://www.mikidrummer.ca/drum-game/songs/groenlandia.html">
 <meta property="og:title" content="Groenlandia — Diera | Play the drums free">
-<meta property="og:description" content="Play the drums to Groenlandia by Diera in your browser — free, no download. 148 BPM, 763 notes, charted from the recording.">
+<meta property="og:description" content="Play the drums to Groenlandia by Diera in your browser — free, no download. 222 BPM, 609 notes, charted from the recording.">
 <meta property="og:site_name" content="Drum Along">
 <meta property="og:image" content="https://www.mikidrummer.ca/images/drum-game-play-punk-songs-browser.png">
 <meta property="og:image:width" content="1200">
@@ -106,32 +106,32 @@
   <header>
     <span class="eyebrow">Play the drums to</span>
     <h1>Groenlandia</h1>
-    <p class="by">Diera · 148 BPM · 1:27</p>
+    <p class="by">Diera · 222 BPM · 1:27</p>
     <div class="cta">
-      <a class="btn" href="/drum-game/?song=groenlandia">Play this song →</a>
+      <a class="btn" id="play" href="/drum-game/?song=groenlandia">Play this song →</a>
       <button class="btn ghost" id="share" type="button">Share this song</button>
     </div>
     <p class="said" id="said" role="status" aria-live="polite"></p>
   </header>
 
   <div class="stats">
-    <div class="stat"><b>148</b><span>BPM</span></div>
-    <div class="stat"><b>763</b><span>Notes</span></div>
-    <div class="stat"><b>8.7</b><span>Notes / sec</span></div>
-    <div class="stat"><b>Fast</b><span>Difficulty</span></div>
+    <div class="stat"><b>222</b><span>BPM</span></div>
+    <div class="stat"><b>609</b><span>Notes</span></div>
+    <div class="stat"><b>7.0</b><span>Notes / sec</span></div>
+    <div class="stat"><b>Busy</b><span>Difficulty</span></div>
   </div>
 
   <div class="lanes">
     <div class="row">
-      <span><i style="background:#7ee7c7"></i>484 hi-hat</span>
-      <span><i style="background:#f4b400"></i>118 snare</span>
-      <span><i style="background:#e8672a"></i>161 kick</span>
+      <span><i style="background:#7ee7c7"></i>256 hi-hat</span>
+      <span><i style="background:#f4b400"></i>196 snare</span>
+      <span><i style="background:#e8672a"></i>157 kick</span>
     </div>
   </div>
 
   <h2>Playing it</h2>
-  <p>Groenlandia runs at 148 BPM for 1:27, and the chart has 763 notes in it — about 3.6 to a beat, which is close to constant. The hi-hat lane is the busiest with 484 of them, so that is the hand to sort out first. The tempo leaves enough room to read the patterns coming. Hi-hat on A, snare on S, kick on space, or three pads on a touchscreen.</p>
-  <p>The busiest stretch is around 1:11 — 145 notes in ten seconds, against 87 for the song as a whole. There is no real let-up in it: the biggest gap anywhere is 0.7 seconds.</p>
+  <p>Groenlandia runs at 222 BPM for 1:27, and the full part has 609 hits in it, about 7 a second, which is few gaps once it gets going. The easier levels ask for far fewer. The hi-hat lane is the busiest with 256 of them, so that is the hand to sort out first. At this tempo the notes arrive quickly, so it is worth a run at the offset calibration before you start. Hi-hat on A, snare on S, kick on space, or three pads on a touchscreen.</p>
+  <p>The busiest stretch is around 1:07 — 108 notes in ten seconds, against 70 for the song as a whole. There is no real let-up in it: the biggest gap anywhere is 0.7 seconds.</p>
 
   <h2>About Diera</h2>
   <p>Diera are a Barcelona punk band Miki drummed with. The songs are in Spanish and Catalan and they are quick, so expect high tempos and short run times.</p>
@@ -148,6 +148,16 @@
   </footer>
 </div>
 <script>
+/* A challenge from a friend arrives here with their score in the link; hand it
+   on to the game. The game checks it, this only carries it. */
+(function () {
+  var q = new URLSearchParams(location.search), p = document.getElementById('play');
+  if (!q.get('beat') || !p) return;
+  var on = new URLSearchParams({ song: 'groenlandia' });
+  ['beat', 'level', 'by'].forEach(function (k) { if (q.get(k)) on.set(k, q.get(k)); });
+  p.href = '/drum-game/?' + on;
+  p.textContent = 'Take the challenge →';
+})();
 /* Share this one song. navigator.share opens the phone's own sheet; desktop
    browsers mostly lack it, so fall back to the clipboard, and if that is
    blocked as well show the URL so it can still be copied by hand. The link

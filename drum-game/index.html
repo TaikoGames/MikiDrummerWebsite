@@ -10,14 +10,14 @@
      the site would search for, which is the one group that does not need to
      find it. -->
 <title>Free Drum Game Online — Play Real Punk Songs | Punk BC</title>
-<meta name="description" content="A free drum rhythm game in your browser — no download, no sign-up, works on a phone. Twelve real punk and metal tracks, charted from the actual recordings.">
+<meta name="description" content="A free drum rhythm game in your browser — no download, no sign-up, works on a phone. Real punk and metal tracks, charted from the drums actually played on them.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://www.mikidrummer.ca/drum-game/">
 <meta name="author" content="Miki Drummer">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.mikidrummer.ca/drum-game/">
 <meta property="og:title" content="Drum Along — a free drum game in your browser">
-<meta property="og:description" content="Three lanes, twelve real punk and metal songs, no download. The charts are detected from the recordings, so you are playing the actual drum parts.">
+<meta property="og:description" content="Three lanes, real punk and metal songs, no download. The charts are detected from the recordings, so you are playing the actual drum parts.">
 <meta property="og:site_name" content="Punk BC">
 <meta property="og:image" content="https://www.mikidrummer.ca/images/drum-game-play-punk-songs-browser.png">
 <meta property="og:image:width" content="1200">
@@ -25,7 +25,7 @@
 <meta property="og:image:alt" content="Three coloured lanes of drum notes running toward a white hit line, with hi-hat, snare and kick pads.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Drum Along — a free drum game in your browser">
-<meta name="twitter:description" content="Twelve real punk and metal songs, charted from the recordings. No download, works on a phone.">
+<meta name="twitter:description" content="Real punk and metal songs, charted from the recordings. No download, works on a phone.">
 <meta name="twitter:image" content="https://www.mikidrummer.ca/images/drum-game-play-punk-songs-browser.png">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="96x96" href="/images/icon-96.png">
@@ -95,7 +95,38 @@
         font-weight:600;cursor:pointer;letter-spacing:.06em;touch-action:manipulation;
         line-height:1;min-width:34px}
   .quit:hover{border-color:var(--hot);color:var(--hot)}
-  #prev,#next{font-size:16px;padding:4px 12px}
+  /* One control while you play. Everything else lives behind it: with five
+     buttons over the runway a stray thumb could end the song. */
+  #pause{font-size:15px;min-width:48px;min-height:44px;padding:0;letter-spacing:0}
+  .bar{position:absolute;left:0;right:0;top:0;height:4px;background:rgba(255,255,255,.08);z-index:3}
+  .bar i{display:block;height:100%;width:100%;background:var(--hot);transform:scaleX(0);transform-origin:left}
+  .goal{font-size:12.5px;color:var(--mid);margin-top:4px;font-variant-numeric:tabular-nums}
+  .goal.won{color:#7ee7c7;font-weight:700}
+  .count{position:absolute;inset:0;display:grid;place-items:center;z-index:3;pointer-events:none;
+         font:400 96px/1 'Arial Black',system-ui,sans-serif;color:#fff;text-shadow:0 0 24px rgba(0,0,0,.8)}
+  .count[hidden]{display:none}
+  .best{display:inline-block;min-width:30px;text-align:center;margin-left:10px;padding:3px 8px;border-radius:6px;
+        background:#241a13;color:var(--hot);font-weight:800;font-size:13px;letter-spacing:0}
+  .best[hidden]{display:none}
+  .week{color:var(--hot);font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:3px}
+  .song.isWeek{border-color:rgba(232,103,42,.55)}
+  #go{margin:0 8px 8px 0}
+  .menu{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+  .menu .wide{grid-column:1/-1}
+  .menu .btn,.practice .btn{justify-content:center}
+  .practice{border:1px solid var(--edge);border-radius:12px;padding:12px;margin:0 0 14px;text-align:left}
+  .practice summary{cursor:pointer;font-weight:700;font-size:14px;text-align:center}
+  .practice h4{font-size:12px;color:var(--mid);margin:12px 0 6px}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chips .btn{flex:1;min-width:58px;padding:9px 6px;font-size:13px}
+  .chips .on{background:var(--hot);border-color:var(--hot);color:#160802;font-weight:800}
+  .newBest{display:table;margin:0 auto 8px;background:#7ee7c7;color:#06231a;border-radius:6px;padding:3px 10px;font-weight:800;font-size:13px}
+  .who{display:flex;gap:8px;align-items:center;justify-content:center;margin:0 0 12px;font-size:13px;color:var(--mid)}
+  .who input{width:130px;background:#1b1e22;border:1px solid var(--edge2);border-radius:8px;color:var(--fg);font:inherit;font-size:16px;padding:7px 10px}
+  .bandRow{margin-top:14px;font-size:13px;color:var(--mid);line-height:1.9}
+  .bandRow a{color:var(--hot)}
+  .overlay{overflow-y:auto}
+  .overlay .panel{margin:auto;width:100%}
   @media(pointer:coarse){ .quit{padding:10px 14px;font-size:12.5px;min-width:42px} }
 
   /* ---- the in-game song picker ---- */
@@ -146,7 +177,7 @@
      where the next bar of notes is, so a combo counter parked there covers the
      one thing the player is reading. Pin both readouts to the edges instead. */
   @media(pointer:coarse){
-    .combo{position:absolute;left:18px;top:72px;font-size:28px;text-align:left}
+    .combo{position:absolute;left:18px;top:98px;font-size:28px;text-align:left}
     .combo small{text-align:left;margin-top:0}
     .verdict{position:absolute;left:0;right:0;text-align:center;font-size:13px;
              bottom:calc(max(16px,env(safe-area-inset-bottom)) + 84px)}
@@ -250,7 +281,8 @@
   }
   .lvl{flex:1;justify-content:center;min-width:80px}
   .lvl.on{background:var(--hot);border-color:var(--hot);color:#160802;font-weight:800}
-  .lvlPick{display:flex;gap:6px;justify-content:center;margin:4px 0 16px;flex-wrap:wrap}
+  .lvlPick .lvl{min-width:0;padding-left:6px;padding-right:6px;font-size:13px}
+  .lvlPick{display:flex;gap:5px;justify-content:center;margin:4px 0 16px;flex-wrap:nowrap}
   footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--edge);color:var(--dim);font-size:13px}
 </style>
 </head>
@@ -260,8 +292,8 @@
     <span class="eyebrow">Free · No download · Works on a phone</span>
     <h1>Drum Along</h1>
     <p class="lead">Pick a song, tap the pads when the notes hit the line. That's it.
-       Twelve real punk and metal tracks, charted from the recordings, so every note lands on
-       a drum you can hear. When the song goes off, the band shows up and your points double.
+       Real punk and metal tracks, charted from Miki's own drum recordings: every note is a
+       hit you can hear, right where the stick landed. When the song goes off, the band shows up and your points double.
        Keys: <b>A</b> hi-hat, <b>S</b> snare, <b>space</b> kick — or tap the three pads on a phone.</p>
   </header>
 
@@ -273,6 +305,7 @@
         <button class="btn lvl" type="button" data-l="medium">Medium</button>
         <button class="btn lvl" type="button" data-l="hard">Hard</button>
         <button class="btn lvl" type="button" data-l="expert">Expert</button>
+        <button class="btn lvl" type="button" data-l="miki">Miki</button>
       </div>
       <p class="hint" id="levelHint"></p>
     </div>
@@ -307,6 +340,7 @@
           <div>
             <div class="score" id="score">0</div>
             <div style="font-size:11.5px;color:var(--dim);letter-spacing:.14em;text-transform:uppercase">Score</div>
+            <div class="goal" id="goal"></div>
             <span class="fever-tag">Fever ×2</span>
           </div>
           <div class="meta">
@@ -315,15 +349,9 @@
           </div>
         </div>
         <!-- Once the stage goes fullscreen on a phone there is nothing to
-             scroll to, so the way out -- and the way to another song -- has
-             to be on the stage itself. -->
+             scroll to, so the way out has to be on the stage itself. -->
         <div class="transport">
-          <button class="quit" id="prev" type="button" title="Previous song (←)">‹</button>
-          <button class="quit" id="pick" type="button">Songs</button>
-          <button class="quit" id="next" type="button" title="Next song (→)">›</button>
-          <button class="quit" id="shareSong" type="button"
-                  title="Share this song">Share</button>
-          <button class="quit" id="quit" type="button">Stop</button>
+          <button class="quit" id="pause" type="button" aria-label="Pause">❚❚</button>
         </div>
       </div>
       <div class="combo" id="combo">0<small>Combo</small></div>
@@ -331,6 +359,8 @@
       <div class="keys" id="keys"></div>
     </div>
 
+    <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+    <div class="count" id="count" hidden></div>
     <div class="overlay" id="overlay" hidden>
       <div class="panel" id="panel"></div>
     </div>
@@ -384,52 +414,58 @@
   </div>
 
   <div class="settings">
+    <h3>Play it on an electronic kit</h3>
+    <p class="hint" style="margin-top:0">Plug your kit into the computer over USB, then press Connect. Works in Chrome,
+      Edge and Firefox on a computer or Android; iPhones and iPads don't allow it. Turn your kit's own sound up:
+      the game stays quiet when you play on real pads.</p>
+    <div class="row" style="margin-top:10px">
+      <button class="btn" id="midiGo" type="button">Connect my kit</button>
+      <button class="btn" id="midiLearn" type="button" hidden>Set up my pads</button>
+    </div>
+    <p class="hint" id="midiMsg" role="status" aria-live="polite"></p>
+  </div>
+
+  <div class="settings">
     <h3>Where the notes come from</h3>
     <p class="hint" style="font-size:13px;color:var(--mid);max-width:74ch">
-      Nobody charted these songs by hand. A script listens to each recording and looks for the
-      moments a sound starts — not just energy going up, which in a punk mix happens on every
-      strum, but the sharp arrival that a stick or a beater makes. Then it finds the song's pulse,
-      lays the actual beats down, and keeps only the hits that land on them. Whichever part of the
-      spectrum jumped hardest decides the lane: the bottom is the kick, the crack around
-      1.5&nbsp;kHz to 5&nbsp;kHz is the snare, above 7&nbsp;kHz is the cymbals. So the notes coming
-      down the lanes are the parts Miki actually played, not somebody's transcription of them —
-      and the background pulses on the beats the tracker found, which is why it is in time.
+      They are Miki's own hits. First the drums are separated from the rest of the song. Then a
+      script listens to that drum track, learns what the kick, snare and cymbals sound like on
+      that recording, and works out which of them made every hit. A note goes exactly where the
+      stick landed, not on the nearest tidy grid line, so if Miki pushes the beat, so do you.
+      Where nobody hit anything, there is no note.
     </p>
     <p class="hint" style="font-size:13px;color:var(--mid);max-width:74ch;margin-top:10px">
-      It is not a perfect listener and it is not pretending to be. A bass guitar sits close enough
-      to a kick drum to get a vote, a guitar chord in the snare's range sometimes gets charted as
-      a snare, and two of these are mixes whose low end is squashed flat enough that the kick is
-      barely there to find — those charts are honestly thin on kicks rather than dishonestly full
-      of invented ones. Twelve songs so far, across Bound By None, Dead Fast, Diera, Lift the
-      Anchor and Granite. Adding another is one workflow run.
+      The easier levels never move or add notes. They keep the hits you feel most, the hard kicks
+      and snares on the beat, and leave the rest out. It isn't a perfect listener: toms share the
+      snare lane, and a very quiet hi-hat under a loud snare can be missed.
     </p>
   </div>
 
   <!-- The song list in the game is built by JavaScript from the chart files,
-       which means a crawler sees an empty div where twelve song and band
-       names should be. These are the same twelve, in HTML, because band names
+       which means a crawler sees an empty div where the song and band
+       names should be. These are the same songs, in HTML, because band names
        and song titles are the thing people actually search for. -->
   <section class="settings" id="songlist">
     <h3>The songs you can play</h3>
     <p class="hint" style="font-size:13px;color:var(--mid);max-width:74ch">
-      Twelve tracks, all of them Miki's own drumming with his bands around Vancouver and
-      Barcelona. Every one is charted from the recording itself.
+      All of them are Miki's own drumming with his bands around Vancouver and
+      Barcelona. Every one is charted from the drums on the recording.
     </p>
     <table class="tbl">
       <thead><tr><th>Song</th><th>Band</th><th>Tempo</th><th>Notes</th><th>Length</th></tr></thead>
       <tbody>
-        <tr><td><a href="/drum-game/songs/noother.html">No Other</a></td><td>Bound By None</td><td>120 BPM</td><td>1571</td><td>2:58</td></tr>
-        <tr><td><a href="/drum-game/songs/onthedouble.html">On The Double</a></td><td>Bound By None</td><td>185 BPM</td><td>1923</td><td>2:35</td></tr>
-        <tr><td><a href="/drum-game/songs/landsea.html">Land and Sea</a></td><td>Dead Fast</td><td>172 BPM</td><td>1839</td><td>2:32</td></tr>
-        <tr><td><a href="/drum-game/songs/04-skamen.html">Skamen</a></td><td>Dead Fast</td><td>115 BPM</td><td>1760</td><td>3:08</td></tr>
-        <tr><td><a href="/drum-game/songs/audio2.html">Star Shines Trough</a></td><td>Dead Fast</td><td>178 BPM</td><td>1562</td><td>2:34</td></tr>
-        <tr><td><a href="/drum-game/songs/bajo-el-nivel-del-mal.html">Bajo el nivel del mal</a></td><td>Diera</td><td>207 BPM</td><td>1140</td><td>1:42</td></tr>
-        <tr><td><a href="/drum-game/songs/groenlandia.html">Groenlandia</a></td><td>Diera</td><td>148 BPM</td><td>763</td><td>1:27</td></tr>
-        <tr><td><a href="/drum-game/songs/la-tragedia-de-los-comunes.html">La tragedia de los comunes</a></td><td>Diera</td><td>148 BPM</td><td>1186</td><td>1:45</td></tr>
-        <tr><td><a href="/drum-game/songs/per-mi.html">Per mi (In Catalan)</a></td><td>Diera</td><td>207 BPM</td><td>1682</td><td>2:23</td></tr>
-        <tr><td><a href="/drum-game/songs/sebastopol-garcia.html">Sebastopol García</a></td><td>Diera</td><td>207 BPM</td><td>2214</td><td>2:43</td></tr>
-        <tr><td><a href="/drum-game/songs/pony-up.html">Pony Up</a></td><td>Granite</td><td>162 BPM</td><td>2149</td><td>3:12</td></tr>
-        <tr><td><a href="/drum-game/songs/cornered-demo-lift-the-anchor.html">Cornered Demo</a></td><td>Lift The Anchor</td><td>152 BPM</td><td>1540</td><td>3:17</td></tr>
+        <tr><td><a href="/drum-game/songs/noother.html">No Other</a></td><td>Bound By None</td><td>240 BPM</td><td>1202</td><td>2:58</td></tr>
+        <tr><td><a href="/drum-game/songs/onthedouble.html">On The Double</a></td><td>Bound By None</td><td>185 BPM</td><td>1093</td><td>2:35</td></tr>
+        <tr><td><a href="/drum-game/songs/landsea.html">Land and Sea</a></td><td>Dead Fast</td><td>174 BPM</td><td>1206</td><td>2:32</td></tr>
+        <tr><td><a href="/drum-game/songs/04-skamen.html">Skamen</a></td><td>Dead Fast</td><td>231 BPM</td><td>1397</td><td>3:08</td></tr>
+        <tr><td><a href="/drum-game/songs/audio2.html">Star Shines Trough</a></td><td>Dead Fast</td><td>179 BPM</td><td>983</td><td>2:34</td></tr>
+        <tr><td><a href="/drum-game/songs/bajo-el-nivel-del-mal.html">Bajo el nivel del mal</a></td><td>Diera</td><td>207 BPM</td><td>724</td><td>1:42</td></tr>
+        <tr><td><a href="/drum-game/songs/groenlandia.html">Groenlandia</a></td><td>Diera</td><td>222 BPM</td><td>609</td><td>1:27</td></tr>
+        <tr><td><a href="/drum-game/songs/la-tragedia-de-los-comunes.html">La tragedia de los comunes</a></td><td>Diera</td><td>222 BPM</td><td>846</td><td>1:45</td></tr>
+        <tr><td><a href="/drum-game/songs/per-mi.html">Per mi (In Catalan)</a></td><td>Diera</td><td>207 BPM</td><td>1139</td><td>2:23</td></tr>
+        <tr><td><a href="/drum-game/songs/sebastopol-garcia.html">Sebastopol García</a></td><td>Diera</td><td>207 BPM</td><td>1627</td><td>2:43</td></tr>
+        <tr><td><a href="/drum-game/songs/pony-up.html">Pony Up</a></td><td>Granite</td><td>240 BPM</td><td>1380</td><td>3:12</td></tr>
+        <tr><td><a href="/drum-game/songs/cornered-demo-lift-the-anchor.html">Cornered Demo</a></td><td>Lift The Anchor</td><td>150 BPM</td><td>1148</td><td>3:17</td></tr>
       </tbody>
     </table>
     <p class="hint">More about the bands on <a href="/punkbc.html">Punk BC</a>.</p>
@@ -497,7 +533,7 @@
       "@id": "https://www.mikidrummer.ca/drum-game/#game",
       "name": "Drum Along",
       "url": "https://www.mikidrummer.ca/drum-game/",
-      "description": "A free browser drum rhythm game. Three lanes — hi-hat, snare and kick — and twelve real Vancouver punk and metal tracks, charted automatically from the recordings so the notes are the drum parts that were actually played.",
+      "description": "A free browser drum rhythm game. Three lanes — hi-hat, snare and kick — and real Vancouver punk and metal tracks, charted automatically from the recordings so the notes are the drum parts that were actually played.",
       "image": "https://www.mikidrummer.ca/images/drum-game-play-punk-songs-browser.png",
       "genre": ["Rhythm game", "Music game"],
       "gamePlatform": ["Web browser", "Android", "iOS"],
@@ -608,7 +644,8 @@
 </script>
 <script type="module">
 import { LANES, WINDOWS, MISS_AFTER, LEVELS, judge, nearestNote, hitScore,
-         accuracy, rank, slugify, simplifyChart, hypeMoments, beatLength } from '/js/drum-game.js';
+         accuracy, rank, slugify, simplifyChart, hypeMoments, beatLength,
+         heardTime, reportedLatency, midiLane, keepBest, readChallenge, weeklyIndex } from '/js/drum-game.js';
 
 /* drum-scene.js is NOT imported here, because importing it pulls in 1.3 MB of
  * Three.js and nothing on this page runs until that arrives. On a phone on a
@@ -624,10 +661,22 @@ const warmScene = () => import('/js/drum-scene.js').then((m) => (buildScene = m.
 window.__drumGameRan = true;
 
 const $ = (id) => document.getElementById(id);
-const OFFSET_KEY = 'drumGame:offset';
+// Not the old 'drumGame:offset': that one was measured without the delay the
+// songs really have, and would now be counted twice.
+const OFFSET_KEY = 'drumGame:offset2';
+const BEST_KEY = 'drumGame:best', NAME_KEY = 'drumGame:name', PADS_KEY = 'drumGame:pads';
+const readJSON = (k) => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } };
+const put = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+let bests = readJSON(BEST_KEY);
+let challenge = null;                // { slug, beat, level, by } from a friend's link
+let practice = { rate: 1, part: 0 }; // part 0 is the whole song
+let span = { from: 0, to: Infinity };
+const practising = () => practice.rate !== 1 || practice.part > 0;
+let paused = false;
 const LEVEL_KEY = 'drumGame:level';
 
 let view, chart = null, current = null;
+let week = -1;
 let library = [], index = -1;        // every charted song, and where we are in it
 let beatTimes = [], beatAt = 0;      // the tracked beats, for the background
 let running = false, cursor = 0, judgeFrom = 0;
@@ -639,16 +688,18 @@ let score = 0, combo = 0, best = 0;
 const COMBO_STEPS = [10, 25, 50, 100, 200, 400];
 let counts = { Perfect: 0, Good: 0, OK: 0, Miss: 0 };
 let live = [];                       // notes currently on screen
-let offset = Number(localStorage.getItem(OFFSET_KEY) || 0);
+let offset = 0;
+try { offset = Number(localStorage.getItem(OFFSET_KEY)) || 0; } catch (e) {}
 
 /* How much of the chart to play. Easy is the default: one pad at a time, on
  * the beat, with forgiving timing -- the version somebody who has never held
  * a stick can play along to on the first go. The rules are in drum-game.js. */
 const LEVEL_HINTS = {
-  easy: 'One pad at a time, right on the beat, with forgiving timing. Start here.',
-  medium: 'Twice the notes, still one pad at a time.',
-  hard: 'The groove as played, with hits on two pads at once.',
-  expert: 'Every hit the detector found in the recording. Good luck.'
+  easy: 'One pad at a time, on a steady beat, with forgiving timing. Start here.',
+  medium: 'Nearly twice the notes, still one pad at a time.',
+  hard: 'The groove, with hits on two pads at once.',
+  expert: 'Almost everything Miki plays. As fast as two thumbs go.',
+  miki: 'Every single hit on the recording. Best on an electronic kit.'
 };
 let level = 'easy';
 try { level = localStorage.getItem(LEVEL_KEY) || 'easy'; } catch (e) {}
@@ -660,15 +711,15 @@ function setLevel(l) {
   [...document.querySelectorAll('.lvl')].forEach(
     b => b.classList.toggle('on', b.dataset.l === level));
   const h = $('levelHint'); if (h) h.textContent = LEVEL_HINTS[level];
-  try { localStorage.setItem(LEVEL_KEY, level); } catch (e) {}
+  put(LEVEL_KEY, level);
+  showBests();
 }
-setLevel(level);
 document.addEventListener('click', (e) => {
   const b = e.target.closest && e.target.closest('.lvl');
   if (!b) return;
   setLevel(b.dataset.l);
   // Picked on the Ready screen: rebuild this song's chart at the new level.
-  if (b.closest('#panel') && current) start(index);
+  if (b.closest('#panel') && current) { challenge = null; start(index); }
 });
 
 /* ---- hype: the band, when the song goes off -------------------------- */
@@ -797,9 +848,11 @@ $('resetOffset').addEventListener('click', () => {
  * of its own. Nothing in the page can see any of that. The only instrument
  * that can measure it is the person holding the phone.
  *
- * So: play a steady click through the SAME kind of element the songs play
- * through -- the latency being measured is the one that matters, and an
- * AudioContext would have a different one -- and ask for taps. The median gap
+ * So: play a steady click down the SAME path the songs take, an element
+ * routed through the AudioContext, and ask for taps. It has to be that path:
+ * the click used to skip the context, so whatever delay the context adds was
+ * in every song and in no measurement. What the browser already reports is
+ * taken off, so this only stores the part it could not see. The median gap
  * between a tap and the click it belongs to is the number, and it quietly
  * includes the player's own motor delay, which is also real and also wants
  * correcting.
@@ -846,7 +899,7 @@ function clickTrackURL() {
   return URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
 }
 
-let cal = null;
+let cal = null, calNode = null;
 
 function calTime() {
   if (!cal) return 0;
@@ -856,6 +909,13 @@ function calTime() {
 function calibrateStart() {
   const a = $('cal');
   calibrateStop(true);
+  initAnalyser();
+  if (audioCtx) {
+    try {
+      audioCtx.resume();
+      if (!calNode) { calNode = audioCtx.createMediaElementSource(a); calNode.connect(audioCtx.destination); }
+    } catch (e) {}
+  }
   cal = { taps: [], anchorMedia: 0, anchorWall: 0, lastMedia: -1,
           url: clickTrackURL(), armed: false };
   a.src = cal.url;
@@ -917,9 +977,9 @@ function calFlash() {
   requestAnimationFrame(calFlash);
 }
 
-function calibrateTap() {
+function calibrateTap(at) {
   if (!cal || !cal.armed) return;
-  const t = calTime();
+  const t = calTime() - ago(at) - reportedLatency(audioCtx) / 1000;
   // Which click this tap belongs to. Measured from the click BEFORE it and
   // then folded, rather than from the nearest one, so the window can be
   // lopsided: a long way late is ordinary (that is what latency is), a long
@@ -983,7 +1043,10 @@ async function loadSongs() {
     const pl = await (await fetch('/playlist.json', { cache: 'no-store' })).json();
     songs = (pl.songs || []).filter(s => (s.src || '').toLowerCase().endsWith('.mp3'));
   } catch (e) {}
-  songs.push({ src: 'audio/granite/pony-up.mp3', title: 'Pony Up - Granite' });
+  try {
+    const ex = await (await fetch('/data/drum-game-extra.json', { cache: 'no-store' })).json();
+    songs = songs.concat(ex.songs || []);
+  } catch (e) {}
 
   // Only the ones that have a chart. A song in the list that cannot be played
   // is worse than a shorter list.
@@ -1015,12 +1078,19 @@ async function loadSongs() {
     return;
   }
   library = ready;
+  week = weeklyIndex(ready.length);
   ready.forEach((s, i) => {
     const b = document.createElement('button');
-    b.className = 'song'; b.type = 'button';
+    b.className = 'song' + (i === week ? ' isWeek' : ''); b.type = 'button';
+    if (i === week) b.style.order = '-1';
     const left = document.createElement('div');
     left.innerHTML = '<b></b><span></span>';
     left.querySelector('b').textContent = s.title;
+    if (i === week) {
+      const w = document.createElement('i');
+      w.className = 'week'; w.style.fontStyle = 'normal'; w.textContent = 'Song of the week';
+      left.prepend(w);
+    }
     left.querySelector('span').textContent =
       (s.band || '') + (s.info.bpm ? ' · ' + Math.round(s.info.bpm) + ' BPM' : '');
     const right = document.createElement('div');
@@ -1028,11 +1098,15 @@ async function loadSongs() {
     const mins = Math.floor(s.info.duration / 60), secs = Math.round(s.info.duration % 60);
     // Length only: the note count depends on the difficulty you pick.
     right.textContent = `${mins}:${String(secs).padStart(2, '0')}`;
+    const bs = document.createElement('span');
+    bs.className = 'best'; bs.dataset.slug = s.slug; bs.hidden = true;
+    right.appendChild(bs);
     b.append(left, right);
     b.addEventListener('click', () => start(i));
     box.appendChild(b);
   });
   buildPicker();
+  showBests();
   $('songsNote').textContent =
     `${ready.length} songs charted. Pick one — headphones help, and check the offset below if it feels off.`;
   // Fetch the renderer now, while they are deciding.
@@ -1041,10 +1115,21 @@ async function loadSongs() {
   // ?song=<slug> opens straight onto that track, which is what every song
   // page links to. It stops at Ready rather than playing: the arrival was a
   // page load, not a tap, and no browser will start audio off a page load.
-  const want = new URLSearchParams(location.search).get('song');
+  const params = new URLSearchParams(location.search), want = params.get('song');
   if (want) {
+    const c = readChallenge(params);
+    if (c) { challenge = { ...c, slug: want }; setLevel(c.level); }
     const i = ready.findIndex(s => s.slug === want);
     if (i >= 0) start(i);
+  }
+}
+
+/* Your best on each song, at the level that is picked. */
+function showBests() {
+  for (const el of document.querySelectorAll('.best')) {
+    const b = bests[el.dataset.slug] && bests[el.dataset.slug][level];
+    el.hidden = !b;
+    if (b) { el.textContent = b.grade; el.title = 'Your best: ' + b.score.toLocaleString(); }
   }
 }
 
@@ -1059,7 +1144,7 @@ function padKeys() {
     d.innerHTML = '<b></b>';
     d.querySelector('b').textContent = lane.label;
     d.append(lane.key === ' ' ? 'space' : lane.key.toUpperCase());
-    d.addEventListener('pointerdown', (e) => { e.preventDefault(); strike(lane.id); });
+    d.addEventListener('pointerdown', (e) => { e.preventDefault(); strike(lane.id, { at: e.timeStamp }); });
     // A drum roll on a touchscreen is a long press as far as the OS is
     // concerned, and a long press is a text-selection handle or a menu.
     d.addEventListener('contextmenu', (e) => e.preventDefault());
@@ -1071,7 +1156,8 @@ function padKeys() {
  * out and every one of them has to stop the song, let the page scroll again
  * and give the screen back. */
 function backToSelect() {
-  running = false;
+  running = false; paused = false;
+  clearTimeout(countIn.t); $('count').hidden = true;
   clearLive();
   resetHype();
   document.body.classList.remove('playing', 'ingame');
@@ -1159,7 +1245,9 @@ async function start(i, autoplay) {
   if (!song) return;
   index = i;
   current = song;
-  running = false;
+  running = false; paused = false;
+  clearTimeout(countIn.t); $('count').hidden = true;
+  if (challenge && challenge.slug !== song.slug) challenge = null;
   try { $('track').pause(); } catch (e) {}
   $('select').hidden = true;
   $('stage').hidden = false;
@@ -1232,6 +1320,7 @@ async function start(i, autoplay) {
     .map(n => ({ ...n, done: false, mesh: null }));
   beatTimes = song.map.beats || [];
   beatAt = 0;
+  setSpan();
   hype = planHype(song.map);
   photos = photosFor(song.band);
   resetHype();
@@ -1239,12 +1328,9 @@ async function start(i, autoplay) {
   $('stage').style.setProperty('--beat',
     beatLength(song.map.beats, song.map.bpm).toFixed(3) + 's');
   clearLive();
-  score = 0; combo = 0; best = 0; cursor = 0; judgeFrom = 0;
-  counts = { Perfect: 0, Good: 0, OK: 0, Miss: 0 };
-  $('score').textContent = '0';
-  $('combo').style.opacity = '0';
+  zero();
 
-  if (window.Track) Track.ev('game_start', { song: song.slug, level });
+  if (window.Track) Track.ev('game_start', { song: song.slug, level, practice: practising(), challenge: !!challenge });
 
   // Skipping to the next song came from a tap, and the audio element has
   // already been unlocked by whatever started the last one, so it can just
@@ -1253,11 +1339,78 @@ async function start(i, autoplay) {
   showReady();
 }
 
+function zero() {
+  score = 0; combo = 0; best = 0; cursor = 0; judgeFrom = 0;
+  counts = { Perfect: 0, Good: 0, OK: 0, Miss: 0 };
+  $('score').textContent = '0';
+  $('combo').style.opacity = '0';
+  showGoal();
+}
+
+/* What you are chasing: a friend's score if you came from their link,
+ * otherwise your own best. */
+function showGoal() {
+  const g = $('goal'), mine = current && bests[current.slug] && bests[current.slug][level];
+  const target = practising() ? null
+    : challenge ? { n: challenge.beat, who: (challenge.by || 'Friend') + ': ' }
+    : mine ? { n: mine.score, who: 'Best: ' } : null;
+  g.classList.toggle('won', !!target && score > target.n);
+  g.textContent = practising() ? 'Practice'
+    : !target ? '' : score > target.n ? 'Beaten!' : target.who + target.n.toLocaleString();
+}
+
+const button = (label, cls, fn) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'btn ' + cls; b.textContent = label;
+  b.addEventListener('click', fn);
+  return b;
+};
+
+/* Practice: slower, or one part of the song round and round. The parts are
+ * quarters of the song, each starting on a bar line. */
+function setSpan() {
+  span = { from: 0, to: Infinity };
+  const dur = current.map.duration || 0;
+  if (!practice.part || !dur) return;
+  const bar = (t) => {
+    const bars = current.map.notes.filter(n => n.w === 0);
+    let b = t, d = 3;
+    for (const n of bars) if (Math.abs(n.t - t) < d) { d = Math.abs(n.t - t); b = n.t; }
+    return b;
+  };
+  const q = dur / 4, i = practice.part - 1;
+  span = { from: i ? bar(q * i) : 0, to: i < 3 ? bar(q * (i + 1)) : dur };
+  chart = chart.filter(n => n.t >= span.from - 0.02 && n.t < span.to - 0.02);
+}
+
+function practiceBox() {
+  const d = document.createElement('details');
+  d.className = 'practice'; d.open = practising();
+  const sum = document.createElement('summary'); sum.textContent = 'Practice: slow it down or loop a part';
+  d.appendChild(sum);
+  const chips = (title, list, key) => {
+    const h = document.createElement('h4'); h.textContent = title;
+    const row = document.createElement('div'); row.className = 'chips';
+    for (const [v, label] of list) {
+      row.appendChild(button(label, practice[key] === v ? 'on' : '', () => { practice[key] = v; start(index); }));
+    }
+    d.append(h, row);
+  };
+  chips('Speed', [[0.6, '60%'], [0.75, '75%'], [0.9, '90%'], [1, 'Full']], 'rate');
+  chips('Part', [[0, 'All'], [1, '1st ¼'], [2, '2nd ¼'], [3, '3rd ¼'], [4, 'Last ¼']], 'part');
+  return d;
+}
+
 function showReady() {
   $('overlay').hidden = false;
-  $('panel').innerHTML =
+  const panel = $('panel');
+  panel.innerHTML =
     '<h2>Ready</h2><p>Tap the pad as each note hits the white line.<br>' +
     'Keys: <b>A</b> · <b>S</b> · <b>space</b></p>';
+  if (challenge) {
+    panel.querySelector('h2').textContent = (challenge.by || 'A friend') + ' dares you';
+    panel.querySelector('p').textContent = 'Score to beat on ' + LEVELS[level].label + ': ' + challenge.beat.toLocaleString();
+  }
   const pick = document.createElement('div');
   pick.className = 'lvlPick';
   for (const [k, L] of Object.entries(LEVELS)) {
@@ -1266,20 +1419,61 @@ function showReady() {
     b.dataset.l = k; b.textContent = L.label;
     pick.appendChild(b);
   }
-  $('panel').appendChild(pick);
-  const go = document.createElement('button');
-  go.className = 'btn go'; go.textContent = 'Start';
-  go.addEventListener('click', () => { $('overlay').hidden = true; play(); });
-  $('panel').appendChild(go);
+  const go = button(practising() ? 'Start practice' : 'Start', 'go', () => { $('overlay').hidden = true; play(); });
+  go.id = 'go';
+  panel.append(pick, go);
+  if (!challenge) { const p = practiceBox(); p.style.marginTop = '14px'; panel.append(p); }
+  panel.append(button('All songs', '', backToSelect));
   go.focus();
 }
+
+/* ---- pause -----------------------------------------------------------
+ * Also what happens when the phone rings, the screen locks or you switch
+ * apps: the song used to play on in your pocket and hand you a wall of
+ * misses when you came back. */
+function pauseGame() {
+  if (!running) return;
+  running = false; paused = true;
+  document.body.classList.remove('playing');
+  try { $('track').pause(); } catch (e) {}
+  $('overlay').hidden = false;
+  const panel = $('panel'), menu = document.createElement('div');
+  panel.innerHTML = '<h2>Paused</h2>';
+  const p = document.createElement('p');
+  p.textContent = current.title + (current.band ? ' · ' + current.band : '');
+  menu.className = 'menu';
+  const share = button('Share song', '', async () => {
+    await shareIt({ title: `${current.title} — ${current.band}`,
+      text: `Play the drums to ${current.title} by ${current.band}, free in the browser.`, url: songUrl(current) },
+      { set textContent(v) { share.textContent = v || 'Share song'; } }, 'game_share_song');
+  });
+  const pick = button('Pick a song', '', () => { $('picker').hidden = false; markPicker(); });
+  pick.id = 'pick';
+  const nx = button('Next song', '', () => skip(1)), pv = button('Previous', '', () => skip(-1)), q = button('Quit', '', backToSelect);
+  nx.id = 'next'; pv.id = 'prev'; q.id = 'quit';
+  const go = button('Keep playing', 'go wide', resume);
+  go.id = 'resume';
+  menu.append(go, button('Restart', '', () => start(index, true)), pick, pv, nx, share, q);
+  panel.append(p, menu);
+  go.focus();
+}
+
+/* Back in with a run-up: two seconds of song before the note you stopped at,
+ * because nobody can start on the beat from silence. */
+function resume() {
+  if (!paused) return;
+  $('overlay').hidden = true; paused = false;
+  play(Math.max(span.from ? span.from - 1.5 : 0, $('track').currentTime - 2 * practice.rate));
+}
+$('pause').addEventListener('click', pauseGame);
+document.addEventListener('visibilitychange', () => { if (document.hidden) pauseGame(); });
 
 /* ---- moving between songs without leaving the game ------------------- */
 
 function skip(delta) {
   if (!library.length) return;
   // Carry on playing if we already were, otherwise land on Ready.
-  start((index + delta + library.length) % library.length, running);
+  start((index + delta + library.length) % library.length, running || paused);
 }
 
 function buildPicker() {
@@ -1291,7 +1485,7 @@ function buildPicker() {
     const t = document.createElement('b'); t.textContent = s.title;
     const sub = document.createElement('span'); sub.textContent = s.band || '';
     b.append(t, sub);
-    b.addEventListener('click', () => start(i, running));
+    b.addEventListener('click', () => start(i, running || paused));
     box.appendChild(b);
   });
   markPicker();
@@ -1316,8 +1510,23 @@ function markPicker() {
 let anchorMedia = 0, anchorWall = 0, lastMedia = -1;
 const wall = () => performance.now() / 1000;
 function anchor(m) { anchorMedia = m; anchorWall = wall(); }
-function rawTime() { return anchorMedia + (wall() - anchorWall); }
-function songTime() { return rawTime() - offset / 1000; }
+function rawTime() { return anchorMedia + (wall() - anchorWall) * practice.rate; }
+/* What you are hearing right now, which is what notes and hits are held to.
+ * latency is the delay the browser owns up to, eased so that a change in it
+ * (headphones going on) slides the notes instead of jolting them. */
+let latency = 0;
+const songTime = () => heardTime(rawTime(), latency, offset, practice.rate);
+function trackLatency(now) {
+  const l = reportedLatency(audioCtx);
+  latency = now || !latency ? l : latency + (l - latency) * 0.02;
+}
+/* Seconds since an event really happened. A tap waits for the current frame
+ * to finish before the page hears about it, up to 30 ms on a busy phone, and
+ * judging it on arrival called good hits late. */
+function ago(at) {
+  const d = (performance.now() - at) / 1000;
+  return d > 0 && d < 0.25 ? d : 0;
+}
 
 /* A hook so the sync can actually be checked from outside.
  *
@@ -1328,7 +1537,8 @@ function songTime() { return rawTime() - offset / 1000; }
  * game what time it thinks it is. Costs nothing and it is not a secret. */
 window.__drumClock = () => ({
   song: songTime(), media: $('track').currentTime,
-  running, offset, drift: songTime() + offset / 1000 - $('track').currentTime
+  running, offset, latency, rate: practice.rate,
+  drift: rawTime() - $('track').currentTime
 });
 
 function tickClock() {
@@ -1393,6 +1603,9 @@ function initAnalyser() {
  */
 function hitSound(laneId, gain) {
   if (!audioCtx || audioCtx.state === 'closed') return;
+  // Over Bluetooth your own hit would come back a fifth of a second late and
+  // fight the song. Better silent than a flam on every stroke.
+  if (latency + offset > 110) return;
   const t = audioCtx.currentTime;
   const out = audioCtx.createGain();
   out.gain.value = gain;
@@ -1467,12 +1680,16 @@ function buzz(ms) {
   try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {}
 }
 
-function play() {
+function play(from) {
   const a = $('track');
+  const at = from != null ? from : Math.max(0, span.from - 1.5);
+  paused = false;
   initAnalyser();
   if (audioCtx && audioCtx.resume) { try { audioCtx.resume(); } catch (e) {} }
-  a.currentTime = 0;
-  a.onended = () => { if (running) finish(); };
+  try { a.currentTime = at; } catch (e) {}
+  a.playbackRate = practice.rate;
+  try { a.preservesPitch = a.webkitPreservesPitch = true; } catch (e) {}
+  a.onended = () => { if (running) endOfSong(); };
   lastMedia = -1;
   // play() must be called inside the tap that started it -- a phone will not
   // let a timer start audio.
@@ -1487,7 +1704,25 @@ function play() {
       showReady();
     });
   }
-  waitForAudio(performance.now());
+  waitForAudio(performance.now(), at);
+}
+
+function endOfSong() { if (practice.part) loopPart(); else finish(); }
+
+/* Practising one part: straight back to the top of it. */
+function loopPart() {
+  running = false;
+  clearLive();
+  for (const n of chart) n.done = false;
+  zero();
+  beatAt = 0;
+  countIn('Again');
+  play();
+}
+function countIn(text) {
+  $('count').textContent = text; $('count').hidden = false;
+  clearTimeout(countIn.t);
+  countIn.t = setTimeout(() => { $('count').hidden = true; }, 900);
 }
 
 /* Do not start the game clock until the song is genuinely moving.
@@ -1503,13 +1738,15 @@ function play() {
  * is in time, and this one was announcing that it was not.
  *
  * So: wait for the media clock to actually advance, and anchor to that. */
-function waitForAudio(began) {
+function waitForAudio(began, from) {
   const a = $('track');
   if (a.paused) {                       // the play() promise rejected
     return;
   }
-  if (a.currentTime > 0) {
+  if (a.currentTime > from + 0.001 && !a.seeking) {
     anchor(a.currentTime);
+    trackLatency(true);
+    beatAt = 0;
     running = true;
     lastFrame = 0;
     document.body.classList.add('playing');
@@ -1521,7 +1758,7 @@ function waitForAudio(began) {
       'the browser reported it was playing but the position never moved'),
       current, 'Try another song, or reload the page.');
   }
-  requestAnimationFrame(() => waitForAudio(began));
+  requestAnimationFrame(() => waitForAudio(began, from));
 }
 
 function flashVerdict(name, colour) {
@@ -1533,14 +1770,14 @@ function flashVerdict(name, colour) {
   flashVerdict.t = setTimeout(() => { v.style.opacity = '0'; }, 260);
 }
 
-function strike(laneId) {
+function strike(laneId, how = {}) {
   const lane = view.lanes.find(l => l.id === laneId);
   if (lane) lane.flash = 1;
   const cap = document.querySelector('.keycap.' + laneId);
   if (cap) { cap.classList.add('down'); setTimeout(() => cap.classList.remove('down'), 90); }
   if (!running) return;
 
-  const now = songTime();
+  const now = songTime() - (how.at ? ago(how.at) * practice.rate : 0);
   // judgeFrom, not cursor. cursor is the SPAWN pointer -- it runs ahead as
   // notes come on screen -- so searching from it looks only at notes that
   // have not appeared yet, and every note you can actually hit sits behind
@@ -1554,7 +1791,7 @@ function strike(laneId) {
   // sound -- a pad you hit that stays silent feels like the game stopped
   // listening -- but quietly, and the ring goes red instead of lane-coloured.
   if (!found || !judge(found.delta, judgeScale)) {
-    hitSound(laneId, 0.10);
+    if (!how.kit) hitSound(laneId, 0.10);
     if (lane) lane.miss = 1;
     return;
   }
@@ -1566,9 +1803,10 @@ function strike(laneId) {
   counts[w.name] += 1;
   score += hitScore(w.score, combo) * (fever() ? 2 : 1);
   $('score').textContent = score.toLocaleString();
+  showGoal();
 
   // Louder the better you played it.
-  hitSound(laneId, w.name === 'Perfect' ? 0.34 : w.name === 'Good' ? 0.26 : 0.18);
+  if (!how.kit) hitSound(laneId, w.name === 'Perfect' ? 0.34 : w.name === 'Good' ? 0.26 : 0.18);
   buzz(w.name === 'Perfect' ? 12 : 7);
 
   const c = $('combo');
@@ -1606,12 +1844,8 @@ $('calStop').addEventListener('click', () => {
   calibrateStop();
   $('calMsg').textContent = 'Cancelled — the offset is unchanged.';
 });
-$('calTap').addEventListener('pointerdown', (e) => { e.preventDefault(); calibrateTap(); });
+$('calTap').addEventListener('pointerdown', (e) => { e.preventDefault(); calibrateTap(e.timeStamp); });
 
-$('quit').addEventListener('click', backToSelect);
-$('prev').addEventListener('click', () => skip(-1));
-$('next').addEventListener('click', () => skip(1));
-$('pick').addEventListener('click', () => { $('picker').hidden = false; markPicker(); });
 $('pickClose').addEventListener('click', () => { $('picker').hidden = true; });
 $('picker').addEventListener('click', (e) => {
   if (e.target === $('picker')) $('picker').hidden = true;   // tap the backdrop
@@ -1621,22 +1855,73 @@ addEventListener('keydown', (e) => {
   if (e.repeat) return;
   // Calibrating takes the keyboard: space is the tap, escape gives up.
   if (cal) {
-    if (e.key === ' ') { e.preventDefault(); calibrateTap(); return; }
+    if (e.key === ' ') { e.preventDefault(); calibrateTap(e.timeStamp); return; }
     if (e.key === 'Escape') { calibrateStop(); $('calMsg').textContent = 'Cancelled.'; return; }
     return;
   }
   if ($('stage').hidden) return;
   if (e.key === 'Escape') {
     if (!$('picker').hidden) { $('picker').hidden = true; return; }
-    backToSelect(); return;
+    if (running) pauseGame(); else if (paused) resume(); else backToSelect();
+    return;
   }
-  if (e.key === 'ArrowLeft')  { e.preventDefault(); skip(-1); return; }
-  if (e.key === 'ArrowRight') { e.preventDefault(); skip(1);  return; }
+  if (e.key === 'p' && running) { pauseGame(); return; }
+  if (!running) {
+    // Typing a name, or space on a focused button, is not playing.
+    if (e.target.closest && e.target.closest('input')) return;
+    if (e.key === 'ArrowLeft')  { e.preventDefault(); skip(-1); return; }
+    if (e.key === 'ArrowRight') { e.preventDefault(); skip(1);  return; }
+    if (e.key === ' ' || e.key === 'Enter') return;
+  }
   const lane = LANES.find(l => l.key === e.key.toLowerCase());
   if (!lane) return;
   e.preventDefault();
-  strike(lane.id);
+  strike(lane.id, { at: e.timeStamp });
 });
+
+/* ---- an electronic kit over USB --------------------------------------- */
+let pads = readJSON(PADS_KEY), learning = null;
+const midiSay = (t) => { $('midiMsg').textContent = t; };
+async function connectKit() {
+  if (!navigator.requestMIDIAccess) {
+    midiSay('This browser can\'t talk to a drum kit. Try Chrome or Edge on a computer.');
+    return;
+  }
+  let access;
+  try { access = await navigator.requestMIDIAccess(); }
+  catch (e) { midiSay('The browser blocked it. Allow MIDI for this site and press Connect again.'); return; }
+  const listen = () => {
+    const names = [];
+    for (const inp of access.inputs.values()) {
+      if (inp.state === 'disconnected') continue;
+      inp.onmidimessage = (e) => onKit(e.data, e.timeStamp);
+      names.push(inp.name || 'drum kit');
+    }
+    $('midiLearn').hidden = !names.length;
+    midiSay(names.length ? 'Connected: ' + names.join(', ') + '. Hit a pad while a song plays.'
+                         : 'No kit found. Plug it in over USB and switch it on; it will show up here by itself.');
+    if (names.length && window.Track) Track.ev('game_kit_connected', {});
+  };
+  access.onstatechange = listen;
+  listen();
+}
+function onKit(data, at) {
+  if (learning) {
+    if ((data[0] & 0xf0) !== 0x90 || !(data[2] > 0) || learning.map[data[1]]) return;
+    learning.map[data[1]] = LANES[learning.i].id;
+    learning.i++;
+    if (learning.i < LANES.length) { askPad(); return; }
+    pads = learning.map; learning = null;
+    put(PADS_KEY, JSON.stringify(pads));
+    midiSay('Done. Your pads are saved on this computer.');
+    return;
+  }
+  const lane = midiLane(data, pads);
+  if (lane && view && !$('stage').hidden) strike(lane, { at, kit: true });
+}
+const askPad = () => midiSay('Hit your ' + LANES[learning.i].label.toLowerCase() + ' now.');
+$('midiGo').addEventListener('click', connectKit);
+$('midiLearn').addEventListener('click', () => { learning = { i: 0, map: {} }; askPad(); });
 
 /* Share. navigator.share is the good path on a phone -- it opens the sheet
  * with Messages, WhatsApp and the rest in it. Desktop browsers mostly do not
@@ -1674,26 +1959,9 @@ async function shareIt(data, said, evt) {
   if (!btn) return;
   btn.addEventListener('click', () => shareIt({
     title: 'Drum Along',
-    text: 'A free drum game in the browser — twelve real punk and metal songs, charted from the recordings.',
+    text: 'A free drum game in the browser — real punk and metal songs, charted from the recordings.',
     url: SITE + '/drum-game/'
   }, document.getElementById('shareSaid')));
-})();
-
-/* The song being played. There is no status line up on the runway to write
- * "Link copied" into, so the button says it itself and puts itself back. */
-(function () {
-  const btn = document.getElementById('shareSong');
-  if (!btn) return;
-  btn.addEventListener('click', async () => {
-    const s = library[index];
-    if (!s) return;
-    const label = btn.textContent;
-    await shareIt({
-      title: `${s.title} — ${s.band}`,
-      text: `Play the drums to ${s.title} by ${s.band}, free in the browser.`,
-      url: songUrl(s)
-    }, { set textContent(v) { btn.textContent = v || label; } }, 'game_share_song');
-  });
 })();
 
 /* How recently the song had a beat, 1 down to 0 over about a fifth of a
@@ -1709,15 +1977,19 @@ function beatPulse(now) {
 
 function loop() {
   if (!running) return;
+  // The song stopped and we did not stop it: a call, unplugged headphones.
+  if ($('track').paused && !$('track').ended) { pauseGame(); return; }
   tickClock();
+  trackLatency();
   const now = songTime();
+  if (practice.part && now > span.to + 0.25) { loopPart(); return; }
 
   const stamp = performance.now() / 1000;
   const dt = lastFrame ? stamp - lastFrame : 0;
   lastFrame = stamp;
 
   // Bring on anything inside the lookahead.
-  while (cursor < chart.length && chart[cursor].t - now < view.LOOKAHEAD) {
+  while (cursor < chart.length && chart[cursor].t - now < view.LOOKAHEAD * practice.rate) {
     const n = chart[cursor];
     if (!n.done) {
       const lane = view.lanes.find(l => l.id === n.lane);
@@ -1734,8 +2006,8 @@ function loop() {
     const n = live[i];
     const dt = n.t - now;
     if (n.mesh) {
-      n.mesh.position.z = view.HIT_Z - dt * view.SPEED;
-      view.styleNote(n.mesh, dt, n.v);
+      n.mesh.position.z = view.HIT_Z - dt / practice.rate * view.SPEED;
+      view.styleNote(n.mesh, dt / practice.rate, n.v);
     }
     if (dt < -missAfter) {
       // Gone past. A miss breaks the combo whether or not anything was pressed.
@@ -1765,7 +2037,8 @@ function loop() {
 
   const secs = Math.max(0, now);
   $('progress').textContent =
-    `${Math.floor(secs / 60)}:${String(Math.floor(secs % 60)).padStart(2, '0')}`;
+    `${Math.floor(secs / 60)}:${String(Math.floor(secs % 60)).padStart(2, '0')} / ${Math.floor(current.map.duration / 60)}:${String(Math.floor(current.map.duration % 60)).padStart(2, '0')}`;
+  $('bar').style.transform = `scaleX(${Math.min(1, secs / (current.map.duration || 1)).toFixed(4)})`;
 
   if (analyser && spectrum) { try { analyser.getByteFrequencyData(spectrum); } catch (e) {} }
   if (view.update) view.update(dt, beatPulse(now), spectrum);
@@ -1781,6 +2054,9 @@ function finish() {
   clearLive();
   const acc = accuracy(counts);
   const grade = rank(acc);
+  const real = !practising() && score > 0;
+  const kept = real ? keepBest(bests, current.slug, level, { score, grade, acc: Math.round(acc * 1000) / 10 }) : null;
+  if (kept && kept.isNew) { put(BEST_KEY, JSON.stringify(bests)); showBests(); }
   $('overlay').hidden = false;
   $('panel').innerHTML =
     `<div class="grade">${grade}</div>
@@ -1792,6 +2068,15 @@ function finish() {
        <div><b>${counts.OK}</b>OK</div>
        <div><b>${counts.Miss}</b>Miss</div>
      </div>`;
+  const flag = (text) => {
+    const d = document.createElement('div'); d.className = 'newBest'; d.textContent = text; $('panel').prepend(d);
+  };
+  if (kept && kept.isNew) flag('New best!');
+  if (challenge && real) {
+    const gap = score - challenge.beat, who = challenge.by || 'your friend';
+    flag(gap > 0 ? `You beat ${who} by ${gap.toLocaleString()}!` : `${(1 - gap).toLocaleString()} short of beating ${who}`);
+  }
+  if (practising()) flag('Practice run: not saved');
   // Three ways on, none of which is "scroll back up and start again".
   const row = document.createElement('div');
   row.style.cssText = 'display:flex;gap:8px;justify-content:center;flex-wrap:wrap';
@@ -1807,24 +2092,66 @@ function finish() {
   // The end of a run is the moment anyone actually wants to send this to
   // someone, so the score goes in the message and the link goes to the song
   // they just played rather than to the front of the game.
-  const sb = mk('Share', '', async () => {
+  const sb = mk('Challenge a friend', '', async () => {
     const s = library[index];
     if (!s) return;
+    const by = nameBox.value.trim().slice(0, 16);
+    put(NAME_KEY, by);
+    const q = new URLSearchParams({ beat: String(score), level });
+    if (by) q.set('by', by);
     await shareIt({
       title: `${s.title} — ${s.band}`,
       text: `${grade} · ${score.toLocaleString()} points, `
             + `${(acc * 100).toFixed(1)}% on ${s.title} by ${s.band}. Beat that.`,
-      url: songUrl(s)
-    }, { set textContent(v) { sb.textContent = v || 'Share'; } }, 'game_share_score');
+      url: songUrl(s) + '?' + q
+    }, { set textContent(v) { sb.textContent = v || 'Challenge a friend'; } }, 'game_share_score');
   });
+  sb.disabled = !real;
   mk('All songs', '', backToSelect);
-  $('panel').appendChild(row);
+  const who = document.createElement('label');
+  who.className = 'who'; who.hidden = !real; who.append('Your name on the challenge');
+  const nameBox = document.createElement('input');
+  nameBox.maxLength = 16; nameBox.placeholder = 'optional';
+  try { nameBox.value = localStorage.getItem(NAME_KEY) || ''; } catch (e) {}
+  who.appendChild(nameBox);
+  $('panel').append(who, row);
+  bandLinks();
   nxt.focus();
   if (window.Track) {
-    Track.ev('game_finish', { grade, accuracy: Math.round(acc * 100), score, combo: best });
+    Track.ev('game_finish', { song: current.slug, level, practice: practising(), grade, accuracy: Math.round(acc * 100), score, combo: best });
   }
 }
 
+/* The moment someone has just enjoyed a band is the moment to say where to
+ * see them. The next show comes off the Punk BC board. */
+const BAND_PAGES = { 'granite': '/granite-epk.html', 'lift-the-anchor': '/lift-the-anchor-epk.html' };
+async function bandLinks() {
+  const band = current.band, key = bandKey(band), at = current;
+  const d = document.createElement('div');
+  d.className = 'bandRow';
+  $('panel').appendChild(d);
+  const link = (text, href) => {
+    const a = document.createElement('a');
+    a.href = href; a.target = '_blank'; a.rel = 'noopener'; a.textContent = text;
+    d.append(d.childNodes.length ? ' · ' : '', a);
+    a.addEventListener('click', () => { if (window.Track) Track.ev('game_band_link', { band: key, to: href }); });
+  };
+  link('More from ' + band, BAND_PAGES[key] || '/bands.html');
+  link('Get BC punk shows by email', '/punkbc.html#subForm');
+  try {
+    const today = new Date().toLocaleDateString('en-CA');
+    const shows = (await (await fetch('/punkbc-shows.json')).json()).shows || [];
+    const next = shows.filter(s => s.date >= today && slugify(s.band + '.x').includes(key))
+                      .sort((a, b) => (a.date < b.date ? -1 : 1))[0];
+    if (!next || current !== at || !d.isConnected) return;
+    const line = document.createElement('div'), b = document.createElement('b');
+    const when = new Date(next.date + 'T12:00').toLocaleDateString([], { month: 'short', day: 'numeric' });
+    b.textContent = `See ${band} live: ${when}, ${next.venue}`;
+    line.appendChild(b); d.prepend(line);
+  } catch (e) {}
+}
+
+setLevel(level);
 loadSongs();
 </script>
 </body>

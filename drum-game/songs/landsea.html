@@ -6,13 +6,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Land and Sea — Dead Fast | Play the drums free</title>
-<meta name="description" content="Play the drums to Land and Sea by Dead Fast in your browser — free, no download. 172 BPM, 1839 notes, charted from the recording.">
+<meta name="description" content="Play the drums to Land and Sea by Dead Fast in your browser — free, no download. 174 BPM, 1206 notes, charted from the recording.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://www.mikidrummer.ca/drum-game/songs/landsea.html">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://www.mikidrummer.ca/drum-game/songs/landsea.html">
 <meta property="og:title" content="Land and Sea — Dead Fast | Play the drums free">
-<meta property="og:description" content="Play the drums to Land and Sea by Dead Fast in your browser — free, no download. 172 BPM, 1839 notes, charted from the recording.">
+<meta property="og:description" content="Play the drums to Land and Sea by Dead Fast in your browser — free, no download. 174 BPM, 1206 notes, charted from the recording.">
 <meta property="og:site_name" content="Drum Along">
 <meta property="og:image" content="https://www.mikidrummer.ca/images/drum-game-play-punk-songs-browser.png">
 <meta property="og:image:width" content="1200">
@@ -106,32 +106,32 @@
   <header>
     <span class="eyebrow">Play the drums to</span>
     <h1>Land and Sea</h1>
-    <p class="by">Dead Fast · 172 BPM · 2:31</p>
+    <p class="by">Dead Fast · 174 BPM · 2:31</p>
     <div class="cta">
-      <a class="btn" href="/drum-game/?song=landsea">Play this song →</a>
+      <a class="btn" id="play" href="/drum-game/?song=landsea">Play this song →</a>
       <button class="btn ghost" id="share" type="button">Share this song</button>
     </div>
     <p class="said" id="said" role="status" aria-live="polite"></p>
   </header>
 
   <div class="stats">
-    <div class="stat"><b>172</b><span>BPM</span></div>
-    <div class="stat"><b>1839</b><span>Notes</span></div>
-    <div class="stat"><b>12.1</b><span>Notes / sec</span></div>
+    <div class="stat"><b>174</b><span>BPM</span></div>
+    <div class="stat"><b>1206</b><span>Notes</span></div>
+    <div class="stat"><b>7.9</b><span>Notes / sec</span></div>
     <div class="stat"><b>Fast</b><span>Difficulty</span></div>
   </div>
 
   <div class="lanes">
     <div class="row">
-      <span><i style="background:#7ee7c7"></i>1045 hi-hat</span>
-      <span><i style="background:#f4b400"></i>361 snare</span>
-      <span><i style="background:#e8672a"></i>433 kick</span>
+      <span><i style="background:#7ee7c7"></i>420 hi-hat</span>
+      <span><i style="background:#f4b400"></i>399 snare</span>
+      <span><i style="background:#e8672a"></i>387 kick</span>
     </div>
   </div>
 
   <h2>Playing it</h2>
-  <p>Land and Sea runs at 172 BPM for 2:31, and the chart has 1839 notes in it — about 4.2 to a beat, which is close to constant. The hi-hat lane is the busiest with 1045 of them, so that is the hand to sort out first. The tempo leaves enough room to read the patterns coming. Hi-hat on A, snare on S, kick on space, or three pads on a touchscreen.</p>
-  <p>The busiest stretch is around 2:13 — 142 notes in ten seconds, against 121 for the song as a whole. There is no real let-up in it: the biggest gap anywhere is 0.3 seconds.</p>
+  <p>Land and Sea runs at 174 BPM for 2:31, and the full part has 1206 hits in it, about 8 a second, which is close to constant. The easier levels ask for far fewer. The hi-hat lane is the busiest with 420 of them, so that is the hand to sort out first. The tempo leaves enough room to read the patterns coming. Hi-hat on A, snare on S, kick on space, or three pads on a touchscreen.</p>
+  <p>The busiest stretch is around 1:38 — 108 notes in ten seconds, against 79 for the song as a whole. There is no real let-up in it: the biggest gap anywhere is 0.5 seconds.</p>
 
   <h2>About Dead Fast</h2>
   <p>Dead Fast are a Vancouver punk band with a fast, tight rhythm section — which makes their tracks some of the busier charts here. Miki drums on the recordings.</p>
@@ -148,6 +148,16 @@
   </footer>
 </div>
 <script>
+/* A challenge from a friend arrives here with their score in the link; hand it
+   on to the game. The game checks it, this only carries it. */
+(function () {
+  var q = new URLSearchParams(location.search), p = document.getElementById('play');
+  if (!q.get('beat') || !p) return;
+  var on = new URLSearchParams({ song: 'landsea' });
+  ['beat', 'level', 'by'].forEach(function (k) { if (q.get(k)) on.set(k, q.get(k)); });
+  p.href = '/drum-game/?' + on;
+  p.textContent = 'Take the challenge →';
+})();
 /* Share this one song. navigator.share opens the phone's own sheet; desktop
    browsers mostly lack it, so fall back to the clipboard, and if that is
    blocked as well show the URL so it can still be copied by hand. The link

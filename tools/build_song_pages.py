@@ -85,22 +85,16 @@ def jsq(t):
             .replace("<", "\\x3c").replace("\n", " ").replace("\r", " "))
 
 
-def difficulty(per_beat):
+def difficulty(per_sec):
     """Read off the chart rather than assigned by hand, so it cannot drift
-    away from what the chart actually does.
-
-    Notes per BEAT, not per second. Per second makes the rating a measure of
-    tempo -- a fast song looks hard and a slow one easy regardless of what is
-    being played -- and once the charts were filled in properly it had a
-    second problem: every one of the twelve tipped past the top threshold and
-    all twelve pages read "Relentless", which is no information at all.
-    Per beat, three notes is a rock beat and five is a busy one at any tempo.
+    away from what the chart actually does. Notes a second in the full part:
+    now that charts hold only real strokes, that is how busy the hands are.
     """
-    if per_beat < 2.6:
+    if per_sec < 6.6:
         return "Steady", "room between the hits"
-    if per_beat < 3.2:
+    if per_sec < 7.3:
         return "Busy", "few gaps once it gets going"
-    if per_beat < 4.2:
+    if per_sec < 8.05:
         return "Fast", "close to constant"
     return "Relentless", "almost no rest in it"
 
@@ -149,11 +143,11 @@ def load():
     """Every charted song, with its title and band from playlist.json."""
     titles = {}
     pl = json.load(open(os.path.join(ROOT, "playlist.json"), encoding="utf-8"))
-    for s in pl.get("songs", []):
+    extra = json.load(open(os.path.join(ROOT, "data", "drum-game-extra.json"), encoding="utf-8"))
+    for s in pl.get("songs", []) + extra.get("songs", []):
         src = s.get("src", "")
         if src.lower().endswith(".mp3"):
             titles[slugify(os.path.splitext(os.path.basename(src))[0])] = s.get("title", "")
-    titles.setdefault("pony-up", "Pony Up - Granite")
 
     rows = []
     for fn in sorted(os.listdir(MAPS)):
@@ -252,7 +246,7 @@ PAGE = """<!DOCTYPE html>
     <h1>{title_e}</h1>
     <p class="by">{band_e} · {bpm:.0f} BPM · {mins}:{secs:02d}</p>
     <div class="cta">
-      <a class="btn" href="/drum-game/?song={slug}">Play this song →</a>
+      <a class="btn" id="play" href="/drum-game/?song={slug}">Play this song →</a>
       <button class="btn ghost" id="share" type="button">Share this song</button>
     </div>
     <p class="said" id="said" role="status" aria-live="polite"></p>
@@ -292,6 +286,16 @@ PAGE = """<!DOCTYPE html>
   </footer>
 </div>
 <script>
+/* A challenge from a friend arrives here with their score in the link; hand it
+   on to the game. The game checks it, this only carries it. */
+(function () {{
+  var q = new URLSearchParams(location.search), p = document.getElementById('play');
+  if (!q.get('beat') || !p) return;
+  var on = new URLSearchParams({{ song: '{slug}' }});
+  ['beat', 'level', 'by'].forEach(function (k) {{ if (q.get(k)) on.set(k, q.get(k)); }});
+  p.href = '/drum-game/?' + on;
+  p.textContent = 'Take the challenge →';
+}})();
 /* Share this one song. navigator.share opens the phone's own sheet; desktop
    browsers mostly lack it, so fall back to the clipboard, and if that is
    blocked as well show the URL so it can still be copied by hand. The link
@@ -340,15 +344,15 @@ def build():
     for r in rows:
         lanes = r["lanes"]
         per_sec = r["notes"] / max(r["dur"], 1)
-        per_beat = r["notes"] / max(r["beats"], 1)
-        diff, feel = difficulty(per_beat)
+        diff, feel = difficulty(per_sec)
         mins, secs = int(r["dur"]) // 60, int(r["dur"]) % 60
         busiest = max(lanes, key=lambda k: lanes[k]) if lanes else "snare"
         lane_word = {"hat": "hi-hat", "snare": "snare", "kick": "kick"}[busiest]
 
         playing = (
-            f"{r['title']} runs at {r['bpm']:.0f} BPM for {mins}:{secs:02d}, and the chart has "
-            f"{r['notes']} notes in it — about {per_beat:.1f} to a beat, which is {feel}. "
+            f"{r['title']} runs at {r['bpm']:.0f} BPM for {mins}:{secs:02d}, and the full part has "
+            f"{r['notes']} hits in it, about {per_sec:.0f} a second, which is {feel}. The easier levels "
+            f"ask for far fewer. "
             f"The {lane_word} lane is the busiest with {lanes.get(busiest, 0)} of them, so that "
             f"is the hand to sort out first. "
             + ("At this tempo the notes arrive quickly, so it is worth a run at the offset "

@@ -6,13 +6,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>La tragedia de los comunes — Diera | Play the drums free</title>
-<meta name="description" content="Play the drums to La tragedia de los comunes by Diera in your browser — free, no download. 148 BPM, 1186 notes, charted from the recording.">
+<meta name="description" content="Play the drums to La tragedia de los comunes by Diera in your browser — free, no download. 222 BPM, 846 notes, charted from the recording.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://www.mikidrummer.ca/drum-game/songs/la-tragedia-de-los-comunes.html">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://www.mikidrummer.ca/drum-game/songs/la-tragedia-de-los-comunes.html">
 <meta property="og:title" content="La tragedia de los comunes — Diera | Play the drums free">
-<meta property="og:description" content="Play the drums to La tragedia de los comunes by Diera in your browser — free, no download. 148 BPM, 1186 notes, charted from the recording.">
+<meta property="og:description" content="Play the drums to La tragedia de los comunes by Diera in your browser — free, no download. 222 BPM, 846 notes, charted from the recording.">
 <meta property="og:site_name" content="Drum Along">
 <meta property="og:image" content="https://www.mikidrummer.ca/images/drum-game-play-punk-songs-browser.png">
 <meta property="og:image:width" content="1200">
@@ -106,32 +106,32 @@
   <header>
     <span class="eyebrow">Play the drums to</span>
     <h1>La tragedia de los comunes</h1>
-    <p class="by">Diera · 148 BPM · 1:44</p>
+    <p class="by">Diera · 222 BPM · 1:44</p>
     <div class="cta">
-      <a class="btn" href="/drum-game/?song=la-tragedia-de-los-comunes">Play this song →</a>
+      <a class="btn" id="play" href="/drum-game/?song=la-tragedia-de-los-comunes">Play this song →</a>
       <button class="btn ghost" id="share" type="button">Share this song</button>
     </div>
     <p class="said" id="said" role="status" aria-live="polite"></p>
   </header>
 
   <div class="stats">
-    <div class="stat"><b>148</b><span>BPM</span></div>
-    <div class="stat"><b>1186</b><span>Notes</span></div>
-    <div class="stat"><b>11.3</b><span>Notes / sec</span></div>
+    <div class="stat"><b>222</b><span>BPM</span></div>
+    <div class="stat"><b>846</b><span>Notes</span></div>
+    <div class="stat"><b>8.1</b><span>Notes / sec</span></div>
     <div class="stat"><b>Relentless</b><span>Difficulty</span></div>
   </div>
 
   <div class="lanes">
     <div class="row">
-      <span><i style="background:#7ee7c7"></i>694 hi-hat</span>
-      <span><i style="background:#f4b400"></i>232 snare</span>
-      <span><i style="background:#e8672a"></i>260 kick</span>
+      <span><i style="background:#7ee7c7"></i>331 hi-hat</span>
+      <span><i style="background:#f4b400"></i>266 snare</span>
+      <span><i style="background:#e8672a"></i>249 kick</span>
     </div>
   </div>
 
   <h2>Playing it</h2>
-  <p>La tragedia de los comunes runs at 148 BPM for 1:44, and the chart has 1186 notes in it — about 4.8 to a beat, which is almost no rest in it. The hi-hat lane is the busiest with 694 of them, so that is the hand to sort out first. The tempo leaves enough room to read the patterns coming. Hi-hat on A, snare on S, kick on space, or three pads on a touchscreen.</p>
-  <p>The busiest stretch is around 1:02 — 159 notes in ten seconds, against 113 for the song as a whole. There is no real let-up in it: the biggest gap anywhere is 0.5 seconds.</p>
+  <p>La tragedia de los comunes runs at 222 BPM for 1:44, and the full part has 846 hits in it, about 8 a second, which is almost no rest in it. The easier levels ask for far fewer. The hi-hat lane is the busiest with 331 of them, so that is the hand to sort out first. At this tempo the notes arrive quickly, so it is worth a run at the offset calibration before you start. Hi-hat on A, snare on S, kick on space, or three pads on a touchscreen.</p>
+  <p>The busiest stretch is around 0:58 — 114 notes in ten seconds, against 81 for the song as a whole. There is no real let-up in it: the biggest gap anywhere is 0.8 seconds.</p>
 
   <h2>About Diera</h2>
   <p>Diera are a Barcelona punk band Miki drummed with. The songs are in Spanish and Catalan and they are quick, so expect high tempos and short run times.</p>
@@ -148,6 +148,16 @@
   </footer>
 </div>
 <script>
+/* A challenge from a friend arrives here with their score in the link; hand it
+   on to the game. The game checks it, this only carries it. */
+(function () {
+  var q = new URLSearchParams(location.search), p = document.getElementById('play');
+  if (!q.get('beat') || !p) return;
+  var on = new URLSearchParams({ song: 'la-tragedia-de-los-comunes' });
+  ['beat', 'level', 'by'].forEach(function (k) { if (q.get(k)) on.set(k, q.get(k)); });
+  p.href = '/drum-game/?' + on;
+  p.textContent = 'Take the challenge →';
+})();
 /* Share this one song. navigator.share opens the phone's own sheet; desktop
    browsers mostly lack it, so fall back to the clipboard, and if that is
    blocked as well show the URL so it can still be copied by hand. The link

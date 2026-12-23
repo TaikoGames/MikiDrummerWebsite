@@ -6,13 +6,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>No Other — Bound By None | Play the drums free</title>
-<meta name="description" content="Play the drums to No Other by Bound By None in your browser — free, no download. 120 BPM, 1571 notes, charted from the recording.">
+<meta name="description" content="Play the drums to No Other by Bound By None in your browser — free, no download. 240 BPM, 1202 notes, charted from the recording.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://www.mikidrummer.ca/drum-game/songs/noother.html">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://www.mikidrummer.ca/drum-game/songs/noother.html">
 <meta property="og:title" content="No Other — Bound By None | Play the drums free">
-<meta property="og:description" content="Play the drums to No Other by Bound By None in your browser — free, no download. 120 BPM, 1571 notes, charted from the recording.">
+<meta property="og:description" content="Play the drums to No Other by Bound By None in your browser — free, no download. 240 BPM, 1202 notes, charted from the recording.">
 <meta property="og:site_name" content="Drum Along">
 <meta property="og:image" content="https://www.mikidrummer.ca/images/drum-game-play-punk-songs-browser.png">
 <meta property="og:image:width" content="1200">
@@ -106,32 +106,32 @@
   <header>
     <span class="eyebrow">Play the drums to</span>
     <h1>No Other</h1>
-    <p class="by">Bound By None · 120 BPM · 2:58</p>
+    <p class="by">Bound By None · 240 BPM · 2:58</p>
     <div class="cta">
-      <a class="btn" href="/drum-game/?song=noother">Play this song →</a>
+      <a class="btn" id="play" href="/drum-game/?song=noother">Play this song →</a>
       <button class="btn ghost" id="share" type="button">Share this song</button>
     </div>
     <p class="said" id="said" role="status" aria-live="polite"></p>
   </header>
 
   <div class="stats">
-    <div class="stat"><b>120</b><span>BPM</span></div>
-    <div class="stat"><b>1571</b><span>Notes</span></div>
-    <div class="stat"><b>8.8</b><span>Notes / sec</span></div>
-    <div class="stat"><b>Relentless</b><span>Difficulty</span></div>
+    <div class="stat"><b>240</b><span>BPM</span></div>
+    <div class="stat"><b>1202</b><span>Notes</span></div>
+    <div class="stat"><b>6.7</b><span>Notes / sec</span></div>
+    <div class="stat"><b>Busy</b><span>Difficulty</span></div>
   </div>
 
   <div class="lanes">
     <div class="row">
-      <span><i style="background:#7ee7c7"></i>774 hi-hat</span>
-      <span><i style="background:#f4b400"></i>309 snare</span>
-      <span><i style="background:#e8672a"></i>488 kick</span>
+      <span><i style="background:#7ee7c7"></i>392 hi-hat</span>
+      <span><i style="background:#f4b400"></i>307 snare</span>
+      <span><i style="background:#e8672a"></i>503 kick</span>
     </div>
   </div>
 
   <h2>Playing it</h2>
-  <p>No Other runs at 120 BPM for 2:58, and the chart has 1571 notes in it — about 4.4 to a beat, which is almost no rest in it. The hi-hat lane is the busiest with 774 of them, so that is the hand to sort out first. The tempo leaves enough room to read the patterns coming. Hi-hat on A, snare on S, kick on space, or three pads on a touchscreen.</p>
-  <p>The busiest stretch is around 2:10 — 111 notes in ten seconds, against 88 for the song as a whole. There is no real let-up in it: the biggest gap anywhere is 0.4 seconds.</p>
+  <p>No Other runs at 240 BPM for 2:58, and the full part has 1202 hits in it, about 7 a second, which is few gaps once it gets going. The easier levels ask for far fewer. The kick lane is the busiest with 503 of them, so that is the hand to sort out first. At this tempo the notes arrive quickly, so it is worth a run at the offset calibration before you start. Hi-hat on A, snare on S, kick on space, or three pads on a touchscreen.</p>
+  <p>The busiest stretch is around 1:16 — 85 notes in ten seconds, against 67 for the song as a whole. There is no real let-up in it: the biggest gap anywhere is 0.3 seconds.</p>
 
   <h2>About Bound By None</h2>
   <p>Bound By None are a Vancouver punk band. Miki plays drums on the recordings these charts come from, so what comes down the lanes is his own playing rather than a transcription of it.</p>
@@ -148,6 +148,16 @@
   </footer>
 </div>
 <script>
+/* A challenge from a friend arrives here with their score in the link; hand it
+   on to the game. The game checks it, this only carries it. */
+(function () {
+  var q = new URLSearchParams(location.search), p = document.getElementById('play');
+  if (!q.get('beat') || !p) return;
+  var on = new URLSearchParams({ song: 'noother' });
+  ['beat', 'level', 'by'].forEach(function (k) { if (q.get(k)) on.set(k, q.get(k)); });
+  p.href = '/drum-game/?' + on;
+  p.textContent = 'Take the challenge →';
+})();
 /* Share this one song. navigator.share opens the phone's own sheet; desktop
    browsers mostly lack it, so fall back to the clipboard, and if that is
    blocked as well show the URL so it can still be copied by hand. The link

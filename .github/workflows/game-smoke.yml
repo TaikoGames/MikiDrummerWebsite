@@ -88,7 +88,7 @@ jobs:
               throw new Error('never reached Ready -- stuck on: ' + last);
             }
 
-            await p.click('#panel .btn');
+            await p.click('#go');
             await p.waitForTimeout(6000);
             const clock = await p.$eval('#progress', e => e.textContent);
             const media = await p.$eval('#track', a => ({ t: +a.currentTime.toFixed(2), paused: a.paused }));
@@ -115,6 +115,8 @@ jobs:
             const playingNow = () => p.$eval('#track', a => !a.paused);
             const titleNow = () => p.$eval('#nowPlaying', e => e.textContent);
             const first = await titleNow();
+            await p.click('#pause');
+            if (await playingNow()) throw new Error('pause did not stop the song');
             await p.click('#next');
             await p.waitForFunction(t => document.querySelector('#nowPlaying').textContent !== t,
                                     first, { timeout: 30000 })
@@ -122,10 +124,12 @@ jobs:
             await p.waitForTimeout(2500);
             console.log('  next song:', await titleNow(), '| still playing:', await playingNow());
             if (!await playingNow()) throw new Error('skipping to the next song stopped the audio');
+            await p.click('#pause');
             await p.click('#prev');
             await p.waitForTimeout(2000);
             if (await titleNow() !== first) throw new Error('Prev did not come back');
 
+            await p.click('#pause');
             await p.click('#pick');
             const listed = await p.$$eval('#pickList .pick', e => e.length);
             const marked = await p.$$eval('#pickList .pick.on', e => e.length);
@@ -158,7 +162,7 @@ jobs:
             if (perBeat > 6) {
               throw new Error(`chart is saturating (${perBeat.toFixed(2)} notes/beat)`);
             }
-            if (perBeat < 1.5) {
+            if (perBeat < 1.1) {
               throw new Error(`chart is too sparse (${perBeat.toFixed(2)} notes/beat) -- ` +
                               'the hi-hat lane went missing this way once already');
             }
@@ -215,7 +219,7 @@ jobs:
             console.log('  lanes:', JSON.stringify(lanes));
             for (const L of ['kick', 'snare', 'hat']) {
               const perBeat = (lanes[L] || 0) / map.beats.length;
-              if (perBeat < 0.25) {
+              if (perBeat < 0.15) {
                 throw new Error(`the ${L} lane is nearly empty (${perBeat.toFixed(2)}/beat)`);
               }
             }
