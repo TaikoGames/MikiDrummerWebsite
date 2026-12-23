@@ -138,6 +138,16 @@ def rises(B, hits):
     return R
 
 
+def stands_clear(T, hits):
+    """How many dB the cymbal range jumps at each hit."""
+    L = 20 * np.log10(T.mean(0) + 1e-3)
+    out = np.zeros(len(hits))
+    for j, i in enumerate(hits):
+        for k in range(max(8, i - 6), min(len(L) - 8, i + 10)):
+            out[j] = max(out[j], L[k:k + 6].max() - L[k - 7:k].mean())
+    return out
+
+
 def learn_kit(R):
     """How much kick, snare and cymbal is in each hit, by this song's sounds."""
     low, shell = CENTRES < 120, (CENTRES > 170) & (CENTRES < 420)
@@ -287,6 +297,14 @@ def chart(path, beats, bpm, duration=None):
     keep = quiet & (loud > 0.12 * np.median(loud))
     on[ratio[:, keep].argmax(0), np.where(keep)[0]] = True
 
+    # In a live room the cymbals ring all night, and that wash wobbles enough to
+    # look like hats. A real one has to stand clear of what was ringing already
+    # (random moments in the wash reach 3.5 dB; a stick on a hat is 8 or more).
+    on[2] &= stands_clear(B[top] / (np.percentile(B[top], 99.5, axis=1, keepdims=True) + 1e-9), hits) > 4.5
+    # And nothing far below the band's playing level: talk, count-ins, bleed.
+    on &= loud > 0.04 * np.median(loud)
+    played = on.any(0)
+    H, on, t, loud = H[:, played], on[:, played], t[played], loud[played]
     pulse = find_pulse(t, loud, bpm, duration or len(x) / SR)
     if pulse and pulse[3] > lock(t, loud, np.asarray(beats))[0]:
         beats, bpm = pulse[1], round(pulse[2], 1)

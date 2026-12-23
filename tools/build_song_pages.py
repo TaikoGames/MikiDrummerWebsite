@@ -28,6 +28,7 @@ there is the worst kind.
 """
 
 import json
+from datetime import date
 import os
 import unicodedata
 
@@ -440,5 +441,24 @@ def refresh_index_table(rows):
     print("song table on /drum-game/ refreshed: %d rows" % len(rows))
 
 
+def refresh_sitemap(rows):
+    """Add any song page the sitemap does not list yet."""
+    path = os.path.join(ROOT, "sitemap.xml")
+    with open(path, encoding="utf-8") as fh:
+        xml = fh.read()
+    new = ""
+    for r in rows:
+        url = "%s/drum-game/songs/%s.html" % (SITE, r["slug"])
+        if url not in xml:
+            new += ("  <url>\n    <loc>%s</loc>\n    <lastmod>%s</lastmod>\n    <priority>0.6</priority>\n"
+                    "    <changefreq>monthly</changefreq>\n  </url>\n" % (url, date.today().isoformat()))
+    if new:
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(xml.replace("</urlset>", new + "</urlset>"))
+        print("sitemap: %d song pages added" % new.count("<url>"))
+
+
 if __name__ == "__main__":
-    refresh_index_table(build())
+    songs = build()
+    refresh_index_table(songs)
+    refresh_sitemap(songs)

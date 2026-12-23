@@ -595,4 +595,46 @@
   <url><loc>https://www.mikidrummer.ca/bands/wolves-in-the-throne-room.html</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://www.mikidrummer.ca/bands/ydg.html</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <!-- /bands -->
+  <url>
+    <loc>https://www.mikidrummer.ca/drum-game/songs/aurora.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.6</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://www.mikidrummer.ca/drum-game/songs/cornered.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.6</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://www.mikidrummer.ca/drum-game/songs/hello-rpm.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.6</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://www.mikidrummer.ca/drum-game/songs/liminal-divide.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.6</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://www.mikidrummer.ca/drum-game/songs/shadows.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.6</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://www.mikidrummer.ca/drum-game/songs/terrified.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.6</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://www.mikidrummer.ca/drum-game/songs/the-crow.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.6</priority>
+    <changefreq>monthly</changefreq>
+  </url>
 </urlset>
