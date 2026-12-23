@@ -562,6 +562,15 @@ def ahash(raw: bytes) -> int:
     return sum(1 << i for i, v in enumerate(px) if v >= avg)
 
 
+def flat(raw: bytes) -> bool:
+    """A venue's logo on an empty background, not a poster."""
+    from PIL import Image
+    h = [0] * 33
+    for v in Image.open(io.BytesIO(raw)).convert("L").resize((64, 64)).tobytes():
+        h[v >> 3] += 1
+    return max(h[i] + h[i + 1] for i in range(32)) > 0.88 * 64 * 64
+
+
 def strip(raw: bytes) -> bool:
     from PIL import Image
     w, h = Image.open(io.BytesIO(raw)).size
@@ -597,6 +606,8 @@ def art_for(show: dict, report: list, taken: list | None = None) -> tuple[bytes,
             ok, why = usable(raw)
             if ok and where == "picture on the ticket page" and strip(raw):
                 ok, why = False, "a banner across the page, not a poster"
+            if ok and where == "picture on the ticket page" and flat(raw):
+                ok, why = False, "a logo on a plain background, not a poster"
             # A repeat is refused because it usually means one stock photo on
             # unrelated shows. The venue listing is different: it names this
             # date, so two nights of one run rightly share the tour poster.
@@ -878,6 +889,7 @@ def _rule_checks(checks: list) -> None:
         buf = io.BytesIO(); im.resize((540, 540)).save(buf, "JPEG", quality=60)
         checks.append(("a resized copy is the same picture", same_picture(a, ahash(buf.getvalue()))))
         blank = io.BytesIO(); Image.new("RGB", (600, 600), (200, 30, 30)).save(blank, "JPEG")
+        checks.append(("a logo on a plain background is refused, a card is not", flat(blank.getvalue()) and not flat(card)))
         checks.append(("a different picture is not", not same_picture(a, ahash(blank.getvalue()))))
     except ImportError:
         pass
