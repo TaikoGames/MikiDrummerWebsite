@@ -100,6 +100,52 @@
   #pause{font-size:15px;min-width:48px;min-height:44px;padding:0;letter-spacing:0}
   .bar{position:absolute;left:0;right:0;top:0;height:4px;background:rgba(255,255,255,.08);z-index:3}
   .bar i{display:block;height:100%;width:100%;background:var(--hot);transform:scaleX(0);transform-origin:left}
+  /* ---- signs: what is coming, and how it is going ---- */
+  .sign{position:absolute;left:0;right:0;top:25%;text-align:center;pointer-events:none;z-index:3;opacity:0;
+        font-family:'Arial Black',system-ui,sans-serif;font-size:clamp(20px,5.6vw,38px);line-height:1.1;color:#fff;
+        text-shadow:0 2px 0 rgba(0,0,0,.6),0 0 22px rgba(0,0,0,.9)}
+  .sign small{display:block;font:700 13px/1.5 'Helvetica Neue',sans-serif;color:var(--mid);text-shadow:0 1px 4px #000}
+  .sign.good{color:#7ee7c7} .sign.warn{color:#ffd166} .sign.bad{color:#ff8f8f}
+  .sign.on{animation:sign 1.5s cubic-bezier(.2,1.3,.4,1) forwards}
+  .sign.hold{opacity:1}
+  @keyframes sign{0%{opacity:0;transform:scale(.7)}12%{opacity:1;transform:scale(1.06)}20%{transform:scale(1)}75%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
+  .skipTo{position:absolute;left:50%;top:41%;transform:translateX(-50%);z-index:5}
+  .skipTo[hidden]{display:none}
+  .crowd{margin-top:8px;width:132px;margin-left:auto}
+  .crowd span{font-size:11.5px;color:var(--mid)}
+  .crowd div{height:6px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:2px}
+  .crowd i{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(.35);background:#f4b400;transition:background .3s}
+  /* Every recent hit against the line: left of centre early, right late. */
+  .foot{display:flex;flex-direction:column}
+  .foot .verdict{min-height:22px;margin-bottom:4px}
+  .timing{position:relative;align-self:center;width:min(240px,56vw);height:16px;margin-bottom:8px;opacity:.95}
+  .timing::before{content:'';position:absolute;left:0;right:0;top:7px;height:2px;border-radius:2px;
+                  background:linear-gradient(90deg,#a6adb6 0 17%,#f4b400 17% 33%,#7ee7c7 33% 67%,#f4b400 67% 83%,#a6adb6 83%)}
+  .timing u{position:absolute;top:1px;left:50%;width:3px;height:14px;margin-left:-1.5px;border-radius:2px;background:#fff;opacity:0}
+  .timing b,.timing em{position:absolute;top:-1px;font:600 11px/18px 'Helvetica Neue',sans-serif;color:var(--mid)}
+  .timing b{right:calc(100% + 8px)} .timing em{left:calc(100% + 8px)}
+  .keycap{position:relative;--near:0}
+  .keycap::after{content:'';position:absolute;inset:-1px;border-radius:12px;border:3px solid currentColor;opacity:var(--near);pointer-events:none}
+  .keycap.hat::after{color:#7ee7c7} .keycap.snare::after{color:#f4b400} .keycap.kick::after{color:#e8672a}
+  .pop{position:absolute;left:0;right:0;top:-6px;font-weight:800;font-size:15px;text-align:center;pointer-events:none;
+       animation:popUp .55s ease-out forwards;text-shadow:0 1px 5px #000}
+  @keyframes popUp{0%{opacity:0;transform:translateY(8px) scale(.8)}20%{opacity:1;transform:translateY(-8px) scale(1.1)}100%{opacity:0;transform:translateY(-34px)}}
+  .bar s{position:absolute;top:0;height:100%;background:rgba(255,209,102,.5)}
+  .drums{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;width:min(300px,100%);
+         margin:0 auto 14px;font-size:13px;color:var(--mid);text-align:left}
+  .drums div{height:8px;border-radius:5px;background:rgba(255,255,255,.1);overflow:hidden}
+  .drums i{display:block;height:100%;border-radius:5px}
+  .fixTime{font-size:13px;color:var(--mid);margin:0 0 14px}
+  .fixTime .btn{margin-top:6px}
+  /* ---- song cards ---- */
+  .song .art{width:58px;height:58px;border-radius:9px;object-fit:cover;flex:none;filter:grayscale(1) contrast(1.15);
+             border:2px solid var(--band,var(--edge2))}
+  .song:hover .art{filter:none}
+  .song>.txt{flex:1;min-width:0}
+  .song .busy{display:inline-flex;gap:3px;margin-left:8px;vertical-align:1px}
+  .song .busy i{width:6px;height:6px;border-radius:50%;background:var(--edge2)}
+  .song .busy i.on{background:var(--band)}
+  @media(prefers-reduced-motion:reduce){ .sign.on,.pop{animation-timing-function:linear} }
   .goal{font-size:12.5px;color:var(--mid);margin-top:4px;font-variant-numeric:tabular-nums}
   .goal.won{color:#7ee7c7;font-weight:700}
   .count{position:absolute;inset:0;display:grid;place-items:center;z-index:3;pointer-events:none;
@@ -180,7 +226,7 @@
     .combo{position:absolute;left:18px;top:98px;font-size:28px;text-align:left}
     .combo small{text-align:left;margin-top:0}
     .verdict{position:absolute;left:0;right:0;text-align:center;font-size:13px;
-             bottom:calc(max(16px,env(safe-area-inset-bottom)) + 84px)}
+             bottom:calc(max(16px,env(safe-area-inset-bottom)) + 116px)}
   }
   .keycap b{display:block;font-size:14px;color:var(--fg)}
   .keycap.hat{border-color:rgba(126,231,199,.5)} .keycap.snare{border-color:rgba(244,180,0,.5)}
@@ -346,6 +392,7 @@
           <div class="meta">
             <span id="nowPlaying"></span><br>
             <span id="progress">0:00</span>
+            <div class="crowd"><span id="crowdSay">Crowd: warming up</span><div><i id="crowdBar"></i></div></div>
           </div>
         </div>
         <!-- Once the stage goes fullscreen on a phone there is nothing to
@@ -354,12 +401,17 @@
           <button class="quit" id="pause" type="button" aria-label="Pause">❚❚</button>
         </div>
       </div>
-      <div class="combo" id="combo">0<small>Combo</small></div>
+      <div class="combo" id="combo">0<small>in a row</small></div>
+      <div class="foot">
       <div class="verdict" id="verdict"></div>
+      <div class="timing" id="timing" aria-hidden="true"><b>Early</b><em>Late</em></div>
       <div class="keys" id="keys"></div>
+      </div>
     </div>
 
-    <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+    <div class="bar" id="barBox" aria-hidden="true"><i id="bar"></i></div>
+    <div class="sign" id="sign" role="status" aria-live="off"></div>
+    <button class="btn go skipTo" id="skipTo" type="button" hidden>Skip to the drums</button>
     <div class="count" id="count" hidden></div>
     <div class="overlay" id="overlay" hidden>
       <div class="panel" id="panel"></div>
@@ -652,7 +704,7 @@
 <script type="module">
 import { LANES, WINDOWS, MISS_AFTER, LEVELS, judge, nearestNote, hitScore,
          accuracy, rank, slugify, simplifyChart, hypeMoments, beatLength,
-         heardTime, reportedLatency, midiLane, keepBest, readChallenge, weeklyIndex } from '/js/drum-game.js';
+         heardTime, reportedLatency, midiLane, keepBest, readChallenge, weeklyIndex } from '/js/drum-game.js?v=2';
 
 /* drum-scene.js is NOT imported here, because importing it pulls in 1.3 MB of
  * Three.js and nothing on this page runs until that arrives. On a phone on a
@@ -661,7 +713,7 @@ import { LANES, WINDOWS, MISS_AFTER, LEVELS, judge, nearestNote, hitScore,
  * warmed in the background while the player reads the list, so picking a song
  * is still instant on anything but the first slow tap. */
 let buildScene = null;
-const warmScene = () => import('/js/drum-scene.js').then((m) => (buildScene = m.buildScene));
+const warmScene = () => import('/js/drum-scene.js?v=2').then((m) => (buildScene = m.buildScene));
 
 // Tells the watchdog above that the module parsed and its imports resolved,
 // so a stuck page can be blamed on the right thing.
@@ -1090,7 +1142,13 @@ async function loadSongs() {
     const b = document.createElement('button');
     b.className = 'song' + (i === week ? ' isWeek' : ''); b.type = 'button';
     if (i === week) b.style.order = '-1';
+    const art = document.createElement('img'), key = bandKey(s.band), pics = HYPE_PHOTOS[key] || 0;
+    const nth = ready.slice(0, i).filter(x => bandKey(x.band) === key).length;
+    art.className = 'art'; art.alt = ''; art.loading = 'lazy'; art.width = art.height = 58;
+    art.src = '/images/drum-game/thumb/' + (pics ? `${key}-${nth % pics + 1}` : 'miki-1') + '.jpg';
+    b.style.setProperty('--band', hex(bandLight(s.band)));
     const left = document.createElement('div');
+    left.className = 'txt';
     left.innerHTML = '<b></b><span></span>';
     left.querySelector('b').textContent = s.title;
     if (i === week) {
@@ -1108,7 +1166,12 @@ async function loadSongs() {
     const bs = document.createElement('span');
     bs.className = 'best'; bs.dataset.slug = s.slug; bs.hidden = true;
     right.appendChild(bs);
-    b.append(left, right);
+    // How busy the full part is, one to four dots.
+    const rate = s.info.notes / (s.info.duration || 1), dots = document.createElement('span');
+    dots.className = 'busy'; dots.title = 'How busy the drums are';
+    for (let k = 0; k < 4; k++) { const i2 = document.createElement('i'); if (k < (rate > 7.7 ? 4 : rate > 6.6 ? 3 : rate > 4 ? 2 : 1)) i2.className = 'on'; dots.appendChild(i2); }
+    left.querySelector('span').appendChild(dots);
+    b.append(art, left, right);
     b.addEventListener('click', () => start(i));
     box.appendChild(b);
   });
@@ -1148,6 +1211,7 @@ function padKeys() {
   LANES.forEach((lane) => {
     const d = document.createElement('div');
     d.className = 'keycap ' + lane.id;
+    d.dataset.lane = lane.id;
     d.innerHTML = '<b></b>';
     d.querySelector('b').textContent = lane.label;
     d.append(lane.key === ' ' ? 'space' : lane.key.toUpperCase());
@@ -1263,6 +1327,7 @@ async function start(i, autoplay) {
   $('picker').hidden = true;
   $('overlay').hidden = false;
   $('panel').innerHTML = '<h2>Loading…</h2><p>Getting ready.</p>';
+  document.documentElement.style.setProperty('--band', hex(bandLight(song.band)));
   $('nowPlaying').textContent = song.title + (song.band ? ' · ' + song.band : '');
   markPicker();
 
@@ -1291,6 +1356,7 @@ async function start(i, autoplay) {
       window.addEventListener('orientationchange',
         () => setTimeout(view.resize, 250));
     }
+    if (view.setTheme) view.setTheme(bandLight(song.band));
     view.resize();
   } catch (err) {
     return fail('The 3D part will not start', err, song,
@@ -1352,6 +1418,7 @@ function zero() {
   $('score').textContent = '0';
   $('combo').style.opacity = '0';
   showGoal();
+  if (current) resetSigns();
 }
 
 /* What you are chasing: a friend's score if you came from their link,
@@ -1768,13 +1835,132 @@ function waitForAudio(began, from) {
   requestAnimationFrame(() => waitForAudio(began, from));
 }
 
+/* ---- signs -------------------------------------------------------------- */
+const BAND_LIGHT = { 'granite': 0xe8672a, 'lift-the-anchor': 0x3f9bff, 'bound-by-none': 0xa35cff,
+                     'dead-fast': 0xff3d5a, 'diera': 0xffb52e };
+const bandLight = (band) => BAND_LIGHT[bandKey(band)] || 0xe8672a;
+const hex = (n) => '#' + n.toString(16).padStart(6, '0');
+
+let energy = 0.35, crowdAt = -1, laneHits = {}, offs = [], ticks = [], tickAt = 0, said = {}, target = 0;
+const CROWD_SAYS = [[0.18, 'losing them', '#ff6b6b'], [0.42, 'warming up', '#f4b400'], [0.68, 'into it', '#c9e265'],
+                    [0.9, 'going off', '#7ee7c7'], [9, 'wild', '#ffffff']];
+
+/* One sign at a time, big and in the same place, so a glance is enough. */
+function sign(text, small, kind) {
+  const el = $('sign');
+  el.className = 'sign ' + (kind || '');
+  el.textContent = text;
+  if (small) { const m = document.createElement('small'); m.textContent = small; el.appendChild(m); }
+  sign.until = performance.now() + 1400;
+  restart(el, 'on');
+}
+const once = (key, fn) => { if (!said[key]) { said[key] = true; fn(); } };
+
+function mood(change) {
+  energy = Math.min(1, Math.max(0, energy + change));
+  $('crowdBar').style.transform = `scaleX(${energy.toFixed(3)})`;
+  const i = CROWD_SAYS.findIndex(c => energy < c[0]);
+  if (i === crowdAt) return;
+  const was = crowdAt; crowdAt = i;
+  $('crowdSay').textContent = 'Crowd: ' + CROWD_SAYS[i][1];
+  $('crowdBar').style.background = CROWD_SAYS[i][2];
+  if (was < 0) return;
+  if (i === 0) sign("You're losing them", 'Get back on the beat', 'bad');
+  else if (i === 4 && was === 3) once('wild', () => sign('The crowd is wild', '', 'good'));
+}
+
+function resetSigns() {
+  laneHits = {}; offs = []; said = {}; crowdAt = -1; energy = 0.35; lastCount = -1;
+  for (const l of LANES) laneHits[l.id] = { hit: 0, all: 0 };
+  mood(0);
+  for (const t of ticks) t.getAnimations().forEach(a => a.cancel());
+  $('sign').className = 'sign'; $('skipTo').hidden = true;
+  const mine = current && bests[current.slug] && bests[current.slug][level];
+  target = practising() ? 0 : challenge ? challenge.beat : mine ? mine.score : 0;
+  // Where the loud parts are, on the progress bar.
+  for (const el of [...$('barBox').querySelectorAll('s')]) el.remove();
+  const dur = current && current.map.duration;
+  if (dur) for (const m of hype) if (m.big) {
+    const el = document.createElement('s');
+    el.style.left = m.t / dur * 100 + '%'; el.style.width = (m.end - m.t) / dur * 100 + '%';
+    $('barBox').appendChild(el);
+  }
+}
+
+/* Where this hit fell, as a mark that fades. */
+function markTiming(delta) {
+  if (!ticks.length) for (let i = 0; i < 14; i++) { const u = document.createElement('u'); $('timing').appendChild(u); ticks.push(u); }
+  const t = ticks[tickAt = (tickAt + 1) % ticks.length];
+  t.style.left = Math.min(100, Math.max(0, 50 - delta / 0.135 * 50)) + '%';
+  t.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 1600 });
+  offs.push(delta / practice.rate);
+}
+
+function popAt(laneId, text, colour) {
+  const cap = document.querySelector('.keycap.' + laneId);
+  if (!cap) return;
+  const old = cap.querySelector('.pop'); if (old) old.remove();
+  const el = document.createElement('span');
+  el.className = 'pop'; el.textContent = text; el.style.color = colour;
+  el.addEventListener('animationend', () => el.remove());
+  cap.appendChild(el);
+}
+
+/* Called every frame: what is about to happen. */
+let lastCount = -1;
+function tickSigns(now) {
+  while (judgeFrom < chart.length && chart[judgeFrom].done) judgeFrom++;
+  const next = chart[judgeFrom], wait = next ? (next.t - now) / practice.rate : 0;
+  const s = $('sign');
+
+  // A long way to the next note: say how long, and offer to skip it.
+  const n = wait > 2.2 ? Math.ceil(wait) : -1;
+  if (n > 0 && performance.now() > (sign.until || 0)) {
+    if (n !== lastCount) {
+      s.className = 'sign hold'; s.textContent = 'Drums in ' + n;
+      lastCount = n;
+    }
+  } else if (lastCount > 0 && n < 0) {
+    lastCount = -1; sign('Get ready', '', 'warn');
+  }
+  $('skipTo').hidden = !(wait > 8);
+
+  // Easy and Medium: the pad you need next lights up as its note arrives.
+  if (level === 'easy' || level === 'medium') {
+    const near = {};
+    for (const x of live) {
+      const d = (x.t - now) / practice.rate;
+      if (!x.done && d > -0.1 && d < 0.4) near[x.lane] = Math.max(near[x.lane] || 0, 1 - Math.abs(d) / 0.4);
+    }
+    for (const c of $('keys').children) {
+      const v = (near[c.dataset.lane] || 0).toFixed(2);
+      if (c.dataset.v !== v) { c.dataset.v = v; c.style.setProperty('--near', v); }
+    }
+  }
+
+  const h = hype[hypeAt];
+  if (h && h.big && h.t - now < 3 && h.t - now > 1.5) once('loud' + hypeAt, () => sign('Big part coming', 'Points double', 'warn'));
+  const dur = current.map.duration || 0;
+  if (!practice.part && dur > 60) {
+    if (now > dur / 2 && now < dur / 2 + 1) once('half', () => sign('Halfway', counts.Miss ? '' : 'No misses yet!', ''));
+    if (now > dur - 20 && now < dur - 19) once('last', () => sign('Last stretch', 'Finish strong', ''));
+  }
+}
+$('skipTo').addEventListener('click', () => {
+  const next = chart[judgeFrom];
+  if (!running || !next) return;
+  $('skipTo').hidden = true;
+  running = false;
+  play(Math.max(0, next.t - 3 * practice.rate));
+});
+
 function flashVerdict(name, colour) {
   const v = $('verdict');
   v.textContent = name;
   v.style.color = colour;
   v.style.opacity = '1';
   clearTimeout(flashVerdict.t);
-  flashVerdict.t = setTimeout(() => { v.style.opacity = '0'; }, 260);
+  flashVerdict.t = setTimeout(() => { v.style.opacity = '0'; }, 420);
 }
 
 function strike(laneId, how = {}) {
@@ -1808,7 +1994,14 @@ function strike(laneId, how = {}) {
   combo += 1;
   best = Math.max(best, combo);
   counts[w.name] += 1;
-  score += hitScore(w.score, combo) * (fever() ? 2 : 1);
+  const points = hitScore(w.score, combo) * (fever() ? 2 : 1);
+  score += points;
+  laneHits[laneId].hit++; laneHits[laneId].all++;
+  markTiming(found.delta);
+  mood(w.name === 'Perfect' ? 0.022 : w.name === 'Good' ? 0.014 : 0.005);
+  if (view.burst) view.burst(laneId, w.name === 'Perfect' ? 1 : w.name === 'Good' ? 0.5 : 0.15);
+  popAt(laneId, '+' + points, w.name === 'Perfect' ? '#7ee7c7' : w.name === 'Good' ? '#ffd166' : '#c9ced6');
+  if (target && score > target) once('passed', () => sign(challenge ? `You passed ${challenge.by || 'your friend'}!` : 'New best!', 'Keep going', 'good'));
   $('score').textContent = score.toLocaleString();
   showGoal();
 
@@ -1818,6 +2011,8 @@ function strike(laneId, how = {}) {
 
   const c = $('combo');
   c.firstChild.textContent = String(combo);
+  const times = Math.min(1 + Math.floor(combo / 10) * 0.1, 2) * (fever() ? 2 : 1);
+  c.lastChild.textContent = times > 1 ? 'in a row · ×' + times.toFixed(1) : 'in a row';
   c.style.opacity = combo >= 3 ? '1' : '0';
   // Milestones. Something has to happen at ten, or a long clean run feels
   // exactly like a short one.
@@ -1825,6 +2020,7 @@ function strike(laneId, how = {}) {
   if (step >= 0) {
     comboSound(step);
     if (combo >= 50) fireHype({ big: false });
+    if (!(target && score > target && performance.now() < sign.until)) sign(combo + ' in a row!', '', 'good');
     buzz([14, 20]);
     c.classList.remove('pop');
     void c.offsetWidth;                  // restart the animation
@@ -2001,7 +2197,7 @@ function loop() {
     if (!n.done) {
       const lane = view.lanes.find(l => l.id === n.lane);
       if (lane) {
-        n.mesh = view.takeNote(lane.colour);
+        n.mesh = view.takeNote(lane.colour, lane.id);
         n.mesh.position.set(lane.x, view.NOTE_Y, 0);
         live.push(n);
       }
@@ -2021,9 +2217,12 @@ function loop() {
       if (!n.done) {
         n.done = true;
         counts.Miss += 1;
+        laneHits[n.lane].all++;
+        mood(-0.035);
+        popAt(n.lane, 'Miss', '#ff8f8f');
         // Losing a long combo should cost something you notice. A bare
         // "Miss" looked the same whether you had two in a row or fifty.
-        if (combo >= 10) { buzz([30, 40, 30]); flashVerdict('Combo lost', '#ff8f8f'); }
+        if (combo >= 10) { buzz([30, 40, 30]); sign('Streak lost', combo + ' in a row. Start a new one', 'bad'); }
         else { buzz(22); flashVerdict('Miss', '#ff8f8f'); }
         combo = 0;
         $('combo').style.opacity = '0';
@@ -2041,6 +2240,10 @@ function loop() {
   // 120 Hz phone. The renderer has the real elapsed time.)
 
   tickHype(now);
+  tickSigns(now);
+  // The drums are done and only ringing or crowd noise is left.
+  const lastNote = chart.length ? chart[chart.length - 1].t : 0;
+  if (!practice.part && lastNote && now > lastNote + 5 && current.map.duration - now > 3) { finish(); return; }
 
   const secs = Math.max(0, now);
   $('progress').textContent =
@@ -2048,7 +2251,7 @@ function loop() {
   $('bar').style.transform = `scaleX(${Math.min(1, secs / (current.map.duration || 1)).toFixed(4)})`;
 
   if (analyser && spectrum) { try { analyser.getByteFrequencyData(spectrum); } catch (e) {} }
-  if (view.update) view.update(dt, beatPulse(now), spectrum);
+  if (view.update) view.update(dt, beatPulse(now), spectrum, { energy, fever: fever() });
   view.renderer.render(view.scene, view.camera);
   requestAnimationFrame(loop);
 }
@@ -2075,6 +2278,33 @@ function finish() {
        <div><b>${counts.OK}</b>OK</div>
        <div><b>${counts.Miss}</b>Miss</div>
      </div>`;
+  $('sign').className = 'sign'; $('skipTo').hidden = true;
+  // Drum by drum, so you know which one to work on.
+  const drums = document.createElement('div');
+  drums.className = 'drums';
+  for (const l of LANES) {
+    const h = laneHits[l.id];
+    if (!h || !h.all) continue;
+    const pc = Math.round(h.hit / h.all * 100), nm = document.createElement('span'), box = document.createElement('div');
+    const fill = document.createElement('i'), num = document.createElement('span');
+    nm.textContent = l.label; num.textContent = pc + '%';
+    fill.style.cssText = `width:${pc}%;background:${hex(l.colour)}`;
+    box.appendChild(fill); drums.append(nm, box, num);
+  }
+  $('panel').appendChild(drums);
+  // Consistently early or late is the set-up, not the player. Offer the fix.
+  if (offs.length >= 20) {
+    const mid = offs.slice().sort((a, b) => a - b)[offs.length >> 1] * 1000;
+    if (Math.abs(mid) >= 14) {
+      const fx = document.createElement('div'); fx.className = 'fixTime';
+      fx.append(`You hit about ${Math.round(Math.abs(mid))} ms ${mid > 0 ? 'early' : 'late'} most of the time.`, document.createElement('br'));
+      const b = button('Line it up for me', '', () => {
+        setOffset(Math.max(-400, Math.min(400, Math.round((offset - mid) / 5) * 5)));
+        fx.textContent = 'Done. The notes now match how you play.';
+      });
+      fx.appendChild(b); $('panel').appendChild(fx);
+    }
+  }
   const flag = (text) => {
     const d = document.createElement('div'); d.className = 'newBest'; d.textContent = text; $('panel').prepend(d);
   };

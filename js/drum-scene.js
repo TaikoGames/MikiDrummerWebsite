@@ -26,7 +26,7 @@ const MAX_FOV = 74;
 // empty sky, so the runway gets a strip of a screen the player is holding all
 // of. Tilting down as the window narrows spends the whole screen on the game.
 const WIDE_POS  = new THREE.Vector3(0, 3.4, 7.2);
-const WIDE_LOOK = new THREE.Vector3(0, 0.2, -4);
+const WIDE_LOOK = new THREE.Vector3(0, -0.75, -4);
 const TALL_POS  = new THREE.Vector3(0, 5.8, 6.2);
 const TALL_LOOK = new THREE.Vector3(0, -0.2, -6.5);
 const pos = new THREE.Vector3(), look = new THREE.Vector3(), back = new THREE.Vector3();
@@ -71,8 +71,8 @@ function makeSky() {
   const g = c.getContext('2d').createLinearGradient(0, 0, 0, 256);
   g.addColorStop(0.00, '#05060a');
   g.addColorStop(0.55, '#0d0f15');
-  g.addColorStop(0.82, '#1b1410');
-  g.addColorStop(1.00, '#2a1608');   // the band's orange, buried
+  g.addColorStop(0.82, '#12131a');
+  g.addColorStop(1.00, '#0a0b0f');
   const ctx = c.getContext('2d');
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, 2, 256);
@@ -80,6 +80,77 @@ function makeSky() {
   tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
 }
+
+/* A texture drawn in code: nothing to download, and sharp at the one size it
+ * is ever seen at. */
+function drawn(w, h, fn) {
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  fn(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 4;
+  return t;
+}
+const disc = (g, r, fill) => { g.beginPath(); g.arc(128, 128, r, 0, 7); g.fillStyle = fill; g.fill(); };
+const hoop = (g, r, w, col) => { g.beginPath(); g.arc(128, 128, r, 0, 7); g.lineWidth = w; g.strokeStyle = col; g.stroke(); };
+
+/* What you are hitting, seen from the stool: a cymbal with its grooves and
+ * bell, a snare head in a chrome hoop with its lugs, a kick head. */
+const HEADS = {
+  hat: () => drawn(256, 256, (g) => {
+    const m = g.createRadialGradient(100, 90, 10, 128, 128, 126);
+    m.addColorStop(0, '#fff3c4'); m.addColorStop(.45, '#c9a24a'); m.addColorStop(1, '#7a5a1e');
+    disc(g, 126, m);
+    for (let r = 44; r < 124; r += 5) hoop(g, r, 1, 'rgba(60,40,8,.45)');
+    disc(g, 34, '#e9c977'); hoop(g, 34, 3, 'rgba(70,45,8,.7)'); disc(g, 7, '#3a2a0c');
+  }),
+  snare: () => drawn(256, 256, (g) => {
+    disc(g, 126, '#c9ced6'); hoop(g, 120, 3, '#7a828c');
+    for (let i = 0; i < 8; i++) {
+      const a = i / 8 * Math.PI * 2; g.fillStyle = '#4c535c';
+      g.fillRect(128 + Math.cos(a) * 118 - 6, 128 + Math.sin(a) * 118 - 6, 12, 12);
+    }
+    disc(g, 106, '#f4f2ea'); hoop(g, 106, 3, '#8d929a'); disc(g, 40, 'rgba(120,110,90,.18)');
+  }),
+  kick: () => drawn(256, 256, (g) => {
+    disc(g, 126, '#c05a26'); hoop(g, 118, 5, '#5e2508'); disc(g, 106, '#1a1b1f'); hoop(g, 106, 4, '#cfd3d9');
+    g.fillStyle = '#f2ede4'; g.font = '900 62px "Arial Black",Arial,sans-serif'; g.textAlign = 'center';
+    g.textBaseline = 'middle'; g.fillText('MIKI', 128, 132);
+  })
+};
+/* The notes, in grey so the lane colour tints them. Each drum gets its own
+ * shape on top, so colour is not the only thing telling them apart. */
+const FACES = {
+  hat: () => drawn(256, 256, (g) => { disc(g, 128, '#8b8b8b'); hoop(g, 119, 16, '#fff'); for (const r of [46, 66, 86]) hoop(g, r, 5, '#c9c9c9'); disc(g, 24, '#fff'); }),
+  snare: () => drawn(256, 256, (g) => { disc(g, 128, '#a2a2a2'); hoop(g, 119, 16, '#fff'); g.fillStyle = '#fff'; g.fillRect(56, 114, 144, 28); }),
+  kick: () => drawn(256, 256, (g) => { disc(g, 128, '#8f8f8f'); hoop(g, 119, 16, '#fff'); disc(g, 58, '#fff'); disc(g, 38, '#8f8f8f'); })
+};
+const soft = () => drawn(64, 64, (g) => {
+  const r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  r.addColorStop(0, '#fff'); r.addColorStop(.35, 'rgba(255,255,255,.55)'); r.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = r; g.fillRect(0, 0, 64, 64);
+});
+const beamTex = () => drawn(64, 256, (g, w, h) => {
+  const d = g.createImageData(w, h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const t = y / h, half = .06 + t * .44, k = Math.max(0, 1 - Math.abs(x / w - .5) / half);
+    const i = (y * w + x) * 4; d.data[i] = d.data[i + 1] = d.data[i + 2] = 255;
+    d.data[i + 3] = 255 * k * k * (1 - t) * (1 - t);
+  }
+  g.putImageData(d, 0, 0);
+});
+/* One person in the crowd: two sheets, arms down and arms up. */
+const person = (up) => drawn(128, 192, (g) => {
+  g.fillStyle = g.strokeStyle = '#fff'; g.lineCap = 'round';
+  g.beginPath(); g.arc(64, 74, 19, 0, 7); g.fill();
+  g.beginPath(); g.moveTo(26, 192); g.quadraticCurveTo(24, 104, 64, 100); g.quadraticCurveTo(104, 104, 102, 192); g.fill();
+  g.lineWidth = 13;
+  if (up) {
+    g.beginPath(); g.moveTo(34, 122); g.lineTo(20, 74); g.lineTo(30, 24); g.stroke();
+    g.beginPath(); g.moveTo(94, 122); g.lineTo(110, 78); g.lineTo(98, 20); g.stroke();
+  }
+});
 
 export function buildScene(canvas) {
   // Antialiasing costs a phone GPU more than it gives it, and a small screen
@@ -110,6 +181,11 @@ export function buildScene(canvas) {
   // up, the lanes ended in a hard horizontal seam across the middle of the
   // screen with the floor grid showing through beyond it.
   const RUN = GRID_BACK;
+  const laneGlow = drawn(4, 128, (g) => {
+    const l = g.createLinearGradient(0, 0, 0, 128);
+    l.addColorStop(0, 'rgba(255,255,255,0)'); l.addColorStop(1, '#fff');
+    g.fillStyle = l; g.fillRect(0, 0, 4, 128);
+  });
   const lanes = LANES.map((lane) => {
     const g = new THREE.PlaneGeometry(1.9, RUN);
     const m = new THREE.MeshBasicMaterial({ color: 0x14161a, fog: true });
@@ -155,6 +231,27 @@ export function buildScene(canvas) {
     pad.position.set(lane.x, 0.03, HIT_Z);
     scene.add(pad);
 
+    // The drum itself, on top of the pad. Dim until it is struck, for the
+    // same reason the pad is: the bright thing has to be the note.
+    const head = new THREE.Mesh(
+      new THREE.CircleGeometry(0.8, 40),
+      new THREE.MeshBasicMaterial({ map: HEADS[lane.id](), transparent: true })
+    );
+    head.rotation.x = -Math.PI / 2;
+    head.position.set(lane.x, 0.064, HIT_Z);
+    scene.add(head);
+
+    // A strip of light that runs up the lane when you hit it.
+    const beam = new THREE.Mesh(
+      new THREE.PlaneGeometry(1.86, 15),
+      new THREE.MeshBasicMaterial({ color: lane.colour, map: laneGlow, transparent: true, opacity: 0,
+                                    blending: THREE.AdditiveBlending, depthWrite: false, fog: false })
+    );
+    beam.rotation.x = -Math.PI / 2;
+    beam.position.set(lane.x, -0.01, HIT_Z - 7.5);
+    beam.visible = false;
+    scene.add(beam);
+
     // A ring that flares on a hit, so the feedback reads even when the pad is
     // covered by the note that just landed on it.
     //
@@ -172,7 +269,7 @@ export function buildScene(canvas) {
     ring.position.set(lane.x, 0.07, HIT_Z);
     scene.add(ring);
 
-    return { ...lane, mesh, pad, ring, rails: [rail, rail2], flash: 0, miss: 0 };
+    return { ...lane, mesh, pad, head, beam, ring, rails: [rail, rail2], flash: 0, miss: 0 };
   });
 
   /* ---- the world the runway sits in --------------------------------- */
@@ -288,25 +385,168 @@ export function buildScene(canvas) {
   }
   spectrum.instanceMatrix.needsUpdate = true;
 
+  /* ---- the show ----------------------------------------------------------
+   * You are on the drum stool, so what is in front of you is the crowd. They
+   * barely move when you are losing them and go off when you are on it, which
+   * makes them the biggest piece of feedback on the screen. Everything here
+   * is instanced or a single plane: about a dozen draw calls in all. */
+  let lowRes = false;
+  const calm = !!(window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches);
+  const theme = new THREE.Color(0xe8672a), white = new THREE.Color(0xffffff), tint = new THREE.Color();
+  const add = { transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false };
+
+  const glowTex = soft();
+  const backGlow = new THREE.Mesh(new THREE.PlaneGeometry(70, 26),
+    new THREE.MeshBasicMaterial({ ...add, map: glowTex, opacity: 0.3 }));
+  backGlow.position.set(0, 3, -GRID_BACK * 0.62);
+  scene.add(backGlow);
+
+  const lights = [], lightTex = beamTex();
+  for (let i = 0; i < 6; i++) {
+    const g = new THREE.PlaneGeometry(9, 24);
+    g.translate(0, -12, 0);                    // swing from the lamp, not the middle
+    const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ ...add, map: lightTex, opacity: 0.2, side: THREE.DoubleSide }));
+    m.position.set((i - 2.5) * 6.4, 15, -23 - (i % 2) * 3);
+    scene.add(m);
+    lights.push(m);
+  }
+
+  const CROWD = small ? 90 : 170;
+  const people = [false, true].map((up) => {
+    const m = new THREE.InstancedMesh(new THREE.PlaneGeometry(1.7, 2.55),
+      new THREE.MeshBasicMaterial({ map: person(up), alphaTest: 0.5, fog: false }), CROWD);
+    m.frustumCulled = false;
+    scene.add(m);
+    return m;
+  });
+  const fans = [];
+  for (let i = 0; i < CROWD; i++) {
+    const z = -3 - Math.pow(Math.random(), 0.7) * 21, side = i % 2 ? 1 : -1;
+    fans.push({ x: side * (4.6 + Math.random() * (5 + -z * 0.5)), z, s: 0.85 + Math.random() * 0.35,
+                late: Math.random() * 0.9, keen: Math.random(), shade: 0.55 + Math.random() * 0.45 });
+  }
+  fans.sort((a, b) => a.z - b.z);
+  fans.forEach((f, i) => { const c = new THREE.Color().setScalar(f.shade); for (const m of people) m.setColorAt(i, c); });
+  const who = new THREE.Object3D();
+  let jump = 0, energy = 0.35;
+
+  // Sparks off a hit: one Points object shared by every pad.
+  const SPARKS = small ? 160 : 320;
+  const kp = new Float32Array(SPARKS * 3).fill(-99), kc = new Float32Array(SPARKS * 3);
+  const kv = new Float32Array(SPARKS * 3), kl = new Float32Array(SPARKS), kb = new Float32Array(SPARKS * 3);
+  const sparkGeo = new THREE.BufferGeometry();
+  sparkGeo.setAttribute('position', new THREE.BufferAttribute(kp, 3));
+  sparkGeo.setAttribute('color', new THREE.BufferAttribute(kc, 3));
+  const sparks = new THREE.Points(sparkGeo, new THREE.PointsMaterial({
+    ...add, map: glowTex, vertexColors: true, size: 0.34, sizeAttenuation: true }));
+  sparks.frustumCulled = false;
+  scene.add(sparks);
+  let spark = 0;
+  const col = new THREE.Color();
+
+  /* good is 0..1: how well it was played, which is how much flies off it. */
+  function burst(id, good) {
+    const lane = lanes.find((l) => l.id === id);
+    if (!lane) return;
+    lane.lit = 0.35 + good * 0.65;
+    const n = Math.round((calm ? 4 : 8) + good * (calm ? 4 : 16));
+    for (let i = 0; i < n; i++) {
+      const k = spark; spark = (spark + 1) % SPARKS;
+      const a = Math.random() * 6.283, v = 1.2 + Math.random() * 3.2;
+      kp.set([lane.x + Math.cos(a) * 0.5, 0.25, HIT_Z + Math.sin(a) * 0.5], k * 3);
+      kv.set([Math.cos(a) * v, 2.4 + Math.random() * 4.5 * (0.5 + good), Math.sin(a) * v * 0.6], k * 3);
+      col.setHex(lane.colour).lerp(white, Math.random() * 0.6 * good);
+      kb.set([col.r, col.g, col.b], k * 3);
+      kl[k] = 1;
+    }
+  }
+  function setTheme(hex) {
+    theme.setHex(hex);
+    for (const o of [horizon, spectrum, stars]) o.material.color.copy(theme);
+  }
+
+  /* A phone that cannot keep up loses decoration, never timing: first the
+   * extra pixels, then the lights, then half the crowd. */
+  let slow = 0, cut = 0;
+  function keepUp(d) {
+    slow += (d > 0.024 ? d : -d * 0.5);
+    slow = Math.max(0, slow);
+    if (slow < 2 || cut >= 3) return;
+    slow = 0; cut++;
+    if (cut === 1) { lowRes = true; resize(); }
+    else if (cut === 2) lights.forEach((m, i) => { m.visible = i % 3 === 1; });
+    else for (const m of people) m.count = CROWD >> 1;
+  }
+
+  function show(d, p, mood) {
+    keepUp(d);
+    energy += ((mood && mood.energy != null ? mood.energy : 0.35) - energy) * Math.min(1, d * 2.5);
+    const hot = mood && mood.fever ? 1 : 0;
+    jump += d;
+    backGlow.material.color.copy(theme);
+    backGlow.material.opacity = 0.16 + energy * 0.2 + p * 0.14 + hot * 0.12;
+    lights.forEach((m, i) => {
+      m.rotation.z = Math.sin(jump * (0.35 + energy * 0.5) * (calm ? 0.3 : 1) + i * 1.3) * (0.22 + energy * 0.25);
+      m.material.color.copy(theme).lerp(white, i % 2 ? 0.55 : 0.1);
+      m.material.opacity = 0.05 + energy * 0.2 + p * 0.1 + hot * 0.12;
+    });
+    // Each person lands a moment after the beat, by their own amount.
+    tint.copy(theme).multiplyScalar(0.035 + energy * 0.06 + p * 0.07 + hot * 0.05);
+    tint.r += 0.012; tint.g += 0.014; tint.b += 0.022;
+    for (const m of people) m.material.color.copy(tint);
+    const high = calm ? 0.12 : 0.15 + energy * 0.75 + hot * 0.35;
+    for (let i = 0; i < CROWD; i++) {
+      const f = fans[i];
+      const y = high * (0.4 + f.keen * 0.6) * Math.max(0, p - f.late * 0.25);
+      f.y = (f.y || 0) + (y - (f.y || 0)) * Math.min(1, d * 16);
+      const up = f.keen < energy * 0.9 - 0.12 + hot * 0.3;
+      for (let k = 0; k < 2; k++) {
+        const on = (k === 1) === up;
+        who.position.set(f.x, on ? 0.05 + f.y : -60, f.z);
+        who.scale.setScalar(f.s);
+        who.updateMatrix();
+        people[k].setMatrixAt(i, who.matrix);
+      }
+    }
+    for (const m of people) m.instanceMatrix.needsUpdate = true;
+
+    for (let i = 0; i < SPARKS; i++) {
+      if (kl[i] <= 0) continue;
+      kl[i] = Math.max(0, kl[i] - d * 2.1);
+      kv[i * 3 + 1] -= 13 * d;
+      for (let j = 0; j < 3; j++) {
+        kp[i * 3 + j] += kv[i * 3 + j] * d;
+        kc[i * 3 + j] = kb[i * 3 + j] * kl[i];
+      }
+      if (kl[i] === 0) kp[i * 3 + 1] = -99;
+    }
+    sparkGeo.attributes.position.needsUpdate = true;
+    sparkGeo.attributes.color.needsUpdate = true;
+  }
+
   // Notes are pooled. A three minute song is a couple of thousand notes and
   // thirty of them are on screen; allocating a mesh per note would spend the
   // whole frame budget in the garbage collector.
-  const pool = [];
-  function takeNote(colour) {
-    const n = pool.pop() || new THREE.Mesh(
-      new THREE.CylinderGeometry(0.62, 0.62, NOTE_H, small ? 18 : 28),
-      new THREE.MeshStandardMaterial({ roughness: 0.35, metalness: 0.15,
-                                       transparent: true })
-    );
-    n.material.color.setHex(colour);
-    n.material.emissive.setHex(colour);
-    n.material.emissiveIntensity = 0.45;
-    n.material.opacity = 1;
+  const pool = { hat: [], snare: [], kick: [] };
+  const noteGeo = new THREE.CylinderGeometry(0.62, 0.66, NOTE_H, small ? 22 : 32);
+  const faces = {};
+  for (const l of LANES) faces[l.id] = FACES[l.id]();
+  function takeNote(colour, id) {
+    const n = pool[id].pop() || new THREE.Mesh(noteGeo, [
+      new THREE.MeshBasicMaterial({ transparent: true }),
+      new THREE.MeshBasicMaterial({ transparent: true, map: faces[id] }),
+      new THREE.MeshBasicMaterial({ visible: false })
+    ]);
+    n.userData.lane = id;
+    n.material[0].color.setHex(colour).multiplyScalar(0.5);
+    n.material[1].color.setHex(colour);
+    n.material[0].opacity = n.material[1].opacity = 1;
     n.scale.set(1, 1, 1);          // pooled: whatever the last note faded to
     n.visible = true;
     scene.add(n);
     return n;
   }
+  const fade = (mesh, k) => { mesh.material[0].opacity = mesh.material[1].opacity = k; };
 
   /* How a note looks given how far it is from the line, in seconds.
    *
@@ -322,20 +562,19 @@ export function buildScene(canvas) {
     const vel = v == null ? 0.8 : v;
     const g = 0.78 + vel * 0.42;
     if (dt >= 0) {
-      if (mesh.material.opacity !== 1) mesh.material.opacity = 1;
+      if (mesh.material[1].opacity !== 1) fade(mesh, 1);
       mesh.scale.set(g, 1, g);
-      mesh.material.emissiveIntensity = 0.30 + vel * 0.38;
       return;
     }
     const k = Math.max(0, 1 + dt / 0.16);      // 1 at the line, 0 just past it
-    mesh.material.opacity = k;
+    fade(mesh, k);
     const s = (0.45 + k * 0.55) * g;
     mesh.scale.set(s, 1, s);
   }
   function freeNote(mesh) {
     scene.remove(mesh);
     mesh.visible = false;
-    pool.push(mesh);
+    pool[mesh.userData.lane].push(mesh);
   }
 
   /* Move the world. dt is seconds since the last frame, pulse is 0..1 and
@@ -345,7 +584,7 @@ export function buildScene(canvas) {
    * same speed on a 60 Hz phone and a 120 Hz one -- and, unlike the notes,
    * nothing here is judged, so the frame clock is the right clock for it. */
   const starPos = starGeo.attributes.position;
-  function update(dt, pulse, spec) {
+  function update(dt, pulse, spec, mood) {
     if (!(dt > 0)) return;
     const d = Math.min(dt, 0.1);            // a tab coming back from sleep
 
@@ -388,6 +627,11 @@ export function buildScene(canvas) {
       if (lane.miss > 0) lane.miss = Math.max(0, lane.miss - d / MISS_FADE);
       const f = lane.flash, m = lane.miss;
       lane.pad.material.emissiveIntensity = 0.22 + f * 1.9;
+      lane.head.material.color.setScalar(0.34 + f * 0.66);
+      lane.head.position.y = 0.064 - f * 0.03;
+      lane.lit = Math.max(0, (lane.lit || 0) - d * 4.5);
+      lane.beam.visible = lane.lit > 0.01;
+      lane.beam.material.opacity = lane.lit * 0.5;
       lane.ring.material.opacity = f * 0.9 + m * 0.5;
       lane.ring.scale.setScalar(1 + (1 - f) * 0.5 * (f > 0 ? 1 : 0) + m * 0.12);
       lane.ring.material.color.setHex(m > f ? 0xff4d4d : lane.colour);
@@ -395,6 +639,7 @@ export function buildScene(canvas) {
     }
 
     const p = pulse || 0;
+    show(d, p, mood);
     // The judgement line breathes on the beat too, so the moment the eye is
     // watching is the moment the music is marking.
     hitLine.material.opacity = 0.72 + p * 0.28;
@@ -438,7 +683,7 @@ export function buildScene(canvas) {
     // Retina on a phone means drawing four times the pixels for a frame the
     // player cannot see the difference in, and a frame rate they can.
     const cap = w < 700 ? 1.5 : 2;
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, cap));
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, lowRes ? 1 : cap));
     renderer.setSize(w, h, false);
 
     // 0 on a laptop, 1 on a phone held upright.
@@ -466,8 +711,8 @@ export function buildScene(canvas) {
   // must come back down when a song ends -- if it climbs every time you skip
   // to the next song, meshes are being dropped rather than returned, and the
   // previous song's notes are still sitting on the runway.
-  window.__drumScene = () => ({ children: scene.children.length, pooled: pool.length });
+  window.__drumScene = () => ({ children: scene.children.length, pooled: pool.hat.length + pool.snare.length + pool.kick.length });
 
-  return { renderer, scene, camera, lanes, takeNote, freeNote, styleNote, resize, update,
+  return { renderer, scene, camera, lanes, burst, setTheme, takeNote, freeNote, styleNote, resize, update,
            SPEED, LOOKAHEAD, HIT_Z, NOTE_Y };
 }
