@@ -12,6 +12,7 @@ import { judge, nearestNote, hitScore, accuracy, rank, slugify,
          simplifyChart, hypeMoments, beatLength, LEVELS,
          heardTime, reportedLatency, midiLane, keepBest, readChallenge, weeklyIndex,
          WINDOWS, MISS_AFTER } from '../js/drum-game.js';
+import { findShift, drumLevel } from '../js/drum-audio.js';
 
 let fails = 0;
 const ok = (cond, what) => { if (!cond) { console.log('FAIL ' + what); fails++; } };
@@ -209,6 +210,29 @@ eq(midiLane([0x89, 36, 90]), null, 'note off'); eq(midiLane([0x99, 38, 90], { 38
   ok(h.every(m => m.end > m.start), 'every section has a length');
   eq(hypeMoments([], 60, beats), [], 'no notes, no moments');
   eq(hypeMoments(notes, 1, beats), [], 'a one-second clip is too short to have a chorus');
+}
+
+/* ---- lining the audio up with the chart ----
+ * Browsers trim MP3 padding differently, so the decoded song can start tens of
+ * milliseconds out. The game has to notice, and leave a good one alone. */
+{
+  const rate = 24000, notes = [];
+  for (let i = 0; i < 90; i++) notes.push({ t: 1 + i * 0.31 + (i % 7) * 0.013, lane: i % 3 ? 'hat' : 'snare', v: 0.6 + (i % 4) / 10 });
+  let seed = 1; const rnd = () => (seed = (seed * 16807) % 2147483647) / 1073741824 - 1;
+  const song = (late, hits = notes) => {
+    const x = new Float32Array(rate * 32);
+    for (let i = 0; i < x.length; i++) x[i] = rnd() * 0.01 + Math.sin(i / 40) * 0.2;
+    for (const n of hits) { const at = Math.round((n.t + late) * rate); for (let k = 0; k < 2400; k++) x[at + k] += rnd() * 0.5 * Math.exp(-k / 500); }
+    return x;
+  };
+  for (const late of [0, 0.025, 0.047, -0.03]) {
+    const got = findShift(song(late), rate, notes);
+    ok(Math.abs(got - late) < 0.003, `audio ${late * 1000} ms out is found (${(got * 1000).toFixed(0)} ms)`);
+  }
+  eq(findShift(song(0, []), rate, notes), 0, 'no drums to go by, no shift');
+  eq(findShift(song(0.04), rate, notes.slice(0, 10)), 0, 'too few notes, no guess');
+  const d = song(0), m = d.map((v) => v * 1.8);
+  ok(Math.abs(drumLevel(m, d, rate) - 1.8) < 0.01, 'finds how loud the drums sit in the mix');
 }
 
 console.log(fails ? `${fails} check(s) FAILED` : 'drum game rules: all checks passed');

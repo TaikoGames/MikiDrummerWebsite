@@ -42,7 +42,7 @@ jobs:
           // Are the modules and the three.js bundle actually being served?
           {
             const p = await b.newPage();
-            for (const path of ['/js/drum-game.js','/js/drum-scene.js','/vendor/three/three.module.js']) {
+            for (const path of ['/js/drum-game.js','/js/drum-scene.js','/js/drum-audio.js','/images/drum-game/crowd.jpg','/vendor/three/three.module.js']) {
               const r = await p.request.get(new URL(path, URL_).href);
               console.log(`  ${r.status()}  ${path}  ${r.headers()['content-type'] || ''}`);
               if (r.status() !== 200) throw new Error(path + ' is not being served');
@@ -80,21 +80,25 @@ jobs:
               const s = await p.$eval('#panel p', e => e.textContent).catch(() => '');
               const line = `[${h}] ${s}`;
               if (line !== last) { console.log('  ' + line); last = line; }
-              if (h === 'Ready') break;
+              if (await p.$('#go')) break;
               if (/Could not|will not/.test(h)) throw new Error('load failed: ' + line);
               await p.waitForTimeout(250);
             }
-            if (await p.$eval('#panel h2', e => e.textContent).catch(() => '') !== 'Ready') {
+            if (!await p.$('#go')) {
               throw new Error('never reached Ready -- stuck on: ' + last);
             }
 
             await p.click('#go');
             await p.waitForTimeout(6000);
             const clock = await p.$eval('#progress', e => e.textContent);
-            const media = await p.$eval('#track', a => ({ t: +a.currentTime.toFixed(2), paused: a.paused }));
+            // drift: where the game thinks the song is, against the sound card.
+            const media = await p.evaluate(() => { const c = window.__drumClock();
+              return { t: +c.media.toFixed(2), running: c.running, mode: c.mode, drums: c.drums, drift: +c.drift.toFixed(4) }; });
             console.log('  after 6s of play: clock', clock, ' audio', JSON.stringify(media));
             if (clock === '0:00') throw new Error('the song never started');
-            if (media.paused || media.t < 3) throw new Error('the audio element is not playing');
+            if (!media.running || media.t < 1) throw new Error('the song is not playing');
+            if (media.mode !== 'memory') throw new Error('the song is not playing from memory, so its clock is a guess');
+            if (Math.abs(media.drift) > 0.03) throw new Error('the notes are off the music by ' + media.drift + 's');
 
             // The pads are the only control on a phone, so tapping them has to score.
             for (let i = 0; i < 36; i++) {
@@ -112,7 +116,7 @@ jobs:
             console.log('  canvas:', JSON.stringify(box));
 
             // Moving between songs without leaving the stage.
-            const playingNow = () => p.$eval('#track', a => !a.paused);
+            const playingNow = () => p.evaluate(() => window.__drumClock().running);
             const titleNow = () => p.$eval('#nowPlaying', e => e.textContent);
             const first = await titleNow();
             await p.click('#pause');
@@ -121,12 +125,12 @@ jobs:
             await p.waitForFunction(t => document.querySelector('#nowPlaying').textContent !== t,
                                     first, { timeout: 30000 })
                    .catch(() => { throw new Error('Next did not change the song'); });
-            await p.waitForTimeout(2500);
+            await p.waitForFunction(() => window.__drumClock().running, null, { timeout: 30000 }).catch(() => {});
             console.log('  next song:', await titleNow(), '| still playing:', await playingNow());
             if (!await playingNow()) throw new Error('skipping to the next song stopped the audio');
             await p.click('#pause');
             await p.click('#prev');
-            await p.waitForTimeout(2000);
+            await p.waitForFunction(() => window.__drumClock().running, null, { timeout: 30000 }).catch(() => {});
             if (await titleNow() !== first) throw new Error('Prev did not come back');
 
             await p.click('#pause');
@@ -137,7 +141,7 @@ jobs:
             if (listed < 2) throw new Error('the in-game picker is empty');
             if (marked !== 1) throw new Error('the picker does not mark the current song');
             await p.$$eval('#pickList .pick', els => els[els.length - 1].click());
-            await p.waitForTimeout(2500);
+            await p.waitForFunction(() => window.__drumClock().running, null, { timeout: 30000 }).catch(() => {});
             if (!await playingNow()) throw new Error('picking a song from the stage stopped the audio');
             console.log('  picked from stage:', await titleNow());
 

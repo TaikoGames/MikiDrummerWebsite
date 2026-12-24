@@ -20,9 +20,9 @@
  */
 
 export const LANES = [
-  { id: 'hat',   label: 'Hi-hat', key: 'a',   colour: 0x7ee7c7, x: -2.3 },
-  { id: 'snare', label: 'Snare',  key: 's',   colour: 0xf4b400, x:  0.0 },
-  { id: 'kick',  label: 'Kick',   key: ' ',   colour: 0xe8672a, x:  2.3 }
+  { id: 'hat',   label: 'Hi-hat', key: 'a',   colour: 0x25d0c4, x: -2.3 },
+  { id: 'snare', label: 'Snare',  key: 's',   colour: 0xffc526, x:  0.0 },
+  { id: 'kick',  label: 'Kick',   key: ' ',   colour: 0xff4a3d, x:  2.3 }
 ];
 
 // How far ahead a note is visible, in seconds of music. Long enough to read a
