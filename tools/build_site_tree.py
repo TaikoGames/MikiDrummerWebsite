@@ -50,7 +50,7 @@ ADMIN = {"admin.html", "chat.html", "contacts-admin.html", "dates-admin.html",
          "playbook.html", "photo-credits.html", "site-tree.html"}
 FRONT = {"index.html", "about.html", "services.html", "video.html",
          "bands.html", "merch.html", "play-with-us.html",
-         "drum-rental-vancouver.html"}
+         "drum-rental-vancouver.html", "booking.html"}
 STUBS = {"404.html", "game.html", "service.html"}
 KITS = {"granite-epk.html", "lift-the-anchor-epk.html"}
 

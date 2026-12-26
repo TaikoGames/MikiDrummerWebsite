@@ -230,6 +230,12 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>https://www.mikidrummer.ca/booking.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.9</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>https://www.mikidrummer.ca/lift-the-anchor-epk.html</loc>
     <lastmod>2026-07-19</lastmod>
     <priority>0.9</priority>

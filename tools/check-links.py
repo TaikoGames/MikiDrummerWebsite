@@ -28,7 +28,7 @@ SITE = "https://www.mikidrummer.ca"
 PAGES = [
     "/", "/about.html", "/video.html", "/services.html",
     "/punkbc.html", "/bands.html",
-    "/granite-epk.html", "/lift-the-anchor-epk.html",
+    "/granite-epk.html", "/lift-the-anchor-epk.html", "/booking.html",
 ]
 
 # Extra external sources whose outbound links we also want to verify

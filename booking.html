@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="/js/track.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book a Live Band in Vancouver — GRANITE &amp; Lift the Anchor</title>
+<meta name="description" content="Book GRANITE (metal and grunge) or Lift the Anchor (punk rock) for a show, festival or private event in Vancouver, BC. Send a date and a few details.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.mikidrummer.ca/booking.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_CA">
+<meta property="og:site_name" content="Miki Drummer">
+<meta property="og:url" content="https://www.mikidrummer.ca/booking.html">
+<meta property="og:title" content="Book GRANITE or Lift the Anchor">
+<meta property="og:description" content="Two loud bands from Vancouver, BC. Pick one, send a date.">
+<meta property="og:image" content="https://www.mikidrummer.ca/images/epk/booking-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Book the band — GRANITE and Lift the Anchor, Vancouver, BC">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Book GRANITE or Lift the Anchor">
+<meta name="twitter:description" content="Two loud bands from Vancouver, BC. Pick one, send a date.">
+<meta name="twitter:image" content="https://www.mikidrummer.ca/images/epk/booking-card.jpg">
+<meta name="twitter:image:alt" content="Book the band — GRANITE and Lift the Anchor, Vancouver, BC">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ContactPage",
+      "name": "Book GRANITE or Lift the Anchor",
+      "url": "https://www.mikidrummer.ca/booking.html",
+      "description": "Booking enquiries for two Vancouver bands: GRANITE (metal and grunge) and Lift the Anchor (punk rock).",
+      "about": [
+        { "@id": "https://www.mikidrummer.ca/granite-epk.html#band" },
+        { "@id": "https://www.mikidrummer.ca/lift-the-anchor-epk.html#band" }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.mikidrummer.ca/" },
+        { "@type": "ListItem", "position": 2, "name": "Bands & Projects", "item": "https://www.mikidrummer.ca/bands.html" },
+        { "@type": "ListItem", "position": 3, "name": "Booking", "item": "https://www.mikidrummer.ca/booking.html" }
+      ]
+    },
+    {
+      "@type": "MusicGroup",
+      "@id": "https://www.mikidrummer.ca/granite-epk.html#band",
+      "name": "Granite",
+      "genre": ["Metal", "Grunge", "Heavy Rock"],
+      "foundingLocation": { "@type": "Place", "name": "Vancouver, British Columbia, Canada" },
+      "url": "https://www.mikidrummer.ca/granite-epk.html",
+      "image": "https://www.mikidrummer.ca/images/granite/press-photo.jpg",
+      "sameAs": ["https://www.instagram.com/granitevancouver/"]
+    },
+    {
+      "@type": "MusicGroup",
+      "@id": "https://www.mikidrummer.ca/lift-the-anchor-epk.html#band",
+      "name": "Lift the Anchor",
+      "genre": ["Punk Rock", "Pop Punk", "Melodic Punk"],
+      "foundingLocation": { "@type": "Place", "name": "Vancouver, British Columbia, Canada" },
+      "url": "https://www.mikidrummer.ca/lift-the-anchor-epk.html",
+      "image": "https://www.mikidrummer.ca/images/lift-the-anchor/hero.jpg",
+      "sameAs": ["https://www.instagram.com/lifttheanchor/", "https://lifttheanchor.bandcamp.com"]
+    }
+  ]
+}
+</script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="96x96" href="/images/icon-96.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png">
+<link rel="apple-touch-icon" href="/images/icon-180.png">
+<link rel="preload" href="/fonts/KilnSansSpiked.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+/* A link can name its band: /booking.html?band=granite. Someone sent that link
+   should see one band and a form, not a menu with a second band on it. Decided
+   here, before anything is drawn, so the other tile never flashes up. */
+(function () {
+  var b = (/[?&]band=([a-z-]+)/i.exec(location.search) || [])[1];
+  b = { granite: 'granite', 'lift-the-anchor': 'lta', lta: 'lta' }[(b || '').toLowerCase()];
+  if (b) document.documentElement.setAttribute('data-only', b);
+})();
+</script>
+<style>
+  @font-face { font-family: 'Kiln'; src: url('/fonts/KilnSansRegular.woff2') format('woff2'); font-display: swap; }
+  @font-face { font-family: 'KilnSpiked'; src: url('/fonts/KilnSansSpiked.woff2') format('woff2'); font-display: swap; }
+  :root {
+    --bg: #0f1012; --card: #16181b; --line: #2b2f34; --field: #0b0c0e;
+    --dim: #8b929b; --mid: #b3b9c1; --fg: #f0f1f3; --hot: #e8672a; --hot-2: #f4933f;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--fg); line-height: 1.55; -webkit-font-smoothing: antialiased;
+         font-family: "Helvetica Neue", system-ui, Arial, sans-serif; }
+  a { color: inherit; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+  .top { display: flex; justify-content: space-between; gap: 16px; padding: 18px 0; font-size: 14px; }
+  .top a { color: var(--mid); text-decoration: none; padding: 6px 0; }
+  .top a:hover { color: var(--hot-2); }
+
+  h1, h2, .name { font-family: 'KilnSpiked', "Arial Black", system-ui, sans-serif; font-weight: 400;
+                  text-transform: uppercase; line-height: .95; text-wrap: balance;
+                  word-spacing: .2em; /* the face's own space is so thin that BOOK THE reads as one word */ }
+  h1 { font-size: clamp(44px, 11vw, 92px); }
+  .lede { color: var(--mid); font-size: 18px; margin: 12px 0 22px; max-width: 46ch; text-wrap: pretty; }
+
+  /* ---- the band picker: two gig posters, and each one is the button ---- */
+  /* Stacked and wide on a phone: side by side, a three-piece loses two of its
+     three faces to the crop. */
+  .bands { display: grid; grid-template-columns: 1fr; gap: 10px; border: 0; min-width: 0; }
+  .band { position: relative; display: block; overflow: hidden; border-radius: 6px; cursor: pointer;
+          aspect-ratio: 2 / 1; background: var(--card); isolation: isolate; -webkit-tap-highlight-color: transparent; }
+  .band input { position: absolute; opacity: 0; -webkit-tap-highlight-color: transparent; inset: 0; width: 100%; height: 100%; cursor: pointer; z-index: 3; }
+  .band img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1;
+              transition: transform .4s ease, filter .25s ease; }
+  .band[data-b=granite] img { object-position: 52% 26%; }
+  .band[data-b=lta] img { object-position: 50% 24%; }
+  .band .cap { position: absolute; inset: auto 0 0; padding: 60px 16px 13px;
+               background: linear-gradient(transparent, rgba(8,8,10,.92) 62%); }
+  .name { display: block; font-size: clamp(30px, 8.6vw, 38px); }
+  .kind { display: block; margin-top: 4px; font-size: 15px; color: #d4d8dd; }
+  .band::after { content: ""; position: absolute; inset: 0; border-radius: 6px; pointer-events: none;
+                 box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); transition: box-shadow .15s ease; z-index: 2; }
+  .band:hover img { transform: scale(1.03); }
+  .band.on::after { box-shadow: inset 0 0 0 4px var(--hot); }
+  .band.off img { filter: grayscale(1) brightness(.5); }
+  .band:focus-within::after { box-shadow: inset 0 0 0 4px var(--hot-2); }
+  .band .tick { position: absolute; bottom: 10px; right: 12px; z-index: 2; background: var(--hot); color: #180a03;
+                font-weight: 700; font-size: 13px; padding: 5px 11px; border-radius: 4px; display: none; }
+  .band.on .tick { display: block; }
+  @media (min-width: 720px) { .bands { grid-template-columns: 1fr 1fr; gap: 16px; } .band { aspect-ratio: 16 / 11; }
+    .name { font-size: clamp(30px, 4.4vw, 48px); } .band .cap { padding: 90px 22px 20px; } }
+
+  /* A link for one band: one wide photo, no choice to make. */
+  [data-only=granite] .band[data-b=lta], [data-only=lta] .band[data-b=granite] { display: none; }
+  [data-only] .bands { grid-template-columns: 1fr; }
+  [data-only] .band { aspect-ratio: 16 / 11; cursor: default; }
+  [data-only] .band input { cursor: default; }
+  [data-only] .band .tick { display: none !important; }
+  [data-only] .band.on::after { box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
+  /* The headline already says who, and the paragraph at the foot names both. */
+  [data-only] .band .cap, [data-only] .text { display: none; }
+  @media (min-width: 720px) { [data-only] .band { aspect-ratio: 21 / 9; } }
+
+  .cols { display: grid; gap: 34px; padding: 34px 0 60px; }
+  @media (min-width: 900px) { .cols { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 54px; padding-top: 44px; } }
+
+  h2 { font-size: clamp(27px, 5.4vw, 40px); margin-bottom: 18px; }
+  .grid { display: grid; grid-template-columns: 1fr; gap: 15px; }
+  @media (min-width: 520px) { .grid { grid-template-columns: 1fr 1fr; } .wide { grid-column: 1 / -1; } }
+  .f label { display: block; font-size: 14.5px; font-weight: 600; color: var(--mid); margin-bottom: 6px; }
+  .f label i { font-style: normal; font-weight: 400; color: var(--dim); }
+  .f input, .f textarea, .f select { font: inherit; font-size: 16px; width: 100%; color: var(--fg); background: var(--field);
+      border: 1px solid #454b53; border-radius: 6px; padding: 0 14px; height: 52px; color-scheme: dark; }
+  .f textarea { height: auto; min-height: 112px; padding: 13px 14px; resize: vertical; display: block; }
+  .f :is(input, textarea, select):focus { outline: 2px solid var(--hot); outline-offset: 1px; border-color: var(--hot); }
+  /* Spam trap: never shown, never announced, and a filled one is a robot. */
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+  .send { margin-top: 20px; width: 100%; min-height: 58px; border: 0; border-radius: 6px; cursor: pointer;
+          background: var(--hot); color: #180a03; font: inherit; font-size: 18px; font-weight: 800; padding: 16px 20px; }
+  .send:hover { background: var(--hot-2); }
+  .send:focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; }
+  .send:disabled { opacity: .6; cursor: default; }
+  .said { margin-top: 14px; font-size: 16px; min-height: 1.5em; }
+  .said.ok { color: #7fd39a; } .said.err { color: #ff9b8a; }
+  .dm { color: var(--mid); font-size: 15px; margin-top: 4px; }
+  .dm a, .text a { color: var(--hot-2); }
+
+  aside { display: grid; gap: 34px; align-content: start; }
+  .info p { color: var(--mid); font-size: 16px; }
+  .info .song { margin-top: 16px; color: var(--fg); font-weight: 600; }
+  .info audio { width: 100%; margin: 8px 0 14px; display: block; color-scheme: dark; }
+  .info ul { list-style: none; margin-top: 12px; }
+  .info li { border-top: 1px solid var(--line); }
+  .info li:last-child { border-bottom: 1px solid var(--line); }
+  .info li a { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 50px;
+               text-decoration: none; font-weight: 600; }
+  .info li a:hover { color: var(--hot-2); }
+  .info li span { color: var(--dim); font-weight: 400; font-size: 14.5px; }
+  .info h2 { font-size: 27px; margin-bottom: 10px; }
+  body[data-band=granite] .info[data-b=lta], body[data-band=lta] .info[data-b=granite] { display: none; }
+
+  .text { border-top: 1px solid var(--line); padding: 40px 0 54px; }
+  .text p { color: var(--mid); font-size: 16.5px; max-width: 66ch; }
+  .text p + p { margin-top: 14px; }
+  footer { border-top: 1px solid var(--line); padding: 26px 0 46px; color: var(--dim); font-size: 14px; }
+  footer a { color: var(--mid); }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <nav class="top" aria-label="Site">
+    <a href="/">mikidrummer.ca</a>
+    <a href="/bands.html">All the bands</a>
+  </nav>
+
+  <h1 id="title">Book the band</h1>
+  <p class="lede" id="lede">Two loud bands from Vancouver. Pick one, send a date, and we'll come back to you.</p>
+
+  <!-- Without JavaScript this is still an ordinary form posting to Formspree:
+       the photos are radio buttons and everything below works. -->
+  <form id="form" method="POST" action="https://formspree.io/f/xpqgrqvb">
+    <input type="hidden" name="_subject" id="subject" value="Booking enquiry">
+
+    <fieldset class="bands" id="bands">
+      <legend class="hp">Which band?</legend>
+      <label class="band" data-b="granite">
+        <input type="radio" name="band" value="GRANITE" required>
+        <img src="/images/epk/book-granite.jpg" srcset="/images/epk/book-granite.jpg 900w, /images/granite/hero.jpg 1600w"
+             sizes="(min-width: 1040px) 500px, (min-width: 720px) 50vw, 100vw" width="900" height="600" alt="GRANITE on stage: the singer up front, drummer behind">
+        <span class="tick">Picked</span>
+        <span class="cap"><span class="name">Granite</span><span class="kind">Metal and grunge</span></span>
+      </label>
+      <label class="band" data-b="lta">
+        <input type="radio" name="band" value="Lift the Anchor" required>
+        <img src="/images/epk/book-lift-the-anchor.jpg" srcset="/images/epk/book-lift-the-anchor.jpg 900w, /images/lift-the-anchor/hero.jpg 1600w"
+             sizes="(min-width: 1040px) 500px, (min-width: 720px) 50vw, 100vw" width="900" height="602" alt="Lift the Anchor, a three-piece, in front of a graffitied wall">
+        <span class="tick">Picked</span>
+        <span class="cap"><span class="name">Lift the Anchor</span><span class="kind">Punk rock</span></span>
+      </label>
+    </fieldset>
+
+    <div class="cols">
+      <div>
+        <h2 id="formTitle">Tell us about the show</h2>
+        <div class="grid">
+          <div class="f"><label for="bkName">Your name</label>
+            <input id="bkName" name="name" type="text" autocomplete="name" required></div>
+          <div class="f"><label for="bkEmail">Email</label>
+            <input id="bkEmail" name="email" type="email" autocomplete="email" required></div>
+          <div class="f"><label for="bkVenue">Venue or promoter <i>(optional)</i></label>
+            <input id="bkVenue" name="venue" type="text"></div>
+          <div class="f"><label for="bkCity">City <i>(optional)</i></label>
+            <input id="bkCity" name="city" type="text"></div>
+          <div class="f"><label for="bkDate">Date <i>(optional)</i></label>
+            <input id="bkDate" name="date" type="date"></div>
+          <div class="f"><label for="bkKind">Kind of show <i>(optional)</i></label>
+            <select id="bkKind" name="kind">
+              <option value="">Choose one</option>
+              <option>Support slot</option>
+              <option>Headline</option>
+              <option>Festival</option>
+              <option>Private / corporate</option>
+              <option>Something else</option>
+            </select></div>
+          <div class="f wide"><label for="bkMsg">Anything else: the bill, pay, load-in <i>(optional)</i></label>
+            <textarea id="bkMsg" name="message"></textarea></div>
+        </div>
+        <div class="hp" aria-hidden="true">
+          <label for="bkCompany">Leave this empty</label>
+          <input id="bkCompany" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <button class="send" type="submit" id="send">Send the enquiry</button>
+        <p class="said" id="said" role="status" aria-live="polite"></p>
+        <p class="dm" id="dm">Prefer a DM? <a href="https://www.instagram.com/granitevancouver/" target="_blank" rel="noopener">@granitevancouver</a>
+          or <a href="https://www.instagram.com/lifttheanchor/" target="_blank" rel="noopener">@lifttheanchor</a> on Instagram.</p>
+      </div>
+
+      <aside>
+        <section class="info" data-b="granite">
+          <h2>Hear Granite</h2>
+          <p>A four-piece from Vancouver: downtuned riffs, raw vocals and a live show built to move a crowd.</p>
+          <p class="song">Pony Up</p>
+          <audio controls preload="none" src="/audio/granite/pony-up.mp3" aria-label="Pony Up by GRANITE"></audio>
+          <ul>
+            <li><a href="https://youtu.be/Qovij1CQUV4" target="_blank" rel="noopener">Watch them live <span>YouTube</span></a></li>
+            <li><a href="/granite-epk.html">Press kit <span>Photos, bio, music</span></a></li>
+          </ul>
+        </section>
+        <section class="info" data-b="lta">
+          <h2>Hear Lift the Anchor</h2>
+          <p>A Vancouver three-piece: melodic punk with big hooks and gang vocals. For fans of Sum 41, Silverstein and Four Year Strong.</p>
+          <ul>
+            <li><a href="https://lifttheanchor.bandcamp.com" target="_blank" rel="noopener">Listen to the demos <span>Bandcamp</span></a></li>
+            <li><a href="https://youtu.be/BgibPRWl6R0" target="_blank" rel="noopener">Watch them live <span>YouTube</span></a></li>
+            <li><a href="/lift-the-anchor-epk.html">Press kit <span>Photos, bio, music</span></a></li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+  </form>
+
+  <section class="text">
+    <h2>Booking a band in Vancouver</h2>
+    <p>GRANITE and Lift the Anchor are both based in Vancouver, BC, and both take support slots, headline shows, festivals and private events. GRANITE suits a metal, grunge or heavy rock bill. Lift the Anchor suits punk, pop punk and melodic punk nights.</p>
+    <p>The quickest way to a yes or no is a date, a city and who else is playing. If the date is still open, send the enquiry anyway and say so.</p>
+    <p>Need only a drummer, for a gig or a recording? That is on the <a href="/services.html">services page</a>.</p>
+  </section>
+
+  <footer>Vancouver, BC · <a href="/">mikidrummer.ca</a> · <a href="/punkbc.html">Punk BC shows</a></footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var BANDS = {
+    granite: { value: 'GRANITE', name: 'Granite', ig: 'granitevancouver', slug: 'granite' },
+    lta: { value: 'Lift the Anchor', name: 'Lift the Anchor', ig: 'lifttheanchor', slug: 'lift-the-anchor' }
+  };
+  var form = $('form'), said = $('said'), send = $('send');
+  var tiles = [].slice.call(document.querySelectorAll('.band'));
+  var only = document.documentElement.getAttribute('data-only');
+  var picked = null;
+
+  function say(text, kind) { said.textContent = text; said.className = 'said' + (kind ? ' ' + kind : ''); }
+
+  function pick(key) {
+    picked = key;
+    var b = BANDS[key];
+    document.body.setAttribute('data-band', key);
+    tiles.forEach(function (t) {
+      var on = t.getAttribute('data-b') === key;
+      t.classList.toggle('on', on); t.classList.toggle('off', !on);
+      if (on) t.querySelector('input').checked = true;
+    });
+    // The same subject line the press kits send, so both land in the inbox
+    // looking alike and any filter on one catches the other.
+    $('subject').value = b.value + ' — booking enquiry';
+    $('formTitle').textContent = 'Book ' + b.name;
+    $('dm').innerHTML = 'Prefer a DM? <a href="https://www.instagram.com/' + b.ig +
+      '/" target="_blank" rel="noopener">@' + b.ig + '</a> on Instagram.';
+    if (said.className.indexOf('err') > -1) say('');
+  }
+
+  tiles.forEach(function (t) {
+    t.querySelector('input').addEventListener('change', function () { pick(t.getAttribute('data-b')); });
+  });
+
+  if (only) {
+    pick(only);
+    $('title').textContent = 'Book ' + BANDS[only].name;
+    $('formTitle').textContent = 'Tell us about the show';
+    $('lede').textContent = "Send a date and a few details, and we'll come back to you.";
+    document.title = 'Book ' + BANDS[only].value + ' — Vancouver, BC';
+  } else {
+    // Coming back with the browser's Back button restores the radio but not
+    // the look of it.
+    tiles.forEach(function (t) { if (t.querySelector('input').checked) pick(t.getAttribute('data-b')); });
+  }
+
+  // Nobody books a show for yesterday, and a date picker will let you.
+  var d = new Date();
+  $('bkDate').min = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+
+  // The browser's own "please select" bubble points at a radio button nobody
+  // can see here, so the missing band is said out loud instead.
+  send.addEventListener('click', function (e) {
+    if (picked) return;
+    e.preventDefault();
+    say('Pick a band first: tap one of the photos.', 'err');
+    $('bands').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var b = BANDS[picked], was = send.textContent;
+    var fallback = 'Message @' + b.ig + ' on Instagram and we will pick it up there.';
+    say(''); send.disabled = true; send.textContent = 'Sending…';
+    fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) })
+      .then(function (r) {
+        send.disabled = false; send.textContent = was;
+        if (!r.ok) { say('That did not send. ' + fallback, 'err'); return; }
+        var key = picked;
+        form.reset(); pick(key);
+        say('Sent, thanks. We usually come back within a couple of days.', 'ok');
+        if (window.Track) Track.ev('booking_sent', { band: b.value });
+      }).catch(function () {
+        send.disabled = false; send.textContent = was;
+        say('No connection. ' + fallback, 'err');
+      });
+  });
+})();
+</script>
+</body>
+</html>

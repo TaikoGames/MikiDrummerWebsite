@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GRANITE — Vancouver Metal / Grunge Band | Press Kit</title>
-<meta name="description" content="GRANITE is a genre-bending metal and grunge band from Vancouver, BC — heavy riffs, raw vocals, and a relentless live show. Photos, music, and booking contact.">
+<meta name="description" content="GRANITE is a genre-bending metal and grunge band from Vancouver, BC: heavy riffs, raw vocals and a relentless live show. Photos, music and booking.">
 <meta name="keywords" content="Granite, Granite Vancouver, Vancouver metal band, grunge band Vancouver, heavy music Vancouver, metal grunge, Pacific Northwest metal, live band Vancouver, band press kit">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://www.mikidrummer.ca/granite-epk.html">
@@ -100,6 +100,9 @@
         margin: 0 0 20px;
         filter: drop-shadow(0 10px 34px rgba(0,0,0,0.6));
     }
+    /* The logo is the headline, but a picture is not text: this is the same
+       words for search engines and screen readers. */
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     .hero .tag { font-size: clamp(17px, 2.4vw, 22px); color: var(--stone-100); max-width: 640px; font-weight: 500; }
     .hero .meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
     .chip {
@@ -481,7 +484,7 @@
     <img class="hero-photo" src="images/granite/hero.jpg" alt="Granite performing live">
     <div class="wrap">
         <div class="kicker"><span class="line"></span><span class="eyebrow">Electronic Press Kit</span></div>
-        <img class="hero-logo" src="images/granite/logo.png" alt="GRANITE — Vancouver metal grunge band">
+        <h1><img class="hero-logo" src="images/granite/logo.png" alt=""><span class="sr">GRANITE — Vancouver metal and grunge band</span></h1>
         <p class="tag">Metal-grunge out of Vancouver — heavy, raw, and hard to describe.</p>
         <div class="meta">
             <span class="chip"><b>Genre</b> — Metal / Grunge</span>
