@@ -2,20 +2,6 @@
   "_comment": "Source of truth for the Punk BC shows board. Edited by hand or by the weekly refresh. Run tools/build_punkbc.py after changing this to regenerate the static cards, MusicEvent JSON-LD, and sitemap lastmod in punkbc.html. The live page also merges newer rows from the Google Sheet at runtime.",
   "shows": [
     {
-      "band": "Felix Cartal",
-      "date": "2026-12-26",
-      "time": "20:00",
-      "venue": "Commodore Ballroom",
-      "city": "Vancouver",
-      "price": "",
-      "ticket": "https://www.ticketmaster.ca/felix-cartal-vancouver-british-columbia-12-26-2026/event/1100654179BD364E",
-      "genre": "",
-      "notes": "",
-      "image": "https://www.mikidrummer.ca/images/shows/felix-cartal-2026-12-26.jpg",
-      "source": "commodore-ballroom",
-      "image_source": "https://s1.ticketm.net/dam/a/4bb/95ba4072-a99f-463e-8a9b-2f1aa25644bb_TABLET_LANDSCAPE_LARGE_16_9.jpg"
-    },
-    {
       "band": "NYE at the Cobalt! w/ Krash, Skraeling, Trenchraid, Brutalize",
       "date": "2026-12-31",
       "time": "",
@@ -464,6 +450,18 @@
       "image_source": "https://f4.bcbits.com/img/a2988874678_10.jpg"
     },
     {
+      "band": "Concrete Vehicles, Semi, Gnawing, Infidelity",
+      "date": "2027-01-22",
+      "time": "18:30",
+      "venue": "The Pearl",
+      "city": "Vancouver",
+      "price": "$10",
+      "ticket": "https://thepearlvancouver.com/tm-event/concrete-vehicles-feat-semi-gnawing-infidelity/",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
+    },
+    {
       "band": "Torrefy, Drowning in Blood, Corrode",
       "date": "2027-01-22",
       "time": "18:30",
@@ -502,18 +500,6 @@
       "image": "https://www.mikidrummer.ca/images/shows/ydg-2027-01-22.jpg",
       "source": "commodore-ballroom",
       "image_source": "https://s1.ticketm.net/dam/a/22f/b93f3e1b-a05a-4f2b-a6c9-c74d036a922f_TABLET_LANDSCAPE_LARGE_16_9.jpg"
-    },
-    {
-      "band": "Concrete Vehicles, Semi, Gnawing, Infidelity",
-      "date": "2027-01-22",
-      "time": "18:30",
-      "venue": "The Pearl",
-      "city": "Vancouver",
-      "price": "$10",
-      "ticket": "https://thepearlvancouver.com/tm-event/concrete-vehicles-feat-semi-gnawing-infidelity/",
-      "genre": "",
-      "notes": "",
-      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
     },
     {
       "band": "Daisy//Cutter w/ Black Ivar, Hallucide, Splint",
