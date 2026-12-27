@@ -319,6 +319,18 @@
       "image_source": "https://s1.ticketm.net/dam/a/380/c6de1b26-fb80-4fab-a1f2-490311e53380_TABLET_LANDSCAPE_LARGE_16_9.jpg"
     },
     {
+      "band": "The Brahmankind, Autonomous Apes, Felisha",
+      "date": "2027-01-16",
+      "time": "19:00",
+      "venue": "Green Auto",
+      "city": "Vancouver",
+      "price": "$15",
+      "ticket": "https://gigpit.ca/shows/event:4qPxB8qKp2U",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
+    },
+    {
       "band": "Black Flag",
       "date": "2027-01-17",
       "time": "18:00",
@@ -464,6 +476,18 @@
       "image": "https://www.mikidrummer.ca/images/shows/ydg-2027-01-22.jpg",
       "source": "commodore-ballroom",
       "image_source": "https://s1.ticketm.net/dam/a/22f/b93f3e1b-a05a-4f2b-a6c9-c74d036a922f_TABLET_LANDSCAPE_LARGE_16_9.jpg"
+    },
+    {
+      "band": "Concrete Vehicles, Semi, Gnawing, Infidelity",
+      "date": "2027-01-22",
+      "time": "18:30",
+      "venue": "The Pearl",
+      "city": "Vancouver",
+      "price": "$10",
+      "ticket": "https://thepearlvancouver.com/tm-event/concrete-vehicles-feat-semi-gnawing-infidelity/",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
     },
     {
       "band": "Daisy//Cutter w/ Black Ivar, Hallucide, Splint",
