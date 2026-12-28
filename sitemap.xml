@@ -130,6 +130,12 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>https://www.mikidrummer.ca/creaper.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.8</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>https://www.mikidrummer.ca/gig-checklist.html</loc>
     <lastmod>2026-08-13</lastmod>
     <priority>0.7</priority>

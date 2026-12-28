@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="/js/track.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creaper — a dark, accessible REAPER theme for Windows</title>
+<meta name="description" content="Creaper is a free dark skin for REAPER 7 on Windows: plain dark track panels, brighter window text and rounded mixer strips. One file installs it.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.mikidrummer.ca/creaper.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_CA">
+<meta property="og:site_name" content="Miki Drummer">
+<meta property="og:url" content="https://www.mikidrummer.ca/creaper.html">
+<meta property="og:title" content="Creaper, a skin for REAPER">
+<meta property="og:description" content="Plain dark panels, brighter text and rounded mixer strips. Free, for REAPER 7 on Windows.">
+<meta property="og:image" content="https://www.mikidrummer.ca/images/creaper/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="REAPER with the Creaper skin, six coloured tracks and the mixer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Creaper, a skin for REAPER">
+<meta name="twitter:description" content="Plain dark panels, brighter text and rounded mixer strips. Free, for REAPER 7 on Windows.">
+<meta name="twitter:image" content="https://www.mikidrummer.ca/images/creaper/share.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Creaper",
+      "url": "https://www.mikidrummer.ca/creaper.html",
+      "description": "A dark skin for REAPER 7 with plain track panels, brighter window text, rounded mixer strips and light waveforms.",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Windows",
+      "softwareRequirements": "REAPER 7",
+      "downloadUrl": "https://www.mikidrummer.ca/downloads/Creaper.zip",
+      "screenshot": "https://www.mikidrummer.ca/images/creaper/creaper.jpg",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CAD" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.mikidrummer.ca/" },
+        { "@type": "ListItem", "position": 2, "name": "Free Tools", "item": "https://www.mikidrummer.ca/tools.html" },
+        { "@type": "ListItem", "position": 3, "name": "Creaper", "item": "https://www.mikidrummer.ca/creaper.html" }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="96x96" href="/images/icon-96.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png">
+<link rel="apple-touch-icon" href="/images/icon-180.png">
+<style>
+  /* Every colour here is read out of the skin itself: the window, the arrange
+     background, the panels and their outline, the text, and the six tracks. */
+  :root {
+    --window: #191b1f; --arrange: #17191d; --panel: #2d2f32; --line: #46494f;
+    --text: #d7dce4; --mid: #aeb4bf; --wave: #e6e6e6;
+    --red: #ef4c4c; --cyan: #00b1da; --green: #3dd223; --amber: #efae0c; --violet: #be25e5; --teal: #00cbb5;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--window); color: var(--text); font: 17px/1.6 "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+         -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+
+  .top { display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; font-size: 15px; }
+  .top a { color: var(--mid); text-decoration: none; padding: 6px 0; }
+  .top a:hover { color: var(--text); }
+
+  h1 { font-size: clamp(56px, 15vw, 132px); line-height: .92; letter-spacing: -.045em; font-weight: 800; color: #fff; margin: 22px 0 0 -.04em; }
+  .lede { font-size: clamp(19px, 2.6vw, 23px); line-height: 1.45; max-width: 34ch; margin-top: 18px; text-wrap: pretty; }
+  .get { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin: 26px 0 34px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 28px; border-radius: 9px;
+         background: var(--wave); color: #111317; font-weight: 700; font-size: 18px; text-decoration: none; }
+  .btn:hover { background: #fff; }
+  .get p { color: var(--mid); font-size: 16px; }
+
+  /* ---- before and after ---- */
+  figure { margin: 0; }
+  .ba { position: relative; border-radius: 9px; overflow: hidden; border: 1px solid var(--line); background: var(--arrange); }
+  .ba img { display: block; width: 100%; height: auto; }
+  .ba .top-side { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--x, 50%)) 0 0); }
+  .ba .bar { position: absolute; top: 0; bottom: 0; left: var(--x, 50%); width: 3px; margin-left: -1.5px; background: #fff; pointer-events: none; }
+  .ba .bar::after { content: "‹ ›"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #fff; color: #111317;
+                    border-radius: 9px; padding: 8px 11px; font-weight: 700; font-size: 18px; line-height: 1; white-space: nowrap; }
+  .ba input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; touch-action: pan-y; }
+  .ba:focus-within { outline: 3px solid var(--amber); outline-offset: 3px; }
+  .sides { display: flex; justify-content: space-between; color: #fff; font-weight: 600; margin-bottom: 4px; }
+
+  section { padding: 58px 0 0; }
+  h2 { font-size: clamp(28px, 4.6vw, 40px); line-height: 1.1; letter-spacing: -.025em; color: #fff; margin-bottom: 20px; text-wrap: balance; }
+  p + p { margin-top: 12px; }
+  section > p { max-width: 64ch; }
+
+  /* The list of changes is laid out like the skin's own track panels. */
+  .tracks { list-style: none; display: grid; gap: 8px; }
+  .tracks li { background: var(--panel); border: 1px solid var(--line); border-left: 8px solid var(--c); border-radius: 9px; padding: 16px 18px; }
+  .tracks b { display: block; color: #fff; font-size: 19px; }
+  .tracks span { color: var(--text); }
+  @media (min-width: 800px) { .tracks li { display: grid; grid-template-columns: 240px 1fr; gap: 24px; align-items: baseline; padding: 18px 22px; } }
+  .shot { margin-top: 24px; }
+  .shot img { display: block; width: 100%; height: auto; border-radius: 9px; border: 1px solid var(--line); }
+  figcaption { color: var(--mid); font-size: 15px; margin-top: 10px; }
+
+  ol.steps { padding-left: 1.3em; max-width: 64ch; }
+  ol.steps li { padding: 0 0 14px 6px; }
+  ol.steps li::marker { font-weight: 700; color: #fff; }
+  code { font: .92em ui-monospace, Consolas, Menlo, monospace; background: var(--arrange); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; overflow-wrap: anywhere; }
+
+  details { border-top: 1px solid var(--line); }
+  details:last-of-type { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; font-weight: 600; font-size: 18px; padding: 15px 0; min-height: 52px; }
+  details p { max-width: 64ch; padding-bottom: 18px; }
+  footer { margin-top: 64px; border-top: 1px solid var(--line); padding: 24px 0 44px; color: var(--mid); font-size: 15px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top" aria-label="Site">
+    <a href="/">mikidrummer.ca</a>
+    <a href="/tools.html">All free tools</a>
+  </nav>
+
+  <header>
+    <h1>Creaper</h1>
+    <p class="lede">A skin for REAPER that makes it easier to read. Plain dark panels, brighter text, and colour only where it helps you find a track.</p>
+    <div class="get">
+      <a class="btn" id="dl" href="/downloads/Creaper.zip" download>Download Creaper</a>
+      <p>Free. Windows and REAPER 7.</p>
+    </div>
+  </header>
+
+  <figure>
+    <div class="ba" id="ba">
+      <img src="/images/creaper/default.jpg" srcset="/images/creaper/default-960.jpg 960w, /images/creaper/default.jpg 1920w" sizes="(min-width: 1080px) 1040px, 95vw" width="1920" height="1322" alt="The same project in REAPER's default theme">
+      <img class="top-side" src="/images/creaper/creaper.jpg" srcset="/images/creaper/creaper-960.jpg 960w, /images/creaper/creaper.jpg 1920w" sizes="(min-width: 1080px) 1040px, 95vw" width="1920" height="1322" alt="REAPER with Creaper: six coloured tracks with dark panels, with the mixer below">
+      <span class="bar"></span>
+      <input type="range" min="0" max="100" value="50" aria-label="Compare Creaper with REAPER's default theme">
+    </div>
+    <figcaption><span class="sides"><span>Creaper</span><span>REAPER's default</span></span>The same project in both. Drag the line to compare.</figcaption>
+  </figure>
+
+  <section>
+    <h2>What it changes</h2>
+    <ul class="tracks">
+      <li style="--c:var(--red)"><b>Plain dark panels</b><span>REAPER fills each track panel with a wash of the track's colour. Creaper makes them all the same dark grey and keeps the colour to the edge and the name.</span></li>
+      <li style="--c:var(--cyan)"><b>Brighter window text</b><span>Text on REAPER's own window background goes from a contrast of 3.8 to 1 up to 12.5 to 1. The strictest web accessibility standard asks for 7 to 1.</span></li>
+      <li style="--c:var(--green)"><b>Rounded mixer strips</b><span>Each strip in the mixer gets a rounded top, outlined in its track's colour, so you can see where one ends and the next begins.</span></li>
+      <li style="--c:var(--amber)"><b>Light waveforms</b><span>Waveforms are drawn pale instead of dark.</span></li>
+      <li style="--c:var(--violet)"><b>A demo to look around</b><span>It opens a short six-track project, each track in its own colour, so there is something on screen the first time.</span></li>
+    </ul>
+    <figure class="shot">
+      <img src="/images/creaper/mixer.jpg" width="1058" height="485" loading="lazy" alt="Close-up of six mixer strips with rounded tops, each outlined in its track colour">
+      <figcaption>The mixer with the demo project open.</figcaption>
+    </figure>
+  </section>
+
+  <section id="install">
+    <h2>Install it</h2>
+    <ol class="steps">
+      <li>Download the zip, open it, and drag <code>Creaper.cmd</code> out to your desktop.</li>
+      <li>Double-click it. Windows may warn you, because it is a small script and it is not signed. Choose <b>More info</b>, then <b>Run anyway</b>.</li>
+      <li>REAPER opens with the skin on and the demo loaded.</li>
+    </ol>
+    <p>No REAPER yet? The installer downloads it from reaper.fm first, and Windows asks for your permission before it installs. REAPER is a separate program with its own free trial and licence.</p>
+  </section>
+
+  <section>
+    <h2>Questions</h2>
+    <details><summary>How do I go back to the normal look?</summary>
+      <p>In REAPER, open <b>Options</b>, then <b>Themes</b>, and pick the default theme. Creaper is in the same menu as <code>Color Studio Rounded v6</code>, so you can switch back whenever you like.</p></details>
+    <details><summary>Does it change my projects?</summary>
+      <p>No. It switches REAPER to the new theme, and adds one theme file to REAPER's theme folder and one demo folder to your Documents. Your own projects are not touched, and the demo folder is safe to delete.</p></details>
+    <details><summary>Does it work with a screen reader?</summary>
+      <p>Creaper changes how REAPER looks, so it helps if you find the screen hard to read. It does not add speech. For a screen reader, look at OSARA, a free REAPER extension made for that.</p></details>
+    <details><summary>Is there a Mac or Linux version?</summary>
+      <p>Not yet. The installer only runs on Windows, and it needs REAPER 7, because it builds the skin from the default theme that comes with it.</p></details>
+  </section>
+
+  <footer>Made by Miki in Vancouver, BC. REAPER is made by Cockos, which has nothing to do with this skin. <a href="/tools.html">More free tools</a></footer>
+</div>
+<script>
+(function () {
+  var ba = document.getElementById('ba'), r = ba.querySelector('input');
+  function set() { ba.style.setProperty('--x', r.value + '%'); }
+  r.addEventListener('input', set); set();
+  document.getElementById('dl').addEventListener('click', function () {
+    if (window.Track) Track.ev('tool_used', { tool: 'creaper', action: 'download' });
+  });
+})();
+</script>
+</body>
+</html>
