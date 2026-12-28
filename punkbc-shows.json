@@ -44,6 +44,18 @@
       "image_source": "Made for Punk BC: no picture of this show or band could be found."
     },
     {
+      "band": "Doom Years Eve: Space Queen, Toaster, Sweet Beast",
+      "date": "2026-12-31",
+      "time": "21:00",
+      "venue": "The Royal",
+      "city": "Nelson",
+      "price": "$25",
+      "ticket": "https://www.theroyalnelson.com/events/doom-years-eve",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
+    },
+    {
       "band": "Thievery Corporation",
       "date": "2027-01-01",
       "time": "19:00",
@@ -86,6 +98,30 @@
       "image_source": "https://cdn-images.dzcdn.net/images/artist/5b4d5cc0aeaf942b259956efc72c962b/1000x1000-000000-80-0-0.jpg"
     },
     {
+      "band": "A Recorded Dawn, Bodyrot, Taking Tiger Mountain, Harsh Reality",
+      "date": "2027-01-02",
+      "time": "18:30",
+      "venue": "Hall",
+      "city": "Victoria",
+      "price": "$15",
+      "ticket": "https://gigpit.ca/shows/event:AG-yRue_93E",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
+    },
+    {
+      "band": "Chronic Fatigue, The Ziltches, Extravagant Idiots",
+      "date": "2027-01-02",
+      "time": "18:00",
+      "venue": "Tsawwassen Legion",
+      "city": "Tsawwassen",
+      "price": "$15",
+      "ticket": "https://gigpit.ca/shows/event:KJQ9nybGV0I",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
+    },
+    {
       "band": "Retro Winter Fest 4 - Night 1 w/ The Greatest Son's, Quit It! Selfist, Earmarked",
       "date": "2027-01-08",
       "time": "",
@@ -125,6 +161,18 @@
       "image": "https://www.mikidrummer.ca/images/shows/supersonic-north-america-s-tribute-to-oasis-2027-01-08.jpg",
       "source": "commodore-ballroom",
       "image_source": "https://s1.ticketm.net/dam/a/fa1/ab7742d7-c91c-4e3c-9faa-cf9123ddffa1_TABLET_LANDSCAPE_LARGE_16_9.jpg"
+    },
+    {
+      "band": "La Haine, gnawing., fields of, Land Assembly",
+      "date": "2027-01-08",
+      "time": "19:00",
+      "venue": "Green Auto",
+      "city": "Vancouver",
+      "price": "$15",
+      "ticket": "https://gigpit.ca/shows/event:FhCYwPYPUm0",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
     },
     {
       "band": "Retro Winter Fest 4 - Night 2 w/ Shame Banger, Frank Love, Dead Streets, Speed Leopard",
@@ -319,6 +367,18 @@
       "image_source": "https://cdn-images.dzcdn.net/images/artist/eef1e23ed462f0eb16b4f9c1ed405d36/1000x1000-000000-80-0-0.jpg"
     },
     {
+      "band": "Splint, In Pieces, Semi, Grrlzilla",
+      "date": "2027-01-15",
+      "time": "19:00",
+      "venue": "The Mezzanine",
+      "city": "Vancouver",
+      "price": "$15",
+      "ticket": "https://gigpit.ca/shows/event:BYzy4cZZTBg",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
+    },
+    {
       "band": "3 Inches of Blood",
       "date": "2027-01-16",
       "time": "18:00",
@@ -506,6 +566,18 @@
       "image_source": "https://s1.ticketm.net/dam/a/22f/b93f3e1b-a05a-4f2b-a6c9-c74d036a922f_TABLET_LANDSCAPE_LARGE_16_9.jpg"
     },
     {
+      "band": "Chronic Fatigue, Reverend Ape, Felisha and the Jazz Rejects",
+      "date": "2027-01-22",
+      "time": "19:00",
+      "venue": "Russian Hall",
+      "city": "Vancouver",
+      "price": "$20",
+      "ticket": "https://gigpit.ca/shows/event:7-oMaLcJ8hw",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
+    },
+    {
       "band": "Carpenter with Aanthems and Vinyl Richie in Whistler",
       "date": "2027-01-23",
       "time": "",
@@ -587,6 +659,18 @@
       "image_source": "https://static.wixstatic.com/media/3470bd_f7758a1345c749f7a01a1bba790d6f68~mv2.jpg/v1/fill/w_5046,h_6530,al_c,q_90/3470bd_f7758a1345c749f7a01a1bba790d6f68~mv2.jpg"
     },
     {
+      "band": "PISS, Nonbinary Girlfriend, Ghost Darling",
+      "date": "2027-01-23",
+      "time": "13:00",
+      "venue": "Rickshaw Theatre",
+      "city": "Vancouver",
+      "price": "$25",
+      "ticket": "https://rickshawtheatre.com/show_listings/piss-all-ages-matinee/",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
+    },
+    {
       "band": "Kim Mitchell",
       "date": "2027-01-25",
       "time": "19:00",
@@ -629,6 +713,18 @@
       "image_source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/SPPressPic2_SkylerBarberio_%281%29.jpg/1280px-SPPressPic2_SkylerBarberio_%281%29.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
     },
     {
+      "band": "Alien Ant Farm, Moon Fever",
+      "date": "2027-01-28",
+      "time": "19:00",
+      "venue": "The Pearl",
+      "city": "Vancouver",
+      "price": "",
+      "ticket": "https://thepearlvancouver.com/tm-event/alien-ant-farm-with-moon-fever/",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
+    },
+    {
       "band": "Punk Rock Bingo - Hosted by Lance!",
       "date": "2027-01-29",
       "time": "03:00",
@@ -668,6 +764,18 @@
       "notes": "",
       "image": "https://www.mikidrummer.ca/images/shows/a-mourning-star-27namesfortears-guilt-empty-shell-casing-sin-2027-01-29.jpg",
       "image_source": "https://api.gigpit.ca/services/images/3019zSyGk0I?height=1200"
+    },
+    {
+      "band": "Diesel Boy, Safe Decisions, Downway",
+      "date": "2027-01-29",
+      "time": "19:30",
+      "venue": "Encore",
+      "city": "Victoria",
+      "price": "",
+      "ticket": "https://admitone.com/events/victoria/community/music/diesel-boy-30-years-of-rock-victoria/CKRQZA",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
     },
     {
       "band": "Diesel Boy",
@@ -723,6 +831,18 @@
       "notes": "",
       "image": "https://www.mikidrummer.ca/images/shows/trh-saidan-barbelith-manicouagan-2027-01-30.jpg",
       "image_source": "https://orangetickets.ca/admin/img_flayers/2344-99658944.jpg"
+    },
+    {
+      "band": "Teenage Art Scene, Chronic Fatigue, Stank, Corduroy Aspect",
+      "date": "2027-01-30",
+      "time": "19:00",
+      "venue": "Otherguise Theatre",
+      "city": "Victoria",
+      "price": "$15",
+      "ticket": "https://gigpit.ca/shows/event:sGc6pLHxFhE",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
     },
     {
       "band": "The Drowns w/ The Highsides & TBD",
@@ -849,6 +969,18 @@
       "image_source": "https://s1.ticketm.net/dam/a/2f7/04aa3372-9be3-48dc-9c8a-e301b64a22f7_TABLET_LANDSCAPE_LARGE_16_9.jpg"
     },
     {
+      "band": "Taking Tiger Mountain, Horse, Treewell, Suffering Unseen",
+      "date": "2027-02-13",
+      "time": "19:00",
+      "venue": "Green Auto",
+      "city": "Vancouver",
+      "price": "$10",
+      "ticket": "https://gigpit.ca/shows/event:DtYXijfcqCA",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
+    },
+    {
       "band": "Beyond Creation, Decrepit Birth, Vulvodynia, Omniesia",
       "date": "2027-02-15",
       "time": "18:00",
@@ -943,6 +1075,30 @@
       "image": "https://www.mikidrummer.ca/images/shows/fuck-february-fest-bison-erosion-waingro-franklin-chunk-2027-02-27.jpg",
       "source": "vancouver-punk-calendar",
       "image_source": "https://f4.bcbits.com/img/0018587392_10.jpg"
+    },
+    {
+      "band": "Beast In Black, Gloryhammer",
+      "date": "2027-02-27",
+      "time": "18:00",
+      "venue": "The Pearl",
+      "city": "Vancouver",
+      "price": "$44",
+      "ticket": "https://thepearlvancouver.com/tm-event/beast-in-black-north-american-tour-2027-w-gloryhammer/",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
+    },
+    {
+      "band": "Acephalix, Sulfuric Cautery, Blood Encoffinate",
+      "date": "2027-02-28",
+      "time": "19:00",
+      "venue": "The Cobalt",
+      "city": "Vancouver",
+      "price": "$25",
+      "ticket": "https://orangetickets.ca/detalles_evento.php?id_evento=2374",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
     },
     {
       "band": "Jack Kays",
