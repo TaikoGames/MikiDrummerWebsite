@@ -30,6 +30,18 @@
       "image_source": "https://f4.bcbits.com/img/a2843537168_10.jpg"
     },
     {
+      "band": "Doom Years Eve: Space Queen, Toaster, Sweet Beast",
+      "date": "2026-12-31",
+      "time": "21:00",
+      "venue": "The Royal",
+      "city": "Nelson",
+      "price": "$25",
+      "ticket": "https://www.theroyalnelson.com/events/doom-years-eve",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
+    },
+    {
       "band": "SJS NYE 2027",
       "date": "2026-12-31",
       "time": "21:00",
@@ -44,18 +56,6 @@
       "image_source": "Made for Punk BC: no picture of this show or band could be found."
     },
     {
-      "band": "Doom Years Eve: Space Queen, Toaster, Sweet Beast",
-      "date": "2026-12-31",
-      "time": "21:00",
-      "venue": "The Royal",
-      "city": "Nelson",
-      "price": "$25",
-      "ticket": "https://www.theroyalnelson.com/events/doom-years-eve",
-      "genre": "",
-      "notes": "",
-      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
-    },
-    {
       "band": "Thievery Corporation",
       "date": "2027-01-01",
       "time": "19:00",
@@ -68,6 +68,30 @@
       "image": "https://www.mikidrummer.ca/images/shows/thievery-corporation-2027-01-01.jpg",
       "source": "commodore-ballroom",
       "image_source": "https://s1.ticketm.net/dam/a/373/ff0e983f-3eba-4afa-8f94-76c9cf88f373_TABLET_LANDSCAPE_LARGE_16_9.jpg"
+    },
+    {
+      "band": "Chronic Fatigue, The Ziltches, Extravagant Idiots",
+      "date": "2027-01-02",
+      "time": "18:00",
+      "venue": "Tsawwassen Legion",
+      "city": "Tsawwassen",
+      "price": "$15",
+      "ticket": "https://gigpit.ca/shows/event:KJQ9nybGV0I",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
+    },
+    {
+      "band": "A Recorded Dawn, Bodyrot, Taking Tiger Mountain, Harsh Reality",
+      "date": "2027-01-02",
+      "time": "18:30",
+      "venue": "Hall",
+      "city": "Victoria",
+      "price": "$15",
+      "ticket": "https://gigpit.ca/shows/event:AG-yRue_93E",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
     },
     {
       "band": "Bridge City Sinners",
@@ -98,30 +122,6 @@
       "image_source": "https://cdn-images.dzcdn.net/images/artist/5b4d5cc0aeaf942b259956efc72c962b/1000x1000-000000-80-0-0.jpg"
     },
     {
-      "band": "A Recorded Dawn, Bodyrot, Taking Tiger Mountain, Harsh Reality",
-      "date": "2027-01-02",
-      "time": "18:30",
-      "venue": "Hall",
-      "city": "Victoria",
-      "price": "$15",
-      "ticket": "https://gigpit.ca/shows/event:AG-yRue_93E",
-      "genre": "",
-      "notes": "",
-      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
-    },
-    {
-      "band": "Chronic Fatigue, The Ziltches, Extravagant Idiots",
-      "date": "2027-01-02",
-      "time": "18:00",
-      "venue": "Tsawwassen Legion",
-      "city": "Tsawwassen",
-      "price": "$15",
-      "ticket": "https://gigpit.ca/shows/event:KJQ9nybGV0I",
-      "genre": "",
-      "notes": "",
-      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
-    },
-    {
       "band": "Retro Winter Fest 4 - Night 1 w/ The Greatest Son's, Quit It! Selfist, Earmarked",
       "date": "2027-01-08",
       "time": "",
@@ -149,6 +149,18 @@
       "image_source": "https://api.gigpit.ca/services/images/v7W1K6dAbzo?height=1200"
     },
     {
+      "band": "La Haine, gnawing., fields of, Land Assembly",
+      "date": "2027-01-08",
+      "time": "19:00",
+      "venue": "Green Auto",
+      "city": "Vancouver",
+      "price": "$15",
+      "ticket": "https://gigpit.ca/shows/event:FhCYwPYPUm0",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
+    },
+    {
       "band": "SuperSonic - North America's Tribute To OASIS",
       "date": "2027-01-08",
       "time": "19:00",
@@ -161,18 +173,6 @@
       "image": "https://www.mikidrummer.ca/images/shows/supersonic-north-america-s-tribute-to-oasis-2027-01-08.jpg",
       "source": "commodore-ballroom",
       "image_source": "https://s1.ticketm.net/dam/a/fa1/ab7742d7-c91c-4e3c-9faa-cf9123ddffa1_TABLET_LANDSCAPE_LARGE_16_9.jpg"
-    },
-    {
-      "band": "La Haine, gnawing., fields of, Land Assembly",
-      "date": "2027-01-08",
-      "time": "19:00",
-      "venue": "Green Auto",
-      "city": "Vancouver",
-      "price": "$15",
-      "ticket": "https://gigpit.ca/shows/event:FhCYwPYPUm0",
-      "genre": "",
-      "notes": "",
-      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
     },
     {
       "band": "Retro Winter Fest 4 - Night 2 w/ Shame Banger, Frank Love, Dead Streets, Speed Leopard",
@@ -539,6 +539,18 @@
       "image_source": "https://orangetickets.ca/admin/img_flayers/2358-3581249.png"
     },
     {
+      "band": "Chronic Fatigue, Reverend Ape, Felisha and the Jazz Rejects",
+      "date": "2027-01-22",
+      "time": "19:00",
+      "venue": "Russian Hall",
+      "city": "Vancouver",
+      "price": "$20",
+      "ticket": "https://gigpit.ca/shows/event:7-oMaLcJ8hw",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
+    },
+    {
       "band": "PlagueDoctor, Gregorious, High Pain Threshold",
       "date": "2027-01-22",
       "time": "19:00",
@@ -564,18 +576,6 @@
       "image": "https://www.mikidrummer.ca/images/shows/ydg-2027-01-22.jpg",
       "source": "commodore-ballroom",
       "image_source": "https://s1.ticketm.net/dam/a/22f/b93f3e1b-a05a-4f2b-a6c9-c74d036a922f_TABLET_LANDSCAPE_LARGE_16_9.jpg"
-    },
-    {
-      "band": "Chronic Fatigue, Reverend Ape, Felisha and the Jazz Rejects",
-      "date": "2027-01-22",
-      "time": "19:00",
-      "venue": "Russian Hall",
-      "city": "Vancouver",
-      "price": "$20",
-      "ticket": "https://gigpit.ca/shows/event:7-oMaLcJ8hw",
-      "genre": "",
-      "notes": "",
-      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
     },
     {
       "band": "Carpenter with Aanthems and Vinyl Richie in Whistler",
@@ -620,6 +620,18 @@
       "image_source": "Made for Punk BC: no picture of this show or band could be found."
     },
     {
+      "band": "PISS, Nonbinary Girlfriend, Ghost Darling",
+      "date": "2027-01-23",
+      "time": "13:00",
+      "venue": "Rickshaw Theatre",
+      "city": "Vancouver",
+      "price": "$25",
+      "ticket": "https://rickshawtheatre.com/show_listings/piss-all-ages-matinee/",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
+    },
+    {
       "band": "Glacial Mutilation Metal Festival III Night 3: Greyhawk, Drowning in Blood, Balrogath, Hyperstrike, Naitaka",
       "date": "2027-01-23",
       "time": "18:00",
@@ -657,18 +669,6 @@
       "notes": "",
       "image": "https://www.mikidrummer.ca/images/shows/sev-lezu-dungeon-serpent-u-a-c-h-2027-01-23.jpg",
       "image_source": "https://static.wixstatic.com/media/3470bd_f7758a1345c749f7a01a1bba790d6f68~mv2.jpg/v1/fill/w_5046,h_6530,al_c,q_90/3470bd_f7758a1345c749f7a01a1bba790d6f68~mv2.jpg"
-    },
-    {
-      "band": "PISS, Nonbinary Girlfriend, Ghost Darling",
-      "date": "2027-01-23",
-      "time": "13:00",
-      "venue": "Rickshaw Theatre",
-      "city": "Vancouver",
-      "price": "$25",
-      "ticket": "https://rickshawtheatre.com/show_listings/piss-all-ages-matinee/",
-      "genre": "",
-      "notes": "",
-      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
     },
     {
       "band": "Kim Mitchell",
@@ -806,6 +806,18 @@
       "image_source": "https://f4.bcbits.com/img/0012557819_10.jpg"
     },
     {
+      "band": "Teenage Art Scene, Chronic Fatigue, Stank, Corduroy Aspect",
+      "date": "2027-01-30",
+      "time": "19:00",
+      "venue": "Otherguise Theatre",
+      "city": "Victoria",
+      "price": "$15",
+      "ticket": "https://gigpit.ca/shows/event:sGc6pLHxFhE",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
+    },
+    {
       "band": "The Sheepdogs",
       "date": "2027-01-30",
       "time": "19:00",
@@ -831,18 +843,6 @@
       "notes": "",
       "image": "https://www.mikidrummer.ca/images/shows/trh-saidan-barbelith-manicouagan-2027-01-30.jpg",
       "image_source": "https://orangetickets.ca/admin/img_flayers/2344-99658944.jpg"
-    },
-    {
-      "band": "Teenage Art Scene, Chronic Fatigue, Stank, Corduroy Aspect",
-      "date": "2027-01-30",
-      "time": "19:00",
-      "venue": "Otherguise Theatre",
-      "city": "Victoria",
-      "price": "$15",
-      "ticket": "https://gigpit.ca/shows/event:sGc6pLHxFhE",
-      "genre": "",
-      "notes": "",
-      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
     },
     {
       "band": "The Drowns w/ The Highsides & TBD",
@@ -955,6 +955,18 @@
       "image_source": "https://f4.bcbits.com/img/0025572345_10.jpg"
     },
     {
+      "band": "Taking Tiger Mountain, Horse, Treewell, Suffering Unseen",
+      "date": "2027-02-13",
+      "time": "19:00",
+      "venue": "Green Auto",
+      "city": "Vancouver",
+      "price": "$10",
+      "ticket": "https://gigpit.ca/shows/event:DtYXijfcqCA",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
+    },
+    {
       "band": "JR Country's Boots & Babes Ball",
       "date": "2027-02-13",
       "time": "20:00",
@@ -967,18 +979,6 @@
       "image": "https://www.mikidrummer.ca/images/shows/jr-country-s-boots-babes-ball-2027-02-13.jpg",
       "source": "commodore-ballroom",
       "image_source": "https://s1.ticketm.net/dam/a/2f7/04aa3372-9be3-48dc-9c8a-e301b64a22f7_TABLET_LANDSCAPE_LARGE_16_9.jpg"
-    },
-    {
-      "band": "Taking Tiger Mountain, Horse, Treewell, Suffering Unseen",
-      "date": "2027-02-13",
-      "time": "19:00",
-      "venue": "Green Auto",
-      "city": "Vancouver",
-      "price": "$10",
-      "ticket": "https://gigpit.ca/shows/event:DtYXijfcqCA",
-      "genre": "",
-      "notes": "",
-      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg"
     },
     {
       "band": "Beyond Creation, Decrepit Birth, Vulvodynia, Omniesia",
