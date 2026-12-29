@@ -527,7 +527,7 @@ footer {
 .cta:focus-visible { outline: 3px solid #ffffff; outline-offset: 3px; }
 
 /* videos page: the line under the players */
-.need { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; padding-top: 26px; }
+.need { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; padding-top: 44px; }
 .need .cta { margin: 0; }
 
 /* ===================== the strip under the menu (js/marquee.js) ===================== */
@@ -618,4 +618,62 @@ footer {
     .miki-marquee-bar { overflow-x: auto; }
     .miki-marquee-bar__track { animation: none; }
     .mq-run + .mq-run { display: none; }
+}
+
+/* ===================== About and Services: room to read ===================== */
+/* Headings keep the site lettering. Sentences are set like the rest of the
+   long text on the site, not as a block of tight capitals. */
+.reading h1.main-text { font-size: 32px; padding: 0 0 22px; }
+.reading h2.main-text { font-size: 24px; padding: 4px 0 12px; }
+.reading p.main-text,
+.reading p.main-text + p.main-text {
+    font-family: 'Space Mono', 'Courier New', monospace;
+    font-size: 16px;
+    letter-spacing: 0;
+    line-height: 1.75;
+    color: #e4dfdc;
+    max-width: 52ch;
+    padding: 0;
+    margin: 0 0 18px;
+}
+.reading .cta { margin-top: 10px; }
+.reading .hero-left ul { list-style: none; padding: 0 0 26px; margin: 0; }
+.reading .hero-left li a.main-text {
+    display: block;
+    font-size: 20px;
+    letter-spacing: 1.5px;
+    line-height: 1.3;
+    padding: 7px 0 7px 36px;
+    text-indent: -36px;
+    text-decoration: none;
+}
+.reading .hero-left li a.main-text:hover { text-decoration: underline; }
+.reading .text-box { display: none; }
+.reading .hero-right img { max-width: 100%; height: auto; max-height: 380px; }
+
+@media (min-width: 1200px) {
+    .reading h1.main-text { font-size: 40px; }
+    .reading h2.main-text { font-size: 28px; }
+    .reading .hero-left li a.main-text { font-size: 23px; }
+    .reading p.main-text,
+    .reading p.main-text + p.main-text { font-size: 17px; }
+}
+@media (min-width: 768px) {
+    .reading .hero-right { justify-content: center; }
+}
+@media (max-width: 767px) {
+    .reading .hero-right img { max-height: none; }
+}
+
+/* Home, About and Services: keep the words off the photo. */
+@media (min-width: 768px) {
+    .spaced .col-resp { padding-right: 48px; }
+}
+@media (max-width: 767px) {
+    .spaced .col-resp { padding-top: 44px; }
+    .spaced h1.main-text { padding-top: 0; }
+    .spaced h1.main-text + p.pitch { margin-top: -10px; }
+    .hero.spaced:not(.reading) h2.main-text { padding-bottom: 16px; }
+    .hero.spaced:not(.reading) p.pitch { padding-bottom: 0; margin-bottom: 14px; }
+    .hero.spaced:not(.reading) .cta { margin-top: 18px; }
 }
