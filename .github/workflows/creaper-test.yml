@@ -43,15 +43,24 @@ jobs:
           Expand-Archive work/c.zip work
           "sha256 " + (Get-FileHash work/Creaper.cmd).Hash.ToLower()
           $p = Start-Process cmd.exe -ArgumentList '/c','Creaper.cmd <NUL >out.txt 2>&1' -WorkingDirectory work -PassThru -WindowStyle Hidden
-          $done = $p.WaitForExit(300000)
+          if (-not $p.WaitForExit(240000)) { "still running after 4 minutes" }
           Get-Content work/out.txt
-          if (-not $done) { "installer still running after 5 minutes" } else { "installer exit code " + $p.ExitCode }
+          "reaper.exe there: " + (Test-Path "$env:ProgramFiles\REAPER (x64)\reaper.exe")
+
+      - name: Run it again, now that REAPER is there
+        if: always()
+        shell: pwsh
+        run: |
+          Get-Process reaper -ErrorAction SilentlyContinue | Stop-Process -Force
+          $p = Start-Process cmd.exe -ArgumentList '/c','Creaper.cmd <NUL >out2.txt 2>&1' -WorkingDirectory work -PassThru -WindowStyle Hidden
+          if (-not $p.WaitForExit(120000)) { "still running after 2 minutes" }
+          Get-Content work/out2.txt
 
       - name: What it left behind
         if: always()
         shell: pwsh
         run: |
-          Get-ChildItem "$env:APPDATA\REAPER\ColorThemes" | Select-Object Name, Length | Format-Table -AutoSize
+          Get-ChildItem "$env:APPDATA\REAPER\ColorThemes" -ErrorAction SilentlyContinue | Select-Object Name, Length | Format-Table -AutoSize
           Get-ChildItem ([Environment]::GetFolderPath('MyDocuments')) -Recurse -File | Where-Object FullName -match 'Demo' | Select-Object -Expand FullName
           Get-Process reaper -ErrorAction SilentlyContinue | Select-Object Id, MainWindowTitle, FileVersion | Format-List
 
@@ -73,6 +82,9 @@ jobs:
         if: always()
         shell: pwsh
         run: |
-          $o = Get-Content work/out.txt -Raw
-          if ($o -notmatch 'is open\. Demo files') { throw 'the installer did not reach the end' }
-          'installed, theme on, six-track demo open'
+          $bad = 0
+          foreach ($f in @{ 'without REAPER' = 'out.txt'; 'with REAPER' = 'out2.txt' }.GetEnumerator()) {
+            $ok = (Get-Content "work/$($f.Value)" -Raw) -match 'is open\. Demo files'
+            "$($f.Key): " + $(if ($ok) { 'works' } else { $bad++; 'FAILED' })
+          }
+          exit $bad
