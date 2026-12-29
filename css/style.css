@@ -116,7 +116,7 @@ header {
 
 .navbar-nav {
     justify-content: space-between;
-    max-width: 760px;
+    max-width: 655px;
     width: 100%;
 }
 
@@ -500,22 +500,6 @@ footer {
     top: -24px;
     right: 24px;
   }
-
-/* Instagram next to the menu button, so it is not hidden inside the menu. */
-.nav-ig {
-    margin-left: auto;
-    margin-right: 18px;
-    width: 44px;
-    height: 44px;
-    background: #fff;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-@media (min-width: 992px) {
-    .nav-ig { display: none; }
-}
 
 /* What this is for, and the button that goes with it. */
 .hero p.main-text + p.main-text { padding-top: 14px; }
