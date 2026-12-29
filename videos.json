@@ -1,23 +1,23 @@
 {
   "_comment": "Videos shown on video.html: one big, three beside it. tools/build_videos.py writes the players and the matching VideoObject data into video.html. The site-tree workflow runs it after every push, so saving from the admin page is enough. By hand: python tools/build_videos.py",
   "featured": {
-    "id": "xBuZE1OEPEU",
-    "title": "Shadows (rehearsal) - Lift the Anchor",
-    "uploadDate": "2026-03-23",
-    "duration": "PT2M41S"
+    "id": "Vnxkbt7xEWo",
+    "title": "Get Dead - Fire Sale",
+    "uploadDate": "2020-11-23T09:56:45-08:00",
+    "duration": "PT2M30S"
   },
   "sidebar": [
     {
-      "id": "Qovij1CQUV4",
-      "title": "Granite at Bullys (almost full set)",
-      "uploadDate": "2025-07-15",
-      "duration": "PT35M1S"
+      "id": "Hb0sgnwfHls",
+      "title": "Drag my Body - Hot Water Music",
+      "uploadDate": "2022-12-08T01:30:36-08:00",
+      "duration": "PT3M19S"
     },
     {
-      "id": "Vnxkbt7xEWo",
-      "title": "Get Dead - Fire Sale",
-      "uploadDate": "2020-11-23T09:56:45-08:00",
-      "duration": "PT2M30S"
+      "id": "f1DRS9IAEWo",
+      "title": "Pennywise - Peaceful Day",
+      "uploadDate": "2021-06-03T00:31:01-07:00",
+      "duration": "PT3M1S"
     },
     {
       "id": "CviWc1tnSP8",
