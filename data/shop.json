@@ -11,8 +11,8 @@
       "currency": "CAD",
       "in_stock": true,
       "checkout": "",
-      "image": "drum-key-placeholder.jpg",
-      "alt": "Placeholder drawing of the drum key. Photo coming soon.",
+      "image": "miki-logo.jpg",
+      "alt": "Miki B Drummer logo. No photo of the drum key yet.",
       "rendering": false
     },
     {
@@ -39,8 +39,8 @@
       "currency": "CAD",
       "in_stock": false,
       "checkout": "",
-      "image": "stick-holder-placeholder.jpg",
-      "alt": "Placeholder drawing of the stick holder. Photo coming soon.",
+      "image": "miki-logo.jpg",
+      "alt": "Miki B Drummer logo. No photo of the stick holder yet.",
       "rendering": false
     }
   ]
