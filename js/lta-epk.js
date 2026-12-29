@@ -21,7 +21,8 @@
   // Only ever an 11-character YouTube id, never whatever arrived in the file.
   function embedFor(url) {
     var m = String(url || '').match(/([A-Za-z0-9_-]{11})(?:[?&].*)?$/);
-    return m ? 'https://www.youtube.com/embed/' + m[1] : null;
+    // enablejsapi is what lets Analytics count the plays
+    return m ? 'https://www.youtube.com/embed/' + m[1] + '?enablejsapi=1&origin=https://www.mikidrummer.ca' : null;
   }
 
   // What may become an <img src>. Four shapes, and nothing else:

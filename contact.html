@@ -55,117 +55,299 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png">
 <link rel="apple-touch-icon" href="/images/icon-180.png">
 <link rel="preload" href="/fonts/KilnSansRegular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/bootstrap.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
 <style>
-  @font-face { font-family: 'Kiln'; src: url('/fonts/KilnSansRegular.woff2') format('woff2'); font-display: swap; }
-  :root { --bg: #0b0908; --line: #3a3432; --field: #050404; --mid: #cfc9c5; --dim: #a39c97; --fg: #fff; --hot: #e8372a; }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: var(--bg); color: var(--fg); font: 17px/1.55 "Helvetica Neue", system-ui, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
-  a { color: inherit; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-  .top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; padding: 16px 0; font-size: 15px; }
-  .top a { color: var(--mid); text-decoration: none; padding: 10px 0; }
-  .top a:hover { color: var(--fg); text-decoration: underline; text-underline-offset: 4px; }
-  .top div { display: flex; gap: 22px; }
-  h1, h2 { font-family: 'Kiln', "Arial Narrow", system-ui, sans-serif; font-weight: 400; letter-spacing: 2px; line-height: 1; text-wrap: balance; }
-  h1 { font-size: clamp(46px, 10vw, 84px); }
-  h2 { font-size: 31px; margin-bottom: 12px; }
-  /* On a phone the form comes straight after the headline, and the picture and
-     the small print after that. */
-  .cols { display: grid; gap: 30px; padding: 22px 0 60px; }
-  .lede { color: var(--mid); font-size: 19px; margin: 14px 0 0; max-width: 40ch; }
-  .pic { width: 100%; height: auto; border-radius: 4px; display: block; }
-  @media (min-width: 900px) { .cols { grid-template: "intro form" auto "extra form" 1fr / minmax(0, 1fr) minmax(0, 1.08fr); gap: 30px 64px; padding-top: 40px; }
-    .intro { grid-area: intro; } form { grid-area: form; } .extra { grid-area: extra; } }
-
-  fieldset { border: 0; min-width: 0; }
-  legend, .f label { display: block; font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+  .hero .ct-row { align-items: flex-start; }
+  .ct { display: block; }
+  .ct form, .ct-more { font-family: 'Space Mono', 'Courier New', monospace; font-size: 15px; line-height: 1.6; color: #fff; }
+  .ct form { margin-top: 26px; }
+  .ct fieldset { border: 0; min-width: 0; margin: 0; padding: 0; }
+  .ct legend, .ct .f label { display: block; float: none; width: auto; font-size: 15px; line-height: 1.4; margin-bottom: 8px; }
   .picks { display: flex; flex-wrap: wrap; gap: 9px; }
-  .picks label { position: relative; }
+  .picks label { position: relative; margin: 0; }
   .picks input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
-  .picks span { display: flex; align-items: center; min-height: 48px; padding: 0 16px; border: 1px solid #6a625e; border-radius: 4px; }
+  .picks span { display: flex; align-items: center; min-height: 46px; padding: 0 14px; border: 1px solid #8a8279; border-radius: 4px; background: rgba(0,0,0,.45); }
   .picks input:hover + span { border-color: #fff; }
-  .picks input:checked + span { background: #fff; color: #000; border-color: #fff; font-weight: 600; }
-  .picks input:focus-visible + span { outline: 3px solid var(--hot); outline-offset: 2px; }
-  .grid { display: grid; gap: 18px; margin-top: 22px; }
-  @media (min-width: 520px) { .grid { grid-template-columns: 1fr 1fr; } .wide { grid-column: 1 / -1; } }
-  .f input, .f textarea { font: inherit; width: 100%; color: var(--fg); background: var(--field); border: 1px solid #6a625e; border-radius: 4px;
-      padding: 0 14px; height: 52px; color-scheme: dark; }
-  .f textarea { height: auto; min-height: 140px; padding: 13px 14px; resize: vertical; display: block; }
-  .f :is(input, textarea):focus { outline: 2px solid var(--hot); outline-offset: 1px; border-color: var(--hot); }
-  .hint { color: var(--dim); font-size: 15px; margin-top: 7px; }
+  .picks input:checked + span { background: #fff; color: #000; border-color: #fff; }
+  .picks input:focus-visible + span { outline: 3px solid #e8372a; outline-offset: 2px; }
+  .ct .grid { display: grid; gap: 18px; margin-top: 22px; }
+  @media (min-width: 520px) { .ct .grid { grid-template-columns: 1fr 1fr; } .ct .wide { grid-column: 1 / -1; } }
+  .f input, .f textarea { font: inherit; font-size: 16px; width: 100%; color: #fff; background: rgba(0,0,0,.6); border: 1px solid #8a8279; border-radius: 4px;
+      padding: 0 14px; height: 50px; color-scheme: dark; }
+  .f textarea { height: auto; min-height: 130px; padding: 12px 14px; resize: vertical; display: block; }
+  .f :is(input, textarea):focus { outline: 2px solid #e8372a; outline-offset: 1px; border-color: #e8372a; }
+  .hint { color: #cfc9c5; font-size: 14px; margin: 7px 0 0; }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-  .btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 56px; margin-top: 20px; padding: 14px 20px; border: 0; border-radius: 4px;
-         background: var(--hot); color: #fff; font: 700 18px/1.2 "Helvetica Neue", system-ui, Arial, sans-serif; cursor: pointer; text-decoration: none; }
-  .btn:hover { background: #fff; color: #a5170d; }
-  .btn:disabled { opacity: .6; cursor: default; }
-  .btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-  .said { margin-top: 14px; min-height: 1.5em; }
+  .cta:disabled { opacity: .6; cursor: default; }
+  .said { margin: 14px 0 0; min-height: 1.6em; }
   .said.ok { color: #86d9a0; } .said.err { color: #ffa99c; }
-  .other { margin-top: 26px; }
-  .other p { color: var(--mid); }
-  .other p + p { margin-top: 10px; }
-  .other a { text-decoration-color: var(--hot); text-underline-offset: 4px; }
-  footer { border-top: 1px solid var(--line); padding: 24px 0 44px; color: var(--dim); font-size: 15px; }
-  footer a { color: var(--mid); }
+  .ct-more { padding-top: 22px; }
+  .ct-more p { margin: 0 0 10px; }
+  .ct-more a { color: #fff; text-decoration: underline; text-decoration-color: #e8372a; text-underline-offset: 4px; }
+  @media (max-width: 767px) { .ct-more { padding-bottom: 24px; } .ct-row > div + div { padding-top: 14px; } }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <nav class="top" aria-label="Site">
-    <a href="/">mikidrummer.ca</a>
-    <div><a href="/video.html">Videos</a><a href="/bands.html">Bands</a><a href="/services.html">Services</a></div>
-  </nav>
+        <header>
+            <div class="container">
+                <nav class="navbar navbar-expand-lg">
+                    <a class="navbar-brand" href="index.html">
+                        <img src="images/brand.png" alt="Miki Drummer">
+                    </a>
+                    <a class="nav-ig d-lg-none" href="https://www.instagram.com/mikibdrummer/" target="_blank" rel="noopener">
+                        <img src="/images/instagram.png" alt="Miki Drummer on Instagram" width="20" height="20">
+                    </a>
+                    <button
+                        class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#navbarSupportedContent"
+                        aria-controls="navbarSupportedContent"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation"
+                    >
+                        <span class="navbar-toggler-icon"></span>
+                        <span class="navbar-toggler-icon"></span>
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                        <ul class="navbar-nav m-auto mb-2 mb-lg-0">
+                            <li class="nav-item"><a class="nav-link" href="/about.html">About</a></li>
+                            <li class="nav-item"><a class="nav-link" href="/video.html">Videos</a></li>
+                            <li class="nav-item"><a class="nav-link" href="/bands.html">Bands</a></li>
+                            <li class="nav-item"><a class="nav-link" href="/services.html">Services</a></li>
+                            <li class="nav-item"><a class="nav-link active" aria-current="page" href="/contact.html">Contact</a></li>
+                        </ul>
+                        <div class="nav-social">
+                            <ul>
 
-  <main class="cols">
-    <div class="intro">
-      <h1>Need a drummer?</h1>
-      <p class="lede">Tell me what it's for and when. I'll tell you straight whether I'm the right person for it.</p>
-    </div>
+                                <li>
+                                    <a href="https://www.tiktok.com/@mikibdrummer">
+                                        <img src="images/twitter.png" alt="miki drummer tik tok">
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://www.instagram.com/mikibdrummer/">
+                                        <img src="images/instagram.png" alt="miki drummer insta IG">
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://www.youtube.com/@MikiDrummerBC">
+                                        <img src="images/youtube.png" alt="miki drummer Youtube channel videos">
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+        </header>
+        <!-- ===================== MARQUEE BAR ===================== -->
+        <style>
+          .miki-marquee-bar { width:100%; background:#111; border-top:1px solid #ffffff; border-bottom:1px solid #ffffff; overflow:hidden; height:36px; display:flex; align-items:center; font-family:'Space Mono','Courier New',monospace; font-size:13px; color:#ccc; letter-spacing:0.04em; }
+          .miki-marquee-bar__badge { flex-shrink:0; background:#e8372a; color:#fff; font-weight:700; font-size:10px; letter-spacing:0.18em; text-transform:uppercase; padding:0 14px; height:100%; display:flex; align-items:center; white-space:nowrap; position:relative; z-index:10; box-shadow:4px 0 12px 4px #111; }
+          .miki-marquee-bar__track { display:flex; align-items:center; white-space:nowrap; will-change:transform; animation:miki-scroll 60s linear infinite; padding-left:60px; }
+          .miki-marquee-bar__track:hover { animation-play-state:paused; }
+          @keyframes miki-scroll { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+          .miki-city { display:inline-flex; align-items:center; gap:10px; white-space:nowrap; }
+          .miki-city__flag { font-size:16px; }
+          .miki-city__name { color:#e8372a; font-size:10px; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; }
+          .miki-city__time { color:#f0ede8; font-size:14px; }
+          .miki-city__weather { color:#999; font-size:12px; }
+          .miki-family-label { color:#e8372a; font-size:10px; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; white-space:nowrap; }
+          .miki-family { display:inline-flex; align-items:center; gap:22px; white-space:nowrap; }
+          .miki-family-link { display:inline-flex; align-items:center; }
+          .miki-family-logo { height:22px; width:auto; max-width:none; object-fit:contain; display:block; opacity:0.92; }
+          .miki-family-logo--soultone { height:31px; }
+          .miki-family-link:hover .miki-family-logo { opacity:1; }
+          .miki-news-label { color:#e8372a; font-size:10px; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; white-space:nowrap; }
+          .miki-news-text { color:#f0ede8; font-size:13px; white-space:nowrap; }
+          .miki-divider { display:inline-block; width:1px; height:20px; background:#333; margin:0 32px; vertical-align:middle; flex-shrink:0; }
+          .miki-sep { color:#e8372a; margin:0 20px; opacity:0.6; font-size:12px; }
+        </style>
 
-    <!-- Without JavaScript this is still an ordinary form posting to Formspree. -->
-    <form id="form" method="POST" action="https://formspree.io/f/xpqgrqvb">
-      <input type="hidden" name="_subject" id="subject" value="Drummer enquiry">
-      <fieldset>
-        <legend>What's it for?</legend>
-        <div class="picks" id="picks">
-          <label><input type="radio" name="for" value="Gig or fill-in" data-k="gig"><span>Gig or fill-in</span></label>
-          <label><input type="radio" name="for" value="Joining a band" data-k="band"><span>Joining a band</span></label>
-          <label><input type="radio" name="for" value="Recording" data-k="recording"><span>Recording</span></label>
-          <label><input type="radio" name="for" value="Lessons" data-k="lessons"><span>Lessons</span></label>
-          <label><input type="radio" name="for" value="Something else" data-k="other"><span>Something else</span></label>
+        <div class="miki-marquee-bar" role="marquee" aria-label="Miki Drummer live info">
+          <div class="miki-marquee-bar__badge">⚪ Live</div>
+          <div class="miki-marquee-bar__track" id="mikiTrack">
+            <span style="color:#444">Loading...</span>
+          </div>
         </div>
-      </fieldset>
-      <div class="grid">
-        <div class="f"><label for="cName">Your name</label>
-          <input id="cName" name="name" type="text" autocomplete="name" required></div>
-        <div class="f"><label for="cEmail">Email</label>
-          <input id="cEmail" name="email" type="email" autocomplete="email" required></div>
-        <div class="f wide"><label for="cMsg">Message</label>
-          <textarea id="cMsg" name="message" required aria-describedby="cHint"></textarea>
-          <p class="hint" id="cHint">Dates, place, style and a link to your music all help.</p></div>
-      </div>
-      <div class="hp" aria-hidden="true">
-        <label for="cCompany">Leave this empty</label>
-        <input id="cCompany" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
-      </div>
-      <button class="btn" type="submit" id="go">Send message</button>
-      <p class="said" id="said" role="status" aria-live="polite"></p>
-    </form>
 
-    <div class="extra">
-      <img class="pic" src="/images/granite/live-01.jpg" alt="Miki playing drums at a show" width="1600" height="1067">
-      <section class="other">
-        <p>I cover live shows and fill-ins around Vancouver, the Lower Mainland and the rest of BC. Fast punk is where my hands go by default, and I play rock, metal and grunge too.</p>
-        <p>Recording works from anywhere: send the song and you get real drums back as separate stems.</p>
-        <p>Faster on Instagram? <a href="https://www.instagram.com/mikibdrummer/" target="_blank" rel="noopener">Message @mikibdrummer</a>.</p>
-        <p>Want one of my bands on your show? <a href="/booking.html">Book Granite or Lift the Anchor</a>.</p>
-      </section>
-    </div>
-  </main>
-
-  <footer>Vancouver, BC · <a href="/">mikidrummer.ca</a> · <a href="/punkbc.html">Punk BC shows</a></footer>
-</div>
-
+        <script>
+        (function () {
+          const CITIES = [
+            { name: 'Vancouver', flag: '🍁', lat: 49.2827, lon: -123.1207, tz: 'America/Vancouver' },
+            { name: 'Ibiza',     flag: '🌴', lat: 38.9067, lon:   1.4206,  tz: 'Europe/Madrid'    }
+          ];
+          const track = document.getElementById('mikiTrack');
+          function getTime(tz) {
+            return new Date().toLocaleString('en-GB', { timeZone:tz, weekday:'short', hour:'2-digit', minute:'2-digit', hour12:false });
+          }
+          async function getWeather(lat, lon, tz) {
+            const r = await fetch('https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&current=temperature_2m,weathercode,windspeed_10m&temperature_unit=celsius&wind_speed_unit=kmh&timezone='+encodeURIComponent(tz));
+            return (await r.json()).current;
+          }
+          function wIcon(c) { if(c===0)return'☀️';if(c<=2)return'🌤️';if(c===3)return'☁️';if(c<=49)return'🌫️';if(c<=57)return'🌦️';if(c<=67)return'🌧️';if(c<=77)return'❄️';if(c<=82)return'🌦️';if(c<=86)return'🌨️';if(c<=99)return'⛈️';return'🌡️'; }
+          function wDesc(c) { if(c===0)return'Clear';if(c<=2)return'Partly cloudy';if(c===3)return'Overcast';if(c<=49)return'Foggy';if(c<=57)return'Drizzle';if(c<=67)return'Rain';if(c<=77)return'Snow';if(c<=82)return'Showers';if(c<=86)return'Snow showers';if(c<=99)return'Thunderstorm';return'—'; }
+          async function fetchNews() {
+            try {
+              const r = await fetch('news.txt?_='+Date.now());
+              const text = await r.text();
+              const entries = []; let current = {};
+              text.split('\n').forEach(function(line) {
+                line = line.trim();
+                if(line.startsWith('Title:')) { if(current.title) entries.push(current); current={title:line.replace('Title:','').trim()}; }
+                else if(line.startsWith('Description:')) { current.desc=line.replace('Description:','').trim(); }
+                else if(line.startsWith('Link:')) { current.link=line.replace('Link:','').trim(); }
+                else if(line.startsWith('Expires:')) { current.expires=line.replace('Expires:','').trim(); }
+              });
+              if(current.title) entries.push(current);
+              // Drop any item whose Expires date (YYYY-MM-DD) has passed.
+              //
+              // This page read only Title and Description. It ignored Link, so
+              // a show with tickets behind it was plain text here while the
+              // home page linked it -- and it ignored Expires, so a gig that
+              // had already happened stayed in the marquee on this page for
+              // good. Same parser as index.html now.
+              var now = Date.now();
+              return entries.filter(function(e) {
+                if(!e.expires) return true;
+                var d = new Date(e.expires+'T23:59:59');
+                return isNaN(d.getTime()) || d.getTime() >= now;
+              });
+            } catch(e) { return []; }
+          }
+          function cityHTML(city, w) {
+            const weather = w ? '<span class="miki-city__weather">'+wIcon(w.weathercode)+' '+wDesc(w.weathercode)+' · '+Math.round(w.temperature_2m)+'°C</span>' : '';
+            return '<span class="miki-city"><span class="miki-city__flag">'+city.flag+'</span><span class="miki-city__name">'+city.name+'</span><span class="miki-city__time" data-tz="'+city.tz+'">'+getTime(city.tz)+'</span>'+weather+'</span>';
+          }
+          function familyHTML() {
+            return '<span class="miki-family"><span class="miki-family-label">Family</span><a class="miki-family-link" href="https://www.soultonecymbals.com/" target="_blank" rel="noopener"><img class="miki-family-logo miki-family-logo--soultone" src="https://www.soultonecymbals.com/sites/default/files/logo.jpg" alt="Soultone Cymbals" title="Soultone Cymbals" referrerpolicy="no-referrer" loading="lazy"></a><a class="miki-family-link" href="https://woodiesdrumsticks.com/" target="_blank" rel="noopener"><img class="miki-family-logo" src="images/woodies-logo.png" alt="Woodies Drumsticks" title="Woodies Drumsticks" referrerpolicy="no-referrer" loading="lazy"></a></span>';
+          }
+          function newsHTML(entries) {
+            if(!entries.length) return '';
+            return entries.map(function(e) {
+              var desc = e.desc && e.desc!=='TBA' ? ' — '+e.desc : '';
+              // Same as index.html: a news item with a Link becomes a link.
+              // This page had an older copy of newsHTML that ignored the Link
+              // field, so a show with tickets behind it was plain text on
+              // three of the four pages that carry the marquee.
+              var text = e.title+desc;
+              var inner = e.link
+                ? '<a class="miki-news-text" href="'+e.link+'" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:3px">'+text+'</a>'
+                : '<span class="miki-news-text">'+text+'</span>';
+              return '<span class="miki-news-label">📰 News</span><span class="miki-sep">▸</span>'+inner;
+            }).join('<span class="miki-sep">◆</span>');
+          }
+          async function build() {
+            const [weathers, newsEntries] = await Promise.all([
+              Promise.all(CITIES.map(function(c){return getWeather(c.lat,c.lon,c.tz).catch(function(){return null;});})),
+              fetchNews()
+            ]);
+            const cities = CITIES.map(function(c,i){return cityHTML(c,weathers[i]);}).join('<span class="miki-divider"></span>');
+            const family = familyHTML();
+            const news = newsHTML(newsEntries);
+            const spacer = news ? '<span class="miki-divider"></span>' : '';
+            const block = cities + '<span class="miki-divider"></span>' + family + spacer + news;
+            const gap = '<span style="display:inline-block;width:50vw"></span>';
+            track.innerHTML = block + gap + block + gap;
+            requestAnimationFrame(function() {
+              var dur = Math.round(track.scrollWidth / 2 / 80);
+              track.style.animationDuration = Math.max(20,dur)+'s';
+            });
+          }
+          build();
+          setInterval(function(){ track.querySelectorAll('[data-tz]').forEach(function(el){ el.textContent=getTime(el.dataset.tz); }); }, 30000);
+          setInterval(build, 10*60*1000);
+        })();
+        </script>
+        <!-- ===================== END MARQUEE BAR ===================== -->
+        <section class="hero about-hero">
+            <div class="container">
+                <div class="row ct-row">
+                    <div class="col-md-6">
+                        <div class="hero-left ct">
+                            <h1 class="main-text">Need a drummer?</h1>
+                            <p class="main-text">Tell me what it's for and when. I'll tell you straight whether I'm the right person for it.</p>
+                            <!-- Without JavaScript this is still an ordinary form posting to Formspree. -->
+                            <form id="form" method="POST" action="https://formspree.io/f/xpqgrqvb">
+                              <input type="hidden" name="_subject" id="subject" value="Drummer enquiry">
+                              <fieldset>
+                                <legend>What's it for?</legend>
+                                <div class="picks" id="picks">
+                                  <label><input type="radio" name="for" value="Gig or fill-in" data-k="gig"><span>Gig or fill-in</span></label>
+                                  <label><input type="radio" name="for" value="Joining a band" data-k="band"><span>Joining a band</span></label>
+                                  <label><input type="radio" name="for" value="Recording" data-k="recording"><span>Recording</span></label>
+                                  <label><input type="radio" name="for" value="Lessons" data-k="lessons"><span>Lessons</span></label>
+                                  <label><input type="radio" name="for" value="Something else" data-k="other"><span>Something else</span></label>
+                                </div>
+                              </fieldset>
+                              <div class="grid">
+                                <div class="f"><label for="cName">Your name</label>
+                                  <input id="cName" name="name" type="text" autocomplete="name" required></div>
+                                <div class="f"><label for="cEmail">Email</label>
+                                  <input id="cEmail" name="email" type="email" autocomplete="email" required></div>
+                                <div class="f wide"><label for="cMsg">Message</label>
+                                  <textarea id="cMsg" name="message" required aria-describedby="cHint"></textarea>
+                                  <p class="hint" id="cHint">Dates, place, style and a link to your music all help.</p></div>
+                              </div>
+                              <div class="hp" aria-hidden="true">
+                                <label for="cCompany">Leave this empty</label>
+                                <input id="cCompany" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+                              </div>
+                              <button class="cta" type="submit" id="go">Send message</button>
+                              <p class="said" id="said" role="status" aria-live="polite"></p>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="hero-right">
+                            <img src="/images/granite/live-01.jpg" alt="Miki playing drums at a show" width="1600" height="1067">
+                        </div>
+                        <div class="ct-more">
+                            <p>I cover live shows and fill-ins around Vancouver, the Lower Mainland and the rest of BC. Fast punk is where my hands go by default, and I play rock, metal and grunge too.</p>
+                            <p>Recording works from anywhere: send the song and you get real drums back as separate stems.</p>
+                            <p>Faster on Instagram? <a href="https://www.instagram.com/mikibdrummer/" target="_blank" rel="noopener">Message @mikibdrummer</a>.</p>
+                            <p>Want one of my bands on your show? <a href="/booking.html">Book Granite or Lift the Anchor</a>.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <footer>
+            <div class="footer-main">
+                <div class="container">
+                    <div class="footer-audio-main">
+                        <div class="audio-player">
+                            <audio id="audio" preload="metadata"></audio>
+                            <div class="thumbnail">
+                                <img id="thumbnail-img" src="/images/player/the-descent-cover.jpg" alt="Cover art" width="170" height="170">
+                            </div>
+                            <div class="controls">
+                                <button type="button" id="prev" class="control-button" aria-label="Previous song"><svg class="ic" aria-hidden="true"><use href="/images/player-icons.svg#prev"></use></svg></button>
+                                <button type="button" id="playPause" class="control-button" aria-label="Play"><svg class="ic" aria-hidden="true"><use href="/images/player-icons.svg#play"></use></svg></button>
+                                <button type="button" id="next" class="control-button" aria-label="Next song"><svg class="ic" aria-hidden="true"><use href="/images/player-icons.svg#next"></use></svg></button>
+                                <input type="range" id="seekBar" value="0" min="0" max="100" step="1" aria-label="Position in the song">
+                                <span id="currentTime">0:00</span>
+                                <span id="duration">0:00</span>
+                                <button type="button" id="playlist" class="control-button" aria-label="Song list" aria-expanded="false" aria-controls="playlist-songs"><svg class="ic" aria-hidden="true"><use href="/images/player-icons.svg#list"></use></svg></button>
+                                <button type="button" id="volume" class="control-button" aria-label="Volume" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="/images/player-icons.svg#vol"></use></svg></button>
+                            </div>
+                            <div class="playlist">
+                                <ul id="playlist-songs"></ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="footer-fine">
+                        <a href="/bands.html">Bands &amp; Projects</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+        <script src="js/bootstrap.min.js"></script>
+        <script src="js/custom.js"></script>
 <script>
 (function () {
   'use strict';
@@ -199,5 +381,7 @@
   });
 })();
 </script>
+    <script src="/js/seasonal.js"></script>
+<script src="/js/seasonal-boot.js"></script>
 </body>
 </html>

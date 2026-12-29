@@ -345,17 +345,14 @@
                     <div class="col-md-6 col-resp">
                         <div class="hero-left">
                             <h1 class="main-text">Miki — Vancouver Drummer</h1>
-                            <p class="pitch">Available for gigs, fill-ins, sessions and bands around BC.</p>
-                            <div class="cta-row">
-                                <a class="cta main" href="/contact.html">Get in touch</a>
-                                <a class="cta" href="/video.html">Watch me play</a>
-                            </div>
+                            <p class="main-text pitch">Available for gigs, fill-ins, sessions and bands around BC.</p>
+                            <h2 class="main-text">About:</h2>
                             <p class="main-text">
                                 Originally from the sun-soaked shores of Ibiza, Spain, and now shaking things up in Vancouver,
                                 Miki has been smashing the drums for over two decades. Starting out in the suburban skate punk scene
                                 of the Balearic Islands, he's now fully plugged into Vancouver's music scene.
                             </p>
-                            <p class="main-text hero-links">Playing now in <a href="/bands.html#lift-the-anchor">Lift the Anchor</a> and <a href="/bands.html#granite">Granite</a>.</p>
+                            <a class="cta" href="/contact.html">Get in touch</a>
                         </div>
                     </div>
                     <div class="col-md-6">
@@ -405,7 +402,7 @@
         -->
         <section class="mk-intro">
           <div class="container">
-            <details class="mk-more" open>
+            <details class="mk-more">
               <summary>More about Miki</summary>
             <div class="mk-grid">
 
@@ -477,10 +474,12 @@
                     font-family:'Space Mono','Courier New',monospace;font-size:14.5px;line-height:1.72;
                     position:relative;z-index:2}
 
-          /* Open by default. It was collapsed because four blocks of prose under a
-             photo-led page felt like too much, but closed it also hid the bands,
-             the services and the videos from anybody who did not go looking.
-             Still a <details>, so it folds away and works with JS off. */
+          /* Collapsed by default: the page is photo-led and sparse, and four
+             blocks of prose sitting open underneath it were too much. <details>
+             rather than a JS toggle because the text stays in the DOM either
+             way -- which is the point, it is there to be crawled -- and this
+             works with JS off and announces its state to a screen reader for
+             free. */
           .mk-more > summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;
             gap:10px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#8a8279;
             font-weight:700;padding:6px 0;transition:color .18s}
@@ -534,20 +533,18 @@
                             </div>
                         </div>
                     </div>
-                    <nav class="footer-fine" aria-label="More on this site">
-                        <a href="/contact.html">Contact</a>
-                        <a href="/bands.html">Bands &amp; Projects</a>
-                        <a href="/booking.html">Book a band</a>
-                        <a href="/tools.html">Free Tools for Bands</a>
-                        <a href="/blog/">Blog</a>
-                        <a href="/drum-game/">Drum Game</a>
-                        <a href="/punk-beat.html">Punk Drum Beat Practice</a>
-                        <a href="/cymbal-designer.html">Cymbal Designer</a>
-                        <a href="/poster.html">Gig Poster Maker</a>
-                        <a href="/story-cutter.html">Story Cutter</a>
-                        <a href="/punkbc.html">Punk BC Shows</a>
+                    <div class="footer-fine">
+                        <a href="/bands.html">Bands &amp; Projects</a> <span aria-hidden="true">·</span>
+                        <a href="/tools.html">Free Tools for Bands</a> <span aria-hidden="true">·</span>
+                        <a href="/blog/">Blog</a> <span aria-hidden="true">·</span>
+                        <a href="/drum-game/">Drum Game</a> <span aria-hidden="true">·</span>
+                        <a href="/punk-beat.html">Punk Drum Beat Practice</a> <span aria-hidden="true">·</span>
+                        <a href="/cymbal-designer.html">Cymbal Designer</a> <span aria-hidden="true">·</span>
+                        <a href="/poster.html">Gig Poster Maker</a> <span aria-hidden="true">·</span>
+                        <a href="/story-cutter.html">Story Cutter</a> <span aria-hidden="true">·</span>
+                        <a href="/punkbc.html">Punk BC Shows</a> <span aria-hidden="true">·</span>
                         <a href="/shows/vancouver-punk-shows.html">Vancouver punk shows</a>
-                    </nav>
+                    </div>
                 </div>
             </div>
         </footer>

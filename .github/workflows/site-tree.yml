@@ -30,7 +30,7 @@ jobs:
 
       # The video page is baked from videos.json, which the admin page edits.
       # Doing it here means a new featured video shows up without a person.
-      - name: Bake the video cards
+      - name: Bake the videos
         run: python3 tools/build_videos.py
 
       - name: Draw it
