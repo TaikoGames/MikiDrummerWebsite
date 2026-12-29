@@ -91,6 +91,22 @@
       "by": "auto"
     },
     {
+      "band": "Acephalix, Sulfuric Cautery, Blood Encoffinate",
+      "checked": "2026-12-29",
+      "email": "",
+      "email_source": "",
+      "instagram": "",
+      "profiles": [
+        {
+          "name": "Bandcamp",
+          "url": "https://acephalixsulfuriccauterybloodencoffinate.bandcamp.com/",
+          "found": "form"
+        }
+      ],
+      "note": "Found automatically; no address published.",
+      "by": "auto"
+    },
+    {
       "band": "Aemia",
       "checked": "2026-09-26",
       "email": "",
@@ -504,6 +520,22 @@
       "note": "Found automatically; no address published.",
       "by": "auto",
       "instagram": ""
+    },
+    {
+      "band": "Beast In Black, Gloryhammer",
+      "checked": "2026-12-29",
+      "email": "",
+      "email_source": "",
+      "instagram": "",
+      "profiles": [
+        {
+          "name": "Bandcamp",
+          "url": "https://beastinblackgloryhammer.bandcamp.com/",
+          "found": "form"
+        }
+      ],
+      "note": "Found automatically; no address published.",
+      "by": "auto"
     },
     {
       "band": "Beastie",
@@ -2765,7 +2797,7 @@
     },
     {
       "band": "Illumishade",
-      "checked": "2026-11-13",
+      "checked": "2026-12-29",
       "email": "",
       "email_source": "",
       "instagram": "illumishade_official",
@@ -3958,7 +3990,7 @@
     },
     {
       "band": "NiNi",
-      "checked": "2026-11-13",
+      "checked": "2026-12-29",
       "email": "",
       "email_source": "",
       "instagram": "",
