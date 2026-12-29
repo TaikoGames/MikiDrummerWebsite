@@ -757,3 +757,12 @@ footer {
 .reading .hero-right:has(img.kit) {
     background: radial-gradient(closest-side, rgba(232, 55, 42, .34), rgba(232, 55, 42, .1) 60%, transparent);
 }
+.kit-fig { margin: 0; width: 100%; text-align: center; }
+.kit-fig figcaption {
+    padding-top: 22px;
+    font-family: 'Kiln Sans', sans-serif;
+    font-size: 22px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #ffffff;
+}
