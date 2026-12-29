@@ -747,3 +747,13 @@ footer {
     .thumbnail .vinyl { width: 130px; margin: 0 auto; }
 }
 @media (prefers-reduced-motion: reduce) { .thumbnail .disc { animation: none; } }
+
+/* The drum photo: cut out of its white box and lit like it is on a stage. */
+.reading .hero-right img.kit {
+    border: 0;
+    border-radius: 0;
+    filter: drop-shadow(0 0 1px rgba(255, 255, 255, .55)) drop-shadow(0 0 26px rgba(232, 55, 42, .6));
+}
+.reading .hero-right:has(img.kit) {
+    background: radial-gradient(closest-side, rgba(232, 55, 42, .34), rgba(232, 55, 42, .1) 60%, transparent);
+}
