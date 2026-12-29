@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="/js/track.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Miki — Drummer for Hire in Vancouver, BC</title>
+<meta name="description" content="Need a drummer in Vancouver or anywhere in BC? Message Miki about gigs, fill-ins, joining a band, recording drums for a song, or lessons.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.mikidrummer.ca/contact.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_CA">
+<meta property="og:site_name" content="Miki Drummer">
+<meta property="og:url" content="https://www.mikidrummer.ca/contact.html">
+<meta property="og:title" content="Need a drummer in Vancouver?">
+<meta property="og:description" content="Gigs, fill-ins, bands, recording and lessons. Send Miki a message.">
+<meta property="og:image" content="https://www.mikidrummer.ca/images/miki-drummer-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Miki playing drums live in Vancouver">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Need a drummer in Vancouver?">
+<meta name="twitter:description" content="Gigs, fill-ins, bands, recording and lessons. Send Miki a message.">
+<meta name="twitter:image" content="https://www.mikidrummer.ca/images/miki-drummer-share.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ContactPage",
+      "name": "Contact Miki, drummer in Vancouver",
+      "url": "https://www.mikidrummer.ca/contact.html",
+      "about": {
+        "@type": "Person",
+        "name": "Miki Drummer",
+        "jobTitle": "Drummer",
+        "url": "https://www.mikidrummer.ca/",
+        "address": { "@type": "PostalAddress", "addressLocality": "Vancouver", "addressRegion": "BC", "addressCountry": "CA" },
+        "sameAs": ["https://www.instagram.com/mikibdrummer/", "https://www.youtube.com/@MikiDrummerBC", "https://www.tiktok.com/@mikibdrummer"]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.mikidrummer.ca/" },
+        { "@type": "ListItem", "position": 2, "name": "Contact", "item": "https://www.mikidrummer.ca/contact.html" }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="96x96" href="/images/icon-96.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png">
+<link rel="apple-touch-icon" href="/images/icon-180.png">
+<link rel="preload" href="/fonts/KilnSansRegular.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face { font-family: 'Kiln'; src: url('/fonts/KilnSansRegular.woff2') format('woff2'); font-display: swap; }
+  :root { --bg: #0b0908; --line: #3a3432; --field: #050404; --mid: #cfc9c5; --dim: #a39c97; --fg: #fff; --hot: #e8372a; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--fg); font: 17px/1.55 "Helvetica Neue", system-ui, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; padding: 16px 0; font-size: 15px; }
+  .top a { color: var(--mid); text-decoration: none; padding: 10px 0; }
+  .top a:hover { color: var(--fg); text-decoration: underline; text-underline-offset: 4px; }
+  .top div { display: flex; gap: 22px; }
+  h1, h2 { font-family: 'Kiln', "Arial Narrow", system-ui, sans-serif; font-weight: 400; letter-spacing: 2px; line-height: 1; text-wrap: balance; }
+  h1 { font-size: clamp(46px, 10vw, 84px); }
+  h2 { font-size: 31px; margin-bottom: 12px; }
+  /* On a phone the form comes straight after the headline, and the picture and
+     the small print after that. */
+  .cols { display: grid; gap: 30px; padding: 22px 0 60px; }
+  .lede { color: var(--mid); font-size: 19px; margin: 14px 0 0; max-width: 40ch; }
+  .pic { width: 100%; height: auto; border-radius: 4px; display: block; }
+  @media (min-width: 900px) { .cols { grid-template: "intro form" auto "extra form" 1fr / minmax(0, 1fr) minmax(0, 1.08fr); gap: 30px 64px; padding-top: 40px; }
+    .intro { grid-area: intro; } form { grid-area: form; } .extra { grid-area: extra; } }
+
+  fieldset { border: 0; min-width: 0; }
+  legend, .f label { display: block; font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+  .picks { display: flex; flex-wrap: wrap; gap: 9px; }
+  .picks label { position: relative; }
+  .picks input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
+  .picks span { display: flex; align-items: center; min-height: 48px; padding: 0 16px; border: 1px solid #6a625e; border-radius: 4px; }
+  .picks input:hover + span { border-color: #fff; }
+  .picks input:checked + span { background: #fff; color: #000; border-color: #fff; font-weight: 600; }
+  .picks input:focus-visible + span { outline: 3px solid var(--hot); outline-offset: 2px; }
+  .grid { display: grid; gap: 18px; margin-top: 22px; }
+  @media (min-width: 520px) { .grid { grid-template-columns: 1fr 1fr; } .wide { grid-column: 1 / -1; } }
+  .f input, .f textarea { font: inherit; width: 100%; color: var(--fg); background: var(--field); border: 1px solid #6a625e; border-radius: 4px;
+      padding: 0 14px; height: 52px; color-scheme: dark; }
+  .f textarea { height: auto; min-height: 140px; padding: 13px 14px; resize: vertical; display: block; }
+  .f :is(input, textarea):focus { outline: 2px solid var(--hot); outline-offset: 1px; border-color: var(--hot); }
+  .hint { color: var(--dim); font-size: 15px; margin-top: 7px; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 56px; margin-top: 20px; padding: 14px 20px; border: 0; border-radius: 4px;
+         background: var(--hot); color: #fff; font: 700 18px/1.2 "Helvetica Neue", system-ui, Arial, sans-serif; cursor: pointer; text-decoration: none; }
+  .btn:hover { background: #fff; color: #a5170d; }
+  .btn:disabled { opacity: .6; cursor: default; }
+  .btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .said { margin-top: 14px; min-height: 1.5em; }
+  .said.ok { color: #86d9a0; } .said.err { color: #ffa99c; }
+  .other { margin-top: 26px; }
+  .other p { color: var(--mid); }
+  .other p + p { margin-top: 10px; }
+  .other a { text-decoration-color: var(--hot); text-underline-offset: 4px; }
+  footer { border-top: 1px solid var(--line); padding: 24px 0 44px; color: var(--dim); font-size: 15px; }
+  footer a { color: var(--mid); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top" aria-label="Site">
+    <a href="/">mikidrummer.ca</a>
+    <div><a href="/video.html">Videos</a><a href="/bands.html">Bands</a><a href="/services.html">Services</a></div>
+  </nav>
+
+  <main class="cols">
+    <div class="intro">
+      <h1>Need a drummer?</h1>
+      <p class="lede">Tell me what it's for and when. I'll tell you straight whether I'm the right person for it.</p>
+    </div>
+
+    <!-- Without JavaScript this is still an ordinary form posting to Formspree. -->
+    <form id="form" method="POST" action="https://formspree.io/f/xpqgrqvb">
+      <input type="hidden" name="_subject" id="subject" value="Drummer enquiry">
+      <fieldset>
+        <legend>What's it for?</legend>
+        <div class="picks" id="picks">
+          <label><input type="radio" name="for" value="Gig or fill-in" data-k="gig"><span>Gig or fill-in</span></label>
+          <label><input type="radio" name="for" value="Joining a band" data-k="band"><span>Joining a band</span></label>
+          <label><input type="radio" name="for" value="Recording" data-k="recording"><span>Recording</span></label>
+          <label><input type="radio" name="for" value="Lessons" data-k="lessons"><span>Lessons</span></label>
+          <label><input type="radio" name="for" value="Something else" data-k="other"><span>Something else</span></label>
+        </div>
+      </fieldset>
+      <div class="grid">
+        <div class="f"><label for="cName">Your name</label>
+          <input id="cName" name="name" type="text" autocomplete="name" required></div>
+        <div class="f"><label for="cEmail">Email</label>
+          <input id="cEmail" name="email" type="email" autocomplete="email" required></div>
+        <div class="f wide"><label for="cMsg">Message</label>
+          <textarea id="cMsg" name="message" required aria-describedby="cHint"></textarea>
+          <p class="hint" id="cHint">Dates, place, style and a link to your music all help.</p></div>
+      </div>
+      <div class="hp" aria-hidden="true">
+        <label for="cCompany">Leave this empty</label>
+        <input id="cCompany" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+      </div>
+      <button class="btn" type="submit" id="go">Send message</button>
+      <p class="said" id="said" role="status" aria-live="polite"></p>
+    </form>
+
+    <div class="extra">
+      <img class="pic" src="/images/granite/live-01.jpg" alt="Miki playing drums at a show" width="1600" height="1067">
+      <section class="other">
+        <p>I cover live shows and fill-ins around Vancouver, the Lower Mainland and the rest of BC. Fast punk is where my hands go by default, and I play rock, metal and grunge too.</p>
+        <p>Recording works from anywhere: send the song and you get real drums back as separate stems.</p>
+        <p>Faster on Instagram? <a href="https://www.instagram.com/mikibdrummer/" target="_blank" rel="noopener">Message @mikibdrummer</a>.</p>
+        <p>Want one of my bands on your show? <a href="/booking.html">Book Granite or Lift the Anchor</a>.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer>Vancouver, BC · <a href="/">mikidrummer.ca</a> · <a href="/punkbc.html">Punk BC shows</a></footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $('form'), said = $('said'), go = $('go');
+  // A link can say what it is about: /contact.html?for=gig
+  var want = (/[?&]for=([a-z]+)/i.exec(location.search) || [])[1];
+  var pre = want && document.querySelector('#picks input[data-k="' + want.toLowerCase() + '"]');
+  if (pre) pre.checked = true;
+
+  function say(text, kind) { said.textContent = text; said.className = 'said' + (kind ? ' ' + kind : ''); }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var about = form.elements['for'].value || 'not said', was = go.textContent;
+    var instead = 'Message @mikibdrummer on Instagram instead.';
+    $('subject').value = 'Drummer enquiry' + (about === 'not said' ? '' : ': ' + about);
+    say(''); go.disabled = true; go.textContent = 'Sending…';
+    fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) })
+      .then(function (r) {
+        go.disabled = false; go.textContent = was;
+        if (!r.ok) { say('That did not send. ' + instead, 'err'); return; }
+        form.reset();
+        say("Sent, thanks. I'll get back to you by email.", 'ok');
+        // What it was about, never who: see js/track.js.
+        if (window.Track) Track.ev('contact_sent', { about: about });
+      }).catch(function () {
+        go.disabled = false; go.textContent = was;
+        say('No connection. ' + instead, 'err');
+      });
+  });
+})();
+</script>
+</body>
+</html>

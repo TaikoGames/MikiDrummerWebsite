@@ -12,14 +12,16 @@
         <meta property="og:url" content="https://www.mikidrummer.ca/about.html">
         <meta property="og:title" content="About – Miki Drummer | Vancouver Drummer from Ibiza">
         <meta property="og:description" content="20+ years behind the kit. Originally from Ibiza, now based in Vancouver. Sessions, lessons, and live performances.">
-        <meta property="og:image" content="https://www.mikidrummer.ca/images/miki-drummer-live-vancouver.png">
+        <meta property="og:image" content="https://www.mikidrummer.ca/images/miki-drummer-share.jpg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:image:alt" content="Miki playing drums live in Vancouver">
         <meta property="og:site_name" content="Miki Drummer">
         <meta name="twitter:card" content="summary_large_image">
         <meta name="twitter:title" content="About – Miki Drummer | Vancouver Drummer from Ibiza">
         <meta name="twitter:description" content="20+ years behind the kit. Originally from Ibiza, now based in Vancouver.">
-        <meta name="twitter:image" content="https://www.mikidrummer.ca/images/miki-drummer-live-vancouver.png">
-        <!-- Include FontAwesome for icons -->
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+        <meta name="twitter:image" content="https://www.mikidrummer.ca/images/miki-drummer-share.jpg">
+        <link rel="preload" href="/fonts/KilnSansRegular.woff2" as="font" type="font/woff2" crossorigin>
         <link rel="stylesheet" href="css/bootstrap.min.css">
         <link rel="stylesheet" href="css/style.css">
         <link rel="stylesheet" href="css/responsive.css">
@@ -38,6 +40,9 @@
                     <a class="navbar-brand" href="index.html">
                         <img src="images/brand.png" alt="Miki Drummer">
                     </a>
+                    <a class="nav-ig d-lg-none" href="https://www.instagram.com/mikibdrummer/" target="_blank" rel="noopener">
+                        <img src="/images/instagram.png" alt="Miki Drummer on Instagram" width="20" height="20">
+                    </a>
                     <button
                         class="navbar-toggler"
                         type="button"
@@ -53,16 +58,11 @@
                     </button>
                     <div class="collapse navbar-collapse" id="navbarSupportedContent">
                         <ul class="navbar-nav m-auto mb-2 mb-lg-0">
-                            <li class="nav-item">
-                                <a class="nav-link active" href="about.html">About</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link active" aria-current="page" href="video.html">Videos</a>
-                                <!-- Active link -->
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="services.html">Services</a>
-                            </li>
+                            <li class="nav-item"><a class="nav-link" href="/about.html">About</a></li>
+                            <li class="nav-item"><a class="nav-link" href="/video.html">Videos</a></li>
+                            <li class="nav-item"><a class="nav-link" href="/bands.html">Bands</a></li>
+                            <li class="nav-item"><a class="nav-link" href="/services.html">Services</a></li>
+                            <li class="nav-item"><a class="nav-link" href="/contact.html">Contact</a></li>
                         </ul>
                         <div class="nav-social">
                             <ul>
@@ -213,62 +213,51 @@
                 <div class="row">
                     <div class="col-md-6 col-resp">
                         <div class="hero-left">
-                            <h2 class="main-text">About:</h2>
+                            <h1 class="main-text">About Miki</h1>
+                            <p class="pitch">A punk drummer from Ibiza, now in Vancouver.</p>
                             <p class="main-text">
-                                Originally from the sun-soaked shores of Ibiza, Spain, and now shaking things up in Vancouver, 
-                                Miki has been smashing the drums for over two decades. Starting out in the suburban skate punk scene 
-                                of the Balearic Islands, he’s now fully plugged into Vancouver's music scene.
+                                I started out in the skate punk scene of the Balearic Islands and I've been
+                                behind a kit for more than twenty years. These days I play punk, metal and
+                                grunge around BC, and record drums for people anywhere.
                             </p>
-                            <ol>
-                                
-                            </ol>
+                            <div class="cta-row about-cta">
+                                <a class="cta main" href="/contact.html">Get in touch</a>
+                                <a class="cta" href="/video.html">Watch me play</a>
+                            </div>
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div class="hero-right">
-                            <img src="images/miki-drummer-live-vancouver.png" alt="Miki Drummer performing live">
-                            <div class="text-box">
-                                <p class="main-text">
-                                   
-                                </p>
-                            </div>
+                            <img src="images/miki-drummer-live-vancouver.png" alt="Miki behind the kit at a show" width="500" height="500">
                         </div>
                     </div>
                 </div>
-                <div class="live-overlay">
-                    <div class="overlay-content">
-                        <div class="video-main">
-                          <iframe id="youtubeFrame" width="100%" height="495"
-      title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-      referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+        </section>
 
-  <script>
-      // Function to fetch YouTube URL from JSON file
-      async function loadYouTubeURL() {
-          try {
-              // Fetching the JSON file
-              const response = await fetch('youtubeurl.json');
-
-              // Parsing the JSON data
-              const data = await response.json();
-
-              // Getting the iframe element
-              const iframe = document.getElementById('youtubeFrame');
-
-              // Setting the src attribute of the iframe to the URL from JSON
-              iframe.src = data.youtube_url;
-          } catch (error) {
-              console.error('Error loading YouTube URL:', error);
-          }
-      }
-
-      // Load the YouTube URL when the page loads
-      window.onload = loadYouTubeURL;
-  </script>
-                        </div>
-                      <a href="#" class="close-overlay"><img src="images/close-icon.png" alt=""></a>
-                    </div>
-                  </div>
+        <section class="facts">
+            <div class="container">
+                <div>
+                    <h2 class="main-text">Bands</h2>
+                    <ul class="fact-list">
+                        <li><a href="/bands.html#lift-the-anchor">Lift the Anchor</a><span>Now · punk rock · Vancouver</span></li>
+                        <li><a href="/bands.html#granite">Granite</a><span>Now · metal and grunge · Vancouver</span></li>
+                        <li><a href="/bands.html#bound-by-none">Bound By None</a><span>Before · punk rock · Vancouver</span></li>
+                        <li><a href="/bands.html#dead-fast">Dead Fast</a><span>Before · punk rock · Vancouver</span></li>
+                        <li><a href="/bands.html#diera">Diera</a><span>Before · punk rock · Barcelona</span></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2 class="main-text">What I do</h2>
+                    <ul class="fact-list">
+                        <li><a href="/contact.html?for=gig">Live shows and fill-ins</a><span>Vancouver, the Lower Mainland, around BC</span></li>
+                        <li><a href="/services.html#remote-recording">Remote drum recording</a><span>Real drums, separate stems, anywhere</span></li>
+                        <li><a href="/services.html#arranging">Writing drum parts</a><span>For songs that have none yet</span></li>
+                        <li><a href="/services.html#in-person-lessons">Drum lessons</a><span>Online or in person</span></li>
+                    </ul>
+                    <h2 class="main-text">What I play</h2>
+                    <p>A PDP Pacific kit, <a href="https://www.soultonecymbals.com/" target="_blank" rel="noopener">Soultone cymbals</a> and <a href="https://woodiesdrumsticks.com/" target="_blank" rel="noopener">Woodies drumsticks</a>.</p>
+                </div>
             </div>
         </section>
         <footer>
@@ -276,98 +265,67 @@
                 <div class="container">
                     <div class="footer-audio-main">
                         <div class="audio-player">
-                            <audio id="audio"></audio>
+                            <audio id="audio" preload="metadata"></audio>
                             <div class="thumbnail">
-                                <img id="thumbnail-img" src="images/dead-fast-second-nature-cover.png" alt="Song Thumbnail">
+                                <img id="thumbnail-img" src="/images/player/the-descent-cover.jpg" alt="Cover art" width="170" height="170">
                             </div>
                             <div class="controls">
-                                <button id="prev" class="control-button">
-                                    <i class="fas fa-backward"></i>
-                                </button>
-                                <button id="playPause" class="control-button">
-                                    <i class="fas fa-play"></i>
-                                </button>
-                                <button id="next" class="control-button">
-                                    <i class="fas fa-forward"></i>
-                                </button>
-                                <input
-                                    type="range"
-                                    id="seekBar"
-                                    value="0"
-                                    min="0"
-                                    max="100"
-                                    step="1"
-                                >
+                                <button type="button" id="prev" class="control-button" aria-label="Previous song"><svg class="ic" aria-hidden="true"><use href="/images/player-icons.svg#prev"></use></svg></button>
+                                <button type="button" id="playPause" class="control-button" aria-label="Play"><svg class="ic" aria-hidden="true"><use href="/images/player-icons.svg#play"></use></svg></button>
+                                <button type="button" id="next" class="control-button" aria-label="Next song"><svg class="ic" aria-hidden="true"><use href="/images/player-icons.svg#next"></use></svg></button>
+                                <input type="range" id="seekBar" value="0" min="0" max="100" step="1" aria-label="Position in the song">
                                 <span id="currentTime">0:00</span>
                                 <span id="duration">0:00</span>
-                                <button id="playlist" class="control-button">
-                                    <i class="fas fa-list"></i>
-                                </button>
-                                <button id="volume" class="control-button">
-                                    <i class="fas fa-volume-up"></i>
-                                </button>
+                                <button type="button" id="playlist" class="control-button" aria-label="Song list" aria-expanded="false" aria-controls="playlist-songs"><svg class="ic" aria-hidden="true"><use href="/images/player-icons.svg#list"></use></svg></button>
+                                <button type="button" id="volume" class="control-button" aria-label="Volume" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="/images/player-icons.svg#vol"></use></svg></button>
                             </div>
                             <div class="playlist">
-                                <ul id="playlist-songs">
-                                    <li data-src="audio/Cornered Demo - Lift The Anchor.mp3" data-thumbnail="images/lift-the-anchor/cornered-single-cover.jpg" class="active">Cornered Demo - Lift The Anchor</li>
-                                    <li data-src="audio/audio2.mp3" data-thumbnail="images/dead-fast-second-nature-cover-square.jpg">Song 2</li>
-                                    <li data-src="audio/LandSea.mp3" data-thumbnail="images/dead-fast-second-nature-cover.jpg">Song 3</li>
-                                    <li data-src="audio/04 - Skamen.mp3" data-thumbnail="images/dead-fast-second-nature-cover-alt.jpg">Song 4</li>
-
+                                <ul id="playlist-songs"></ul>
                             </div>
                         </div>
                     </div>
-                    <div class="footer-fine" style="text-align:center;padding:14px 0 2px;font-size:11px;letter-spacing:0.06em">
-                        <a href="/bands.html" style="color:#555;text-decoration:none">Bands &amp; Projects</a>
-                    </div>
+                    <nav class="footer-fine" aria-label="More on this site">
+                        <a href="/contact.html">Contact</a>
+                        <a href="/bands.html">Bands &amp; Projects</a>
+                        <a href="/booking.html">Book a band</a>
+                        <a href="/tools.html">Free Tools for Bands</a>
+                        <a href="/blog/">Blog</a>
+                    </nav>
                 </div>
             </div>
         </footer>
+        <!-- Shown while a stream is on, like the home page. The player is only
+             loaded then. -->
+        <div class="live-overlay" style="display:none">
+            <div class="overlay-content">
+                <div class="video-main">
+                    <iframe id="youtubeFrame" width="100%" height="495" title="Miki live on YouTube"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+                <a href="#" class="close-overlay"><img src="images/close-icon.png" alt="Close"></a>
+            </div>
+        </div>
         <script src="js/bootstrap.min.js"></script>
         <script src="js/custom.js"></script>
+        <script>
+        (function () {
+            var overlay = document.querySelector('.live-overlay'), frame = document.getElementById('youtubeFrame');
+            fetch('config.json?_=' + Date.now()).then(function (r) { return r.json(); }).then(function (c) {
+                if (c.showOverlay !== 'yes' || (c.overlayUntil && new Date() >= new Date(c.overlayUntil))) return;
+                return fetch('youtubeurl.json').then(function (r) { return r.json(); }).then(function (y) {
+                    frame.src = y.youtube_url;
+                    overlay.style.display = 'flex';
+                });
+            }).catch(function (e) { console.error('Live overlay:', e); });
+            document.querySelector('.close-overlay').addEventListener('click', function (e) {
+                e.preventDefault();
+                overlay.style.display = 'none';
+                frame.removeAttribute('src');
+            });
+        })();
+        </script>
     <script src="/js/seasonal.js"></script>
 <script src="/js/seasonal-boot.js"></script>
 </body>
 </html>
-
-
-<script type="text/javascript">
-// Function to show or hide the overlay based on config value
-function toggleOverlay(showOverlay) {
-  var overlay = document.querySelector('.live-overlay');
-  if (showOverlay === "yes") {
-      overlay.style.display = "flex";  // Show the overlay
-  } else {
-      overlay.style.display = "none";  // Hide the overlay
-  }
-}
-
-// Fetch the configuration from the JSON file
-fetch('config.json')
-  .then(response => response.json())
-  .then(data => {
-      toggleOverlay(data.showOverlay); // Call the function with the value from the JSON file
-  })
-  .catch(error => console.error('Error fetching the configuration:', error));
-
-// Event listener to close the overlay when the close button is clicked
-document.querySelector('.close-overlay').addEventListener('click', function(event) {
-  event.preventDefault();
-  document.querySelector('.live-overlay').style.display = "none"; // Hide overlay when clicked
-});
-
-// Optional: Show overlay again on button click
-document.getElementById('showOverlay').addEventListener('click', function() {
-  document.querySelector('.live-overlay').style.display = "flex";  // Show overlay when button clicked
-});
-
-</script>
-
-
-<style media="screen">
-.live-overlay {
-  display: none; /* Initially hide the overlay */
-
-}
-
-</style>

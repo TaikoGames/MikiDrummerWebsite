@@ -28,6 +28,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # The video page is baked from videos.json, which the admin page edits.
+      # Doing it here means a new featured video shows up without a person.
+      - name: Bake the video cards
+        run: python3 tools/build_videos.py
+
       - name: Draw it
         run: python3 tools/build_site_tree.py
 
@@ -36,7 +41,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add site-tree.html
+          git add site-tree.html video.html
           if git diff --cached --quiet; then
             echo "nothing moved"
             exit 0

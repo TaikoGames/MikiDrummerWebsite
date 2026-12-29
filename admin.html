@@ -880,10 +880,10 @@
     if ($('fvSelect').value === '__new__') {
       const id = ytId($('fvLink').value);
       if (!id) { msg(el, 'Paste a YouTube link or 11-character ID.', 'err'); return; }
-      pick = { id, title:$('fvTitle').value.trim() || 'Featured video' };
+      pick = allVideos().find(v => v.id === id) || { id, title:$('fvTitle').value.trim() || 'Featured video' };
     } else pick = allVideos().find(v => v.id === $('fvSelect').value);
     if (!pick) return;
-    const out = { featured:{ id:pick.id, title:pick.title }, sidebar:allVideos().filter(v => v.id !== pick.id).map(v => ({ id:v.id, title:v.title })) };
+    const out = { featured:pick, sidebar:allVideos().filter(v => v.id !== pick.id) };   // whole records: the date, length and kind go with them
     msg(el, 'Saving…');
     try { await saveText('videos.json', JSON.stringify(out, null, 2) + '\n', 'Set featured video: ' + pick.title);
       videos = out; renderFv(); $('fvLink').value = ''; $('fvTitle').value = ''; msg(el, 'Saved ✓', 'ok'); toast('Featured video saved', 'ok'); }

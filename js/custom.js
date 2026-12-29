@@ -28,11 +28,31 @@ const playPauseButton = document.getElementById('playPause');
 const seekBar = document.getElementById('seekBar');
 const currentTimeDisplay = document.getElementById('currentTime');
 const durationDisplay = document.getElementById('duration');
-const playPauseIcon = playPauseButton.querySelector('i');
 const nextButton = document.getElementById('next');
 const prevButton = document.getElementById('prev');
 const thumbnailImg = document.getElementById('thumbnail-img');
 const playlistContainer = document.getElementById('playlist-songs');
+
+// Icons live in one small file instead of a 255 KB icon font.
+function setIcon(button, name) {
+    button.querySelector('use').setAttribute('href', '/images/player-icons.svg#' + name);
+}
+
+function showPlaying(on) {
+    setIcon(playPauseButton, on ? 'pause' : 'play');
+    playPauseButton.setAttribute('aria-label', on ? 'Pause' : 'Play');
+}
+
+// The covers are up to 1200px for the jukebox and shown at 110-170px here, so
+// the footer asks for a 340px copy. A new song has none until somebody makes
+// one, and then the full cover is used, which is what always happened.
+function showCover(src) {
+    if (!src) return;
+    const small = /^(data:|https?:)/.test(src) ? src
+        : '/images/player/' + src.split('/').pop().replace(/\.[a-z]+$/i, '') + '.jpg';
+    thumbnailImg.onerror = () => { thumbnailImg.onerror = null; thumbnailImg.src = src; };
+    thumbnailImg.src = small;
+}
 
 let songs = [];
 let currentSongIndex = 0;
@@ -54,14 +74,10 @@ function changeSong(index, shouldPlay = true) {
     if (index >= 0 && index < songs.length) {
         currentSongIndex = index;
         audio.src = songs[index].src;
-        thumbnailImg.src = songs[index].thumbnail;
+        showCover(songs[index].thumbnail);
         updatePlaylistUI();
-        if (shouldPlay && userHasInteracted) {
-            audio.play();
-            playPauseIcon.className = 'fas fa-pause';
-        } else {
-            playPauseIcon.className = 'fas fa-play';
-        }
+        if (shouldPlay && userHasInteracted) audio.play();
+        showPlaying(shouldPlay && userHasInteracted);
     }
 }
 
@@ -81,8 +97,8 @@ function buildPlaylist(data) {
     });
     // Load first song
     audio.src = songs[0].src;
-    thumbnailImg.src = songs[0].thumbnail;
-    playPauseIcon.className = 'fas fa-play';
+    showCover(songs[0].thumbnail);
+    showPlaying(false);
 }
 
 // Load playlist from JSON
@@ -96,10 +112,10 @@ playPauseButton.addEventListener('click', () => {
     userHasInteracted = true;
     if (audio.paused) {
         audio.play();
-        playPauseIcon.className = 'fas fa-pause';
+        showPlaying(true);
     } else {
         audio.pause();
-        playPauseIcon.className = 'fas fa-play';
+        showPlaying(false);
     }
 });
 
@@ -121,7 +137,6 @@ prevButton.addEventListener('click', () => changeSong(currentSongIndex - 1, user
 
 // ===================== VOLUME SLIDER =====================
 const volumeButton = document.getElementById('volume');
-const volumeIcon = volumeButton.querySelector('i');
 
 const volumeSlider = document.createElement('input');
 volumeSlider.type = 'range';
@@ -130,22 +145,18 @@ volumeSlider.min = 0;
 volumeSlider.max = 1;
 volumeSlider.step = 0.01;
 volumeSlider.value = 1;
+volumeSlider.setAttribute('aria-label', 'Volume');
 volumeSlider.style.cssText = 'width:80px; margin:0 8px; display:none; accent-color:#fff;';
 volumeButton.parentNode.insertBefore(volumeSlider, volumeButton.nextSibling);
 
 volumeButton.addEventListener('click', () => {
     volumeSlider.style.display = volumeSlider.style.display === 'none' ? 'inline-block' : 'none';
+    volumeButton.setAttribute('aria-expanded', String(volumeSlider.style.display !== 'none'));
 });
 
 volumeSlider.addEventListener('input', () => {
     audio.volume = volumeSlider.value;
-    if (audio.volume === 0) {
-        volumeIcon.className = 'fas fa-volume-mute';
-    } else if (audio.volume < 0.5) {
-        volumeIcon.className = 'fas fa-volume-down';
-    } else {
-        volumeIcon.className = 'fas fa-volume-up';
-    }
+    setIcon(volumeButton, audio.volume === 0 ? 'mute' : audio.volume < 0.5 ? 'low' : 'vol');
 });
 
 // ===================== PLAYLIST TOGGLE =====================
@@ -154,4 +165,5 @@ const playlistEl = document.querySelector('.playlist');
 
 playlistButton.addEventListener('click', () => {
     playlistEl.style.display = playlistEl.style.display === 'block' ? 'none' : 'block';
+    playlistButton.setAttribute('aria-expanded', String(playlistEl.style.display === 'block'));
 });

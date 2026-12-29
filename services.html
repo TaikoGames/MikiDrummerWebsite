@@ -77,8 +77,7 @@
           }
         }
         </script>
-
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+        <link rel="preload" href="/fonts/KilnSansRegular.woff2" as="font" type="font/woff2" crossorigin>
         <link rel="stylesheet" href="css/bootstrap.min.css">
         <link rel="stylesheet" href="css/style.css">
         <link rel="stylesheet" href="css/responsive.css">
@@ -164,7 +163,11 @@
                     <a class="navbar-brand" href="index.html">
                         <img src="images/brand.png" alt="">
                     </a>
-                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    <a class="nav-ig d-lg-none" href="https://www.instagram.com/mikibdrummer/" target="_blank" rel="noopener">
+                        <img src="/images/instagram.png" alt="Miki Drummer on Instagram" width="20" height="20">
+                    </a>
+                    <button
+                        class="navbar-toggler" type="button" data-bs-toggle="collapse"
                         data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
                         aria-expanded="false" aria-label="Toggle navigation">
                         <span class="navbar-toggler-icon"></span>
@@ -173,9 +176,11 @@
                     </button>
                     <div class="collapse navbar-collapse" id="navbarSupportedContent">
                         <ul class="navbar-nav m-auto mb-2 mb-lg-0">
-                            <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
-                            <li class="nav-item"><a class="nav-link" href="video.html">Videos</a></li>
-                            <li class="nav-item"><a class="nav-link active" href="services.html">Services</a></li>
+                            <li class="nav-item"><a class="nav-link" href="/about.html">About</a></li>
+                            <li class="nav-item"><a class="nav-link" href="/video.html">Videos</a></li>
+                            <li class="nav-item"><a class="nav-link" href="/bands.html">Bands</a></li>
+                            <li class="nav-item"><a class="nav-link" href="/services.html">Services</a></li>
+                            <li class="nav-item"><a class="nav-link" href="/contact.html">Contact</a></li>
                         </ul>
                         <div class="nav-social">
                             <ul>
@@ -456,6 +461,7 @@
                  whether I'm the right person for it and what it'd cost. No eleven-field form.</p>
               <p><a href="https://www.instagram.com/mikibdrummer/" target="_blank" rel="noopener">A DM
                  on Instagram</a> is fastest. I'm in Vancouver, BC — remote work goes anywhere.</p>
+              <div class="cta-row"><a class="cta main" href="/contact.html">Get in touch</a></div>
             </div>
           </div>
         </section>
@@ -542,33 +548,32 @@
                 <div class="container">
                     <div class="footer-audio-main">
                         <div class="audio-player">
-                            <audio id="audio"></audio>
+                            <audio id="audio" preload="metadata"></audio>
                             <div class="thumbnail">
-                                <img id="thumbnail-img" src="images/dead-fast-second-nature-cover.png" alt="Song Thumbnail">
+                                <img id="thumbnail-img" src="/images/player/the-descent-cover.jpg" alt="Cover art" width="170" height="170">
                             </div>
                             <div class="controls">
-                                <button id="prev" class="control-button"><i class="fas fa-backward"></i></button>
-                                <button id="playPause" class="control-button"><i class="fas fa-play"></i></button>
-                                <button id="next" class="control-button"><i class="fas fa-forward"></i></button>
-                                <input type="range" id="seekBar" value="0" min="0" max="100" step="1">
+                                <button type="button" id="prev" class="control-button" aria-label="Previous song"><svg class="ic" aria-hidden="true"><use href="/images/player-icons.svg#prev"></use></svg></button>
+                                <button type="button" id="playPause" class="control-button" aria-label="Play"><svg class="ic" aria-hidden="true"><use href="/images/player-icons.svg#play"></use></svg></button>
+                                <button type="button" id="next" class="control-button" aria-label="Next song"><svg class="ic" aria-hidden="true"><use href="/images/player-icons.svg#next"></use></svg></button>
+                                <input type="range" id="seekBar" value="0" min="0" max="100" step="1" aria-label="Position in the song">
                                 <span id="currentTime">0:00</span>
                                 <span id="duration">0:00</span>
-                                <button id="playlist" class="control-button"><i class="fas fa-list"></i></button>
-                                <button id="volume" class="control-button"><i class="fas fa-volume-up"></i></button>
+                                <button type="button" id="playlist" class="control-button" aria-label="Song list" aria-expanded="false" aria-controls="playlist-songs"><svg class="ic" aria-hidden="true"><use href="/images/player-icons.svg#list"></use></svg></button>
+                                <button type="button" id="volume" class="control-button" aria-label="Volume" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="/images/player-icons.svg#vol"></use></svg></button>
                             </div>
                             <div class="playlist">
-                                <ul id="playlist-songs">
-                                    <li data-src="audio/Cornered Demo - Lift The Anchor.mp3" data-thumbnail="images/lift-the-anchor/cornered-single-cover.jpg" class="active">Cornered Demo - Lift The Anchor</li>
-                                    <li data-src="audio/audio2.mp3" data-thumbnail="images/dead-fast-second-nature-cover-square.jpg">Song 2</li>
-                                    <li data-src="audio/LandSea.mp3" data-thumbnail="images/dead-fast-second-nature-cover.jpg">Song 3</li>
-                                    <li data-src="audio/04 - Skamen.mp3" data-thumbnail="images/dead-fast-second-nature-cover-alt.jpg">Song 4</li>
-                                </ul>
+                                <ul id="playlist-songs"></ul>
                             </div>
                         </div>
                     </div>
-                    <div class="footer-fine" style="text-align:center;padding:14px 0 2px;font-size:11px;letter-spacing:0.06em">
-                        <a href="/bands.html" style="color:#555;text-decoration:none">Bands &amp; Projects</a>
-                    </div>
+                    <nav class="footer-fine" aria-label="More on this site">
+                        <a href="/contact.html">Contact</a>
+                        <a href="/bands.html">Bands &amp; Projects</a>
+                        <a href="/booking.html">Book a band</a>
+                        <a href="/tools.html">Free Tools for Bands</a>
+                        <a href="/blog/">Blog</a>
+                    </nav>
                 </div>
             </div>
         </footer>

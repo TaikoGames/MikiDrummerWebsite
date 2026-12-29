@@ -29,7 +29,7 @@ PAGES = [
     "/", "/about.html", "/video.html", "/services.html",
     "/punkbc.html", "/bands.html",
     "/granite-epk.html", "/lift-the-anchor-epk.html", "/booking.html",
-    "/creaper.html",
+    "/creaper.html", "/contact.html",
 ]
 
 # Extra external sources whose outbound links we also want to verify

@@ -118,12 +118,12 @@
         display: none;
     }
     .about-hero{
-        height: auto;
+        min-height: 0;
     }
 }
 @media(max-width: 767px){
     .hero{
-        height: auto;
+        min-height: 0;
         background-position: right;
         padding: 20px 0;
     }
@@ -167,11 +167,30 @@
     .thumbnail {
         padding-bottom: 14px;
     }
-    .control-button,
-    #seekBar,
-    footer span{
-        margin: 0 5px;
+    /* The bar gets its own row; five buttons beside it do not fit a phone. */
+    .controls {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        justify-items: center;
+        row-gap: 4px;
     }
+    #seekBar {
+        grid-area: 1 / 1 / 2 / 4;
+        width: 100%;
+        margin: 0;
+    }
+    #currentTime, #duration {
+        grid-row: 1;
+        margin: 0;
+    }
+    #currentTime { grid-column: 4; }
+    #duration { grid-column: 5; }
+    .control-button {
+        grid-row: 2;
+        margin: 0;
+        padding: 11px;
+    }
+    #volumeBar { grid-area: 3 / 4 / 4 / 6; }
     .navbar-brand img {
         max-width: 64px;
     }
@@ -207,6 +226,6 @@
 }
 @media(max-height:600px){
     .hero{
-height: auto;
+        min-height: 0;
     }
 }
