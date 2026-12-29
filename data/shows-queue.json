@@ -1,6 +1,35 @@
 {
   "_readme": "Shows found by tools/collect_shows.py, waiting for review at /shows-queue.html. Nothing in here is on the site. Approving a row moves it to punkbc-shows.json; turning one down records it in \"dismissed\" so the collector never offers it again.",
-  "pending": [],
+  "pending": [
+    {
+      "band": "Hometown Throwdown Vol. III Ft: The Ziltches, Chronic Fatigue, & Extravagant Idiots",
+      "date": "2027-01-02",
+      "time": "",
+      "venue": "Royal Canadian Legion 22-1835 56th St",
+      "city": "Vancouver",
+      "price": "",
+      "ticket": "https://www.facebook.com/share/p/14kWHb8FXg1/",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg",
+      "source": "vancouver-punk-calendar",
+      "first_seen": "2026-12-29"
+    },
+    {
+      "band": "Fifty Years of Punk with I, Braineater and The Furies @ Wise Hall",
+      "date": "2027-04-10",
+      "time": "",
+      "venue": "The WISE Hall",
+      "city": "Vancouver",
+      "price": "",
+      "ticket": "https://facebook.com/events/s/fifty-years-of-punk-with-ibrai/2719549361865062/",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg",
+      "source": "vancouver-punk-calendar",
+      "first_seen": "2026-12-29"
+    }
+  ],
   "dismissed": [
     {
       "band": "Morgan and Clay play acoustic guitar and sing songs for people playing pool downstairs at Wise Hall and Lounge",
@@ -49,8 +78,8 @@
     }
   ],
   "last_good": {
-    "vancouver-punk-calendar": 1173,
+    "vancouver-punk-calendar": 1174,
     "commodore-ballroom": 25
   },
-  "updated": "2026-12-28"
+  "updated": "2026-12-29"
 }
