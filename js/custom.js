@@ -33,6 +33,17 @@ const prevButton = document.getElementById('prev');
 const thumbnailImg = document.getElementById('thumbnail-img');
 const playlistContainer = document.getElementById('playlist-songs');
 
+// The cover sits on a record that turns while a song plays.
+const vinyl = document.createElement('div');
+vinyl.className = 'vinyl';
+const disc = document.createElement('div');
+disc.className = 'disc';
+thumbnailImg.before(vinyl);
+disc.append(thumbnailImg);
+vinyl.append(disc);
+audio.addEventListener('playing', () => vinyl.classList.add('spinning'));
+['pause', 'ended', 'waiting', 'emptied'].forEach(n => audio.addEventListener(n, () => vinyl.classList.remove('spinning')));
+
 // Icons live in one small file instead of a 255 KB icon font.
 function setIcon(button, name) {
     button.querySelector('use').setAttribute('href', '/images/player-icons.svg#' + name);
