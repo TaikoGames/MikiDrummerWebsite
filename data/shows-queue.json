@@ -16,6 +16,20 @@
       "first_seen": "2026-12-29"
     },
     {
+      "band": "Hometown Throwdown Vol. III Ft: The Ziltches, Chronic Fatigue, & Extravagant Idiots",
+      "date": "2027-01-02",
+      "time": "",
+      "venue": "Royal Canadian Legion Branch 289",
+      "city": "Vancouver",
+      "price": "",
+      "ticket": "https://www.facebook.com/share/p/14kWHb8FXg1/",
+      "genre": "",
+      "notes": "",
+      "image": "https://www.mikidrummer.ca/punkbc-placeholder.svg",
+      "source": "vancouver-punk-calendar",
+      "first_seen": "2027-01-01"
+    },
+    {
       "band": "Fifty Years of Punk with I, Braineater and The Furies @ Wise Hall",
       "date": "2027-04-10",
       "time": "",
@@ -81,5 +95,5 @@
     "vancouver-punk-calendar": 1174,
     "commodore-ballroom": 25
   },
-  "updated": "2026-12-31"
+  "updated": "2027-01-01"
 }
