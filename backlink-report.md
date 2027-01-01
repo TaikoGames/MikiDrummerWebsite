@@ -1,6 +1,6 @@
 # Backlinks
 
-39 sites checked (93 pages): **0 link back** (0 of them followed), 0 name the site without linking, 33 say nothing, 6 unreachable.
+36 sites checked (88 pages): **0 link back** (0 of them followed), 0 name the site without linking, 30 say nothing, 6 unreachable.
 
 
 _Each site is read homepage-first, then up to 5 inner pages whose URL or link text suggests a roster, links, friends, partners or credits page -- which is where a credit lives, and almost never the homepage. It is still a sample: a link buried somewhere unguessable will read here as no link._
@@ -50,13 +50,10 @@ _In weight order. A venue whose listings the board republishes is a far better u
 - **Author & Punisher** (band, weight 5) — http://www.authorandpunisher.com  ·  _no address on file_
 - **BRASS** (band, weight 5) — http://vk.com  ·  _no address on file_
 - **Dead Pioneers** (band, weight 5) — https://deadpioneers.band/  ·  _no address on file_
-- **Death from Above 1979** (band, weight 5) — http://DeathFromAbove1979.com  ·  _no address on file_
 - **Fotocrime** (band, weight 5) — http://fotocrime.com  ·  _no address on file_
-- **Larry and His Flask** (band, weight 5) — http://www.larryandhisflask.com  ·  _no address on file_
 - **Plini** (band, weight 5) — http://plini.co  ·  _no address on file_
 - **The Menzingers** (band, weight 5) — http://themenzingers.com  ·  _no address on file_
 - **The Meteors** (band, weight 5) — http://www.myspace.com  ·  _no address on file_
-- **Wolves in the Throne Room** (band, weight 5) — http://www.wittr.com  ·  _no address on file_
 
 ## Unreachable
 
